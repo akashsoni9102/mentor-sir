@@ -1,4 +1,5 @@
 import React from "react";
+import Swal from "sweetalert2";
 
 const EnrollButton = ({ title, amount = 1000000 }) => {
   // Function to dynamically load Razorpay script
@@ -21,7 +22,12 @@ const EnrollButton = ({ title, amount = 1000000 }) => {
     const res = await loadRazorpayScript();
 
     if (!res) {
-      alert("Razorpay SDK failed to load. Are you online?");
+      Swal.fire({
+        title: "Error",
+        text: "Razorpay SDK failed to load. Are you online?",
+        icon: "error",
+        confirmButtonColor: "#9929EA",
+      });
       return;
     }
 
@@ -33,7 +39,12 @@ const EnrollButton = ({ title, amount = 1000000 }) => {
       description: title,
       image: "/logo.png", // optional
       handler: function (response) {
-        alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+        Swal.fire({
+          title: "Payment Successful 🎉",
+          text: "Payment ID: " + response.razorpay_payment_id,
+          icon: "success",
+          confirmButtonColor: "#9929EA",
+        });
         // TODO: Call your backend to verify payment
       },
       prefill: {
@@ -41,7 +52,7 @@ const EnrollButton = ({ title, amount = 1000000 }) => {
         email: "student@email.com",
         contact: "9876543210",
       },
-      theme: { color: "#3399cc" },
+      theme: { color: "#9929EA" },
     };
 
     const rzp = new window.Razorpay(options);
@@ -58,6 +69,7 @@ const EnrollButton = ({ title, amount = 1000000 }) => {
         border: "none",
         borderRadius: "5px",
         cursor: "pointer",
+        fontWeight: "600",
       }}
     >
       Enroll Now

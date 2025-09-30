@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { signup } from "./AuthService";
 import { setToken } from "../../utils/auth";
+import Swal from "sweetalert2";
 
 const RegisterForm = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
@@ -18,7 +19,13 @@ const RegisterForm = ({ onSuccess }) => {
     e.preventDefault();
     try {
       const response = await signup(formData);
-      alert(response.data.msg);
+
+      Swal.fire({
+        title: "Registration Successful ✅",
+        text: response.data.msg || "You have registered successfully!",
+        icon: "success",
+        confirmButtonColor: "#2563eb", // Tailwind's blue-600
+      });
 
       if (response.data.token) {
         setToken(response.data.token);
@@ -26,7 +33,12 @@ const RegisterForm = ({ onSuccess }) => {
 
       onSuccess(); // close modal
     } catch (error) {
-      alert(error.response?.data?.msg || "Something went wrong");
+      Swal.fire({
+        title: "Error ❌",
+        text: error.response?.data?.msg || "Something went wrong. Please try again.",
+        icon: "error",
+        confirmButtonColor: "#2563eb",
+      });
     }
   };
 
