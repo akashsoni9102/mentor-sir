@@ -54,15 +54,16 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
 
       const response = await axios.post(url, data);
 
-      // ✅ Show green check only when login is successful
-      if (isLogin && response.data.token) {
-        Swal.fire({
-          title: "Login Successful",
-          text: response.data.msg,
-          icon: "success", // green check
-          confirmButtonColor: mainColor,
-        });
+      Swal.fire({
+        title: isLogin ? "Login" : "Registration",
+        text: response.data.msg,
+        icon: response.data.success ? "success" : "info",
+        confirmButtonColor: mainColor,
+      });
 
+      if (!isLogin && response.data.msg.includes("OTP sent")) {
+        setOtpMode(true);
+      } else if (isLogin && response.data.token) {
         // Save token and user to localStorage
         setToken(response.data.token);
         setUser(response.data.user);
@@ -71,18 +72,6 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
         setCurrentUser(response.data.user);
 
         onClose();
-      } else {
-        // For signup or OTP case
-        Swal.fire({
-          title: isLogin ? "Login" : "Registration",
-          text: response.data.msg,
-          icon: response.data.success ? "info" : "error",
-          confirmButtonColor: mainColor,
-        });
-
-        if (!isLogin && response.data.msg.includes("OTP sent")) {
-          setOtpMode(true);
-        }
       }
     } catch (err) {
       Swal.fire({
