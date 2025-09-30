@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { setToken } from "../../utils/auth";
-const API_URL = import.meta.env.VITE_API_URL; 
+import { setToken, setUser } from "../../utils/auth";
 
+const API_URL = import.meta.env.VITE_API_URL;
 
 const AuthModal = ({ onClose, setCurrentUser }) => {
   const [isLogin, setIsLogin] = useState(true);
@@ -25,10 +25,10 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
     e.preventDefault();
     try {
       if (otpMode) {
-        const response = await axios.post(
-          `${API_URL}/auth/verifyOtp`,
-          { email: formData.email, otp }
-        );
+        const response = await axios.post(`${API_URL}/auth/verifyOtp`, {
+          email: formData.email,
+          otp,
+        });
         alert(response.data.msg);
         setOtpMode(false);
         onClose();
@@ -49,8 +49,13 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
       if (!isLogin && response.data.msg.includes("OTP sent")) {
         setOtpMode(true);
       } else if (isLogin && response.data.token) {
+        // Save token and user to localStorage
         setToken(response.data.token);
+        setUser(response.data.user);
+
+        // Update parent state
         setCurrentUser(response.data.user);
+
         onClose();
       }
     } catch (err) {
