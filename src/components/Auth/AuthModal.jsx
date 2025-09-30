@@ -26,7 +26,7 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
     try {
       if (otpMode) {
         const response = await axios.post(
-          `${API_URL}/auth/verify-otp`,
+          `${API_URL}/auth/verifyOtp`,
           { email: formData.email, otp }
         );
         alert(response.data.msg);
