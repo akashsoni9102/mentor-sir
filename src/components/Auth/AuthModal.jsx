@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import Swal from "sweetalert2"; // ✅ Import SweetAlert2
 import { setToken, setUser } from "../../utils/auth";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -16,7 +17,6 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
   });
 
   const mainColor = "#9929EA";
-  const hoverColor = "#B454FF";
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -29,9 +29,18 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
           email: formData.email,
           otp,
         });
-        alert(response.data.msg);
-        setOtpMode(false);
-        onClose();
+
+        Swal.fire({
+          title: "OTP Verification",
+          text: response.data.msg,
+          icon: response.data.success ? "success" : "error",
+          confirmButtonColor: mainColor,
+        });
+
+        if (response.data.success) {
+          setOtpMode(false);
+          onClose();
+        }
         return;
       }
 
@@ -44,7 +53,13 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
         : formData;
 
       const response = await axios.post(url, data);
-      alert(response.data.msg);
+
+      Swal.fire({
+        title: isLogin ? "Login" : "Registration",
+        text: response.data.msg,
+        icon: response.data.success ? "success" : "info",
+        confirmButtonColor: mainColor,
+      });
 
       if (!isLogin && response.data.msg.includes("OTP sent")) {
         setOtpMode(true);
@@ -59,7 +74,12 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
         onClose();
       }
     } catch (err) {
-      alert(err.response?.data?.msg || "Something went wrong");
+      Swal.fire({
+        title: "Error",
+        text: err.response?.data?.msg || "Something went wrong",
+        icon: "error",
+        confirmButtonColor: mainColor,
+      });
     }
   };
 
