@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import MainsTraining from "./components/MainsTraining";
@@ -7,12 +8,24 @@ import MeetMentors from "./components/MeetMentors";
 import TestimonialsPage from "./components/TestimonialsPage";
 import Footer from "./components/Footer";
 import MainsPrograms from "./components/MainsPrograms";
-import ContactUs from "./components/ContactUs"; // new page
+import ContactUs from "./components/ContactUs";
+
+// Optional: auth utils for persistent login
+import { getUser } from "./utils/auth";
 
 function App() {
+  const [currentUser, setCurrentUser] = useState(null);
+
+  // Load user from localStorage on app start
+  useEffect(() => {
+    const user = getUser();
+    if (user) setCurrentUser(user);
+  }, []);
+
   return (
     <Router>
-      <Navbar />
+      <Navbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
+
       <Routes>
         {/* Home Page */}
         <Route
@@ -36,9 +49,20 @@ function App() {
         {/* Testimonials Page */}
         <Route path="/testimonials" element={<TestimonialsPage />} />
 
-        {/* Call UPSC Expert Page */}
+        {/* Contact Us Page */}
         <Route path="/contactus" element={<ContactUs />} />
+
+        {/* Fallback route (optional) */}
+        <Route
+          path="*"
+          element={
+            <div className="text-center py-20 text-xl">
+              404 | Page Not Found
+            </div>
+          }
+        />
       </Routes>
+
       <Footer />
     </Router>
   );
