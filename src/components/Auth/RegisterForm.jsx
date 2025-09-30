@@ -1,14 +1,14 @@
 import React, { useState } from "react";
+import Swal from "sweetalert2"; // ✅ Import SweetAlert2
 import { signup } from "./AuthService";
 import { setToken } from "../../utils/auth";
-import Swal from "sweetalert2";
 
 const RegisterForm = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
     name: "",
     lastname: "",
     email: "",
-    password: ""
+    password: "",
   });
 
   const handleChange = (e) => {
@@ -20,7 +20,8 @@ const RegisterForm = ({ onSuccess }) => {
     try {
       const response = await signup(formData);
 
-      Swal.fire({
+      // ✅ SweetAlert for success
+      await Swal.fire({
         title: "Registration Successful ✅",
         text: response.data.msg || "You have registered successfully!",
         icon: "success",
@@ -33,6 +34,7 @@ const RegisterForm = ({ onSuccess }) => {
 
       onSuccess(); // close modal
     } catch (error) {
+      // ✅ SweetAlert for error
       Swal.fire({
         title: "Error ❌",
         text: error.response?.data?.msg || "Something went wrong. Please try again.",

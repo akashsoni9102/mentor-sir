@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
+import Swal from "sweetalert2"; // ✅ Import SweetAlert2
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 const ContactUs = () => {
@@ -7,7 +9,6 @@ const ContactUs = () => {
   const [loading, setLoading] = useState(false);
 
   const mainColor = "#9929EA"; // Brand color
-  const hoverColor = "#B454FF";
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -18,10 +19,24 @@ const ContactUs = () => {
 
     try {
       const res = await axios.post(`${API_URL}/api/send-message`, formData);
-      alert(res.data.msg || "Message sent successfully!");
+
+      // ✅ SweetAlert for success
+      await Swal.fire({
+        title: "Message Sent ✅",
+        text: res.data.msg || "Your message has been sent successfully!",
+        icon: "success",
+        confirmButtonColor: mainColor,
+      });
+
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      alert(err.response?.data?.msg || "Failed to send message. Try again later.");
+      // ✅ SweetAlert for error
+      Swal.fire({
+        title: "Error ❌",
+        text: err.response?.data?.msg || "Failed to send message. Try again later.",
+        icon: "error",
+        confirmButtonColor: mainColor,
+      });
     } finally {
       setLoading(false);
     }
