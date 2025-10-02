@@ -1,76 +1,133 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Sparkles, Star, Heart } from "lucide-react";
 
 const Footer = () => {
   const mainColor = "#9929EA"; // Brand color
   const hoverColor = "#B454FF"; // Hover color
 
   return (
-    <footer className="bg-gradient-to-r from-purple-50 to-white text-gray-800 py-12">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-        {/* Links */}
-        <div className="flex flex-col sm:flex-row gap-6 md:gap-8 text-center md:text-left">
-          <Link
-            to="/mains-programs"
-            className="font-semibold transition-colors duration-300 text-lg"
-            style={{ color: mainColor }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = mainColor)}
-          >
-            Mains Training
-          </Link>
-          <Link
-            to="/mentors"
-            className="font-semibold transition-colors duration-300 text-lg"
-            style={{ color: mainColor }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = mainColor)}
-          >
-            Meet Mentors
-          </Link>
-          <Link
-            to="/testimonials"
-            className="font-semibold transition-colors duration-300 text-lg"
-            style={{ color: mainColor }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = mainColor)}
-          >
-            Testimonials
-          </Link>
-          <Link
-            to="/contactus"
-            className="font-semibold transition-colors duration-300 text-lg"
-            style={{ color: mainColor }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = mainColor)}
-          >
-            Contact Us
-          </Link>
-        </div>
-
-        {/* Social Icons */}
-        <div className="flex gap-4">
-          {[Facebook, Twitter, Instagram, Linkedin].map((Icon, idx) => (
-            <Icon
-              key={idx}
-              size={24}
-              className="transition-colors duration-300 cursor-pointer"
-              style={{ color: mainColor }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
-              onMouseLeave={(e) => (e.currentTarget.style.color = mainColor)}
-            />
-          ))}
+    <footer className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900
+                     py-6 sm:py-8 md:py-10 lg:py-12 xl:py-16
+                     px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+      
+      {/* Subtle Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" 
+             style={{
+               backgroundImage: `radial-gradient(circle at 25% 25%, ${mainColor} 2px, transparent 2px)`,
+               backgroundSize: '50px 50px'
+             }}>
         </div>
       </div>
 
-      {/* Divider */}
-      <hr className="my-6 max-w-6xl mx-auto" style={{ borderColor: mainColor }} />
+      {/* Main Content Container */}
+      <div className="relative z-10 max-w-6xl mx-auto">
+        
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-8">
+          
+          {/* Brand Section */}
+          <div className="text-center md:text-left">
+            <Link 
+              to="/"
+              className="inline-block group"
+            >
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4
+                           bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent
+                           hover:from-purple-300 hover:to-indigo-300 transition-all duration-300
+                           group-hover:scale-110 cursor-pointer">
+                M|S
+              </h3>
+            </Link>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-xs mx-auto md:mx-0">
+              Empowering UPSC aspirants with expert guidance and proven strategies for success.
+            </p>
+          </div>
 
-      {/* Copyright */}
-      <p className="text-center text-gray-600 text-sm sm:text-base">
-        © {new Date().getFullYear()} Mentor/Sir | All Rights Reserved
-      </p>
+          {/* Quick Links */}
+          <div className="text-center">
+            <h4 className="text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-4">
+              Quick Links
+            </h4>
+            <div className="space-y-2 sm:space-y-3">
+              {[
+                { to: "/mains-programs", text: "Mains Training" },
+                { to: "/mentors", text: "Meet Mentors" },
+                { to: "/testimonials", text: "Testimonials" },
+                { to: "/contactus", text: "Contact Us" }
+              ].map((link, idx) => (
+                <Link
+                  key={idx}
+                  to={link.to}
+                  className="block text-gray-300 hover:text-purple-400 
+                           text-sm sm:text-base font-medium
+                           transition-all duration-300 hover:translate-x-1
+                           hover:drop-shadow-sm"
+                >
+                  {link.text}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Connect Section */}
+          <div className="text-center md:text-right">
+            <h4 className="text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-4">
+              Connect With Us
+            </h4>
+            
+            {/* Social Media Icons */}
+            <div className="flex justify-center md:justify-end gap-3 sm:gap-4 mb-4">
+              {[
+                { Icon: Facebook, label: "Facebook", color: "hover:text-blue-400" },
+                { Icon: Twitter, label: "Twitter", color: "hover:text-sky-400" },
+                { Icon: Instagram, label: "Instagram", color: "hover:text-pink-400" },
+                { Icon: Linkedin, label: "LinkedIn", color: "hover:text-blue-500" }
+              ].map(({ Icon, label, color }, idx) => (
+                <div
+                  key={idx}
+                  className={`p-2 sm:p-2.5 rounded-full bg-white/10 hover:bg-white/20
+                           backdrop-blur-sm border border-white/20 hover:border-white/40
+                           transition-all duration-300 hover:scale-110 hover:-translate-y-1
+                           cursor-pointer group ${color}`}
+                >
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300 group-hover:text-current transition-colors duration-300" />
+                </div>
+              ))}
+            </div>
+
+            <p className="text-gray-400 text-xs sm:text-sm">
+              Follow us for updates and tips
+            </p>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-gray-700 pt-6 sm:pt-8">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            
+            {/* Copyright */}
+            <p className="text-gray-400 text-xs sm:text-sm text-center sm:text-left">
+              © {new Date().getFullYear()}{" "}
+              <span className="font-semibold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
+                Mentor/Sir
+              </span>
+              . All rights reserved.
+            </p>
+
+            {/* Additional Links */}
+            <div className="flex gap-4 sm:gap-6 text-xs sm:text-sm">
+              <a href="#" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                Privacy Policy
+              </a>
+              <a href="#" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                Terms of Service
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 };
