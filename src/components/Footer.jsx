@@ -31,6 +31,7 @@ const Footer = () => {
           <div className="text-center md:text-left">
             <Link 
               to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="inline-block group"
             >
               <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4
@@ -60,6 +61,7 @@ const Footer = () => {
                 <Link
                   key={idx}
                   to={link.to}
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   className="block text-gray-300 hover:text-purple-400 
                            text-sm sm:text-base font-medium
                            transition-all duration-300 hover:translate-x-1
@@ -111,7 +113,7 @@ const Footer = () => {
             <p className="text-gray-400 text-xs sm:text-sm text-center sm:text-left">
               © {new Date().getFullYear()}{" "}
               <span className="font-semibold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-                Mentor/Sir
+                M|S
               </span>
               . All rights reserved.
             </p>

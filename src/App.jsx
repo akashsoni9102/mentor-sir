@@ -26,7 +26,9 @@ function App() {
     <Router>
       <Navbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
 
-      <Routes>
+      {/* Main content wrapper with top padding to account for fixed navbar */}
+      <main className="pt-16 sm:pt-18 md:pt-20 lg:pt-22">
+        <Routes>
         {/* Home Page */}
         <Route
           path="/"
@@ -61,7 +63,8 @@ function App() {
             </div>
           }
         />
-      </Routes>
+        </Routes>
+      </main>
 
       <Footer />
     </Router>

@@ -28,7 +28,7 @@ const MeetMentors = () => {
   const mainColor = "#9929EA";
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-purple-50
+    <section className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50
                        py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28
                        px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       

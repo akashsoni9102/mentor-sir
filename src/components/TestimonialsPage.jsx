@@ -58,7 +58,7 @@ const TestimonialsPage = () => {
   const mainColor = "#9929EA";
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-purple-50
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50
                        py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28
                        px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       
@@ -153,7 +153,7 @@ const TestimonialsPage = () => {
               </div>
 
               {/* Middle Section - Content */}
-              <div className="flex-1 flex flex-col justify-center space-y-3">
+              <div className="flex-1 flex flex-col justify-center space-y-4">
                 {/* Feedback */}
                 <p className="text-gray-700 italic leading-relaxed
                              text-sm sm:text-base

@@ -44,7 +44,7 @@ const ContactUs = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-purple-50
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50
                        min-h-screen flex items-center justify-center
                        py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28
                        px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
