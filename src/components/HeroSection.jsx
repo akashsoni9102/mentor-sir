@@ -91,10 +91,12 @@ const HeroSection = () => {
                               w-full sm:w-auto
                               px-8 py-4 rounded-full font-bold text-lg
                               text-white shadow-lg hover:shadow-2xl
-                              transition-all duration-500 hover:scale-105 hover:-translate-y-1
+                              transition-all duration-500 hover:scale-110 hover:-translate-y-2
                               bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
                               hover:from-purple-700 hover:via-purple-800 hover:to-indigo-700
-                              border-2 border-purple-500 hover:border-purple-400"
+                              border-2 border-purple-500 hover:border-purple-400
+                              active:scale-95 active:duration-75
+                              hover-smooth"
                     style={{ 
                       background: `linear-gradient(135deg, ${mainColor}, ${hoverColor}, #6366f1)`,
                     }}>
@@ -121,8 +123,9 @@ const HeroSection = () => {
                               text-purple-600 hover:text-white
                               border-2 border-purple-500 hover:border-purple-400
                               shadow-lg hover:shadow-2xl
-                              transition-all duration-500 hover:scale-105 hover:-translate-y-1
-                              backdrop-blur-sm">
+                              transition-all duration-500 hover:scale-110 hover:-translate-y-2
+                              active:scale-95 active:duration-75
+                              backdrop-blur-sm hover-smooth">
               
               {/* Button shine effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-200/30 to-transparent 

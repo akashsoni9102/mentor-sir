@@ -8,7 +8,7 @@ const MainsPrograms = () => {
 
   const programs = [
     {
-      title: "Comprehensive Mains Program",
+      title: "Mains Training Program 1",
       subtitle: "Complete Foundation to Advanced",
       description:
         "A comprehensive program designed to strengthen your preparation with expert mentorship, structured study plans, and personalized guidance for UPSC Mains success.",
@@ -25,7 +25,7 @@ const MainsPrograms = () => {
       gradient: "from-purple-500 to-indigo-500"
     },
     {
-      title: "Advanced Mains Mastery",
+      title: "Mains Training Program 2",
       subtitle: "For Serious Aspirants",
       description:
         "Advanced mentorship program focusing on answer writing excellence, time management strategies, and intensive preparation for high-scoring performance in UPSC Mains.",
@@ -65,7 +65,7 @@ const MainsPrograms = () => {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl 2xl:max-w-8xl 3xl:max-w-9xl 4xl:max-w-none mx-auto">
+      <div className="relative z-10 max-w-7xl mx-auto fade-in">
         
         {/* Section Badge */}
         <div className="flex justify-center mb-6">

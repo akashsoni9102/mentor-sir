@@ -10,7 +10,7 @@ const trainings = [
   { name: "Enforced Discipline", icon: Shield, color: "from-teal-500 to-green-500" },
   { name: "Revision", icon: RotateCcw, color: "from-green-500 to-purple-500" },
   { name: "Mock Tests", icon: PenTool, color: "from-orange-500 to-red-500" },
-  { name: "Quick Compiler", icon: Download, color: "from-pink-500 to-purple-500" },
+  { name: "Notes", icon: Download, color: "from-pink-500 to-purple-500" },
 ];
 
 const MainsTraining = () => {
@@ -39,7 +39,7 @@ const MainsTraining = () => {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 max-w-7xl mx-auto fade-in">
         
         {/* Section Badge */}
         <div className="flex justify-center mb-6">

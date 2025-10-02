@@ -49,7 +49,7 @@ const MeetMentors = () => {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl 2xl:max-w-8xl 3xl:max-w-9xl 4xl:max-w-none mx-auto">
+      <div className="relative z-10 max-w-7xl mx-auto fade-in">
         
         {/* Section Badge */}
         <div className="flex justify-center mb-6">

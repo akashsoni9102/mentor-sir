@@ -1,5 +1,5 @@
-import React from "react";
-import { Sparkles, Star, Quote } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Sparkles, Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import img1 from '../assets/img1.jpg';
 import img2 from '../assets/img2.jpg';
 
@@ -56,6 +56,48 @@ const testimonials = [
 
 const TestimonialsPage = () => {
   const mainColor = "#9929EA";
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [cardsPerView, setCardsPerView] = useState(3);
+  
+  // Handle responsive cards per view
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        setCardsPerView(1); // Show 1 card on mobile/tablet
+      } else {
+        setCardsPerView(3); // Show 3 cards on desktop
+      }
+    };
+
+    handleResize(); // Set initial value
+    window.addEventListener('resize', handleResize);
+    
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const totalSlides = Math.ceil(testimonials.length / cardsPerView);
+
+  // Auto-slide functionality
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % totalSlides);
+    }, 4000); // Change slide every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [totalSlides]);
+
+  const nextSlide = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % totalSlides);
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + totalSlides) % totalSlides);
+  };
+
+  const getCurrentTestimonials = () => {
+    const startIndex = currentIndex * cardsPerView;
+    return testimonials.slice(startIndex, startIndex + cardsPerView);
+  };
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50
@@ -79,7 +121,7 @@ const TestimonialsPage = () => {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl 2xl:max-w-8xl 3xl:max-w-9xl 4xl:max-w-none mx-auto">
+      <div className="relative z-10 max-w-7xl mx-auto fade-in">
         
         {/* Section Badge */}
         <div className="flex justify-center mb-6">
@@ -107,84 +149,142 @@ const TestimonialsPage = () => {
         Our Testimonials
       </h2>
 
-      {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 
-                       gap-6 sm:gap-8 md:gap-10
-                       max-w-6xl mx-auto">
-          {testimonials.map((testimonial, idx) => (
-          <div
-            key={idx}
-              className="group relative overflow-hidden
-                        bg-white hover:bg-gradient-to-br hover:from-white hover:to-purple-50
-                        rounded-2xl lg:rounded-3xl
-                        shadow-lg hover:shadow-2xl
-                        p-6 sm:p-8
-                        text-center
-                        transition-all duration-500 hover:scale-105 hover:-translate-y-2
-                        border border-gray-100 hover:border-purple-200
-                        backdrop-blur-sm cursor-pointer
-                        aspect-square flex flex-col justify-between"
-            >
-              {/* Card shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
-                             -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-              
-              {/* Quote icon decoration */}
-              <div className="absolute top-3 right-3 xs:top-4 xs:right-4 sm:top-5 sm:right-5 md:top-6 md:right-6 lg:top-7 lg:right-7 xl:top-8 xl:right-8 2xl:top-10 2xl:right-10 3xl:top-12 3xl:right-12 4xl:top-14 4xl:right-14 opacity-20 group-hover:opacity-40 transition-opacity duration-300">
-                <Quote className="w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-9 xl:h-9 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 4xl:w-14 4xl:h-14 text-purple-400" />
-              </div>
+      {/* Testimonials Slider */}
+      <div className="relative max-w-7xl mx-auto">
+        {/* Navigation Buttons */}
+        <button
+          onClick={prevSlide}
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-20
+                     w-12 h-12 sm:w-14 sm:h-14 bg-white hover:bg-purple-50
+                     rounded-full shadow-xl hover:shadow-2xl
+                     flex items-center justify-center
+                     transition-all duration-300 hover:scale-125 hover:-translate-y-1
+                     border-2 border-purple-200 hover:border-purple-400
+                     active:scale-95 active:duration-75 hover-smooth"
+        >
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 transition-transform duration-300 group-hover:scale-110" />
+        </button>
 
-              {/* Top Section - Profile Image */}
-              <div className="flex-shrink-0">
-                <div className="relative inline-block mb-3">
-                  <img
-                    src={testimonial.photo}
-                    alt={testimonial.name}
-                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24
-                             mx-auto rounded-full object-cover 
-                             border-2 border-purple-400
-                             shadow-lg group-hover:shadow-xl
-                             transition-all duration-300 group-hover:scale-110
-                             ring-2 ring-purple-100 group-hover:ring-purple-200"
-                  />
-                  {/* Gradient ring effect */}
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+        <button
+          onClick={nextSlide}
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-20
+                     w-12 h-12 sm:w-14 sm:h-14 bg-white hover:bg-purple-50
+                     rounded-full shadow-xl hover:shadow-2xl
+                     flex items-center justify-center
+                     transition-all duration-300 hover:scale-125 hover:-translate-y-1
+                     border-2 border-purple-200 hover:border-purple-400
+                     active:scale-95 active:duration-75 hover-smooth"
+        >
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 transition-transform duration-300 group-hover:scale-110" />
+        </button>
+
+        {/* Slider Container */}
+        <div className="overflow-hidden mx-8 sm:mx-16 lg:mx-20">
+          <div 
+            className="flex transition-transform duration-700 ease-in-out"
+            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+          >
+            {Array.from({ length: totalSlides }).map((_, slideIndex) => (
+              <div key={slideIndex} className="w-full flex-shrink-0 px-2">
+                <div className={`grid gap-6 lg:gap-8 ${cardsPerView === 1 ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-3'} place-items-center`}>
+                  {testimonials
+                    .slice(slideIndex * cardsPerView, (slideIndex + 1) * cardsPerView)
+                    .map((testimonial, idx) => (
+                      <div
+                        key={`${slideIndex}-${idx}`}
+                        className="group relative overflow-hidden
+                                  bg-white hover:bg-gradient-to-br hover:from-white hover:to-purple-50
+                                  rounded-2xl lg:rounded-3xl
+                                  shadow-lg hover:shadow-2xl
+                                  p-6 sm:p-8
+                                  text-center
+                                  transition-all duration-500 hover:scale-105 hover:-translate-y-2
+                                  border border-gray-100 hover:border-purple-200
+                                  backdrop-blur-sm cursor-pointer
+                                  aspect-square flex flex-col justify-between
+                                  w-full max-w-sm mx-auto lg:max-w-none
+                                  min-h-[320px] sm:min-h-[360px] lg:min-h-[400px]"
+                      >
+                        {/* Card shine effect */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
+                                       -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        
+                        {/* Quote icon decoration */}
+                        <div className="absolute top-4 right-4 opacity-20 group-hover:opacity-40 transition-opacity duration-300">
+                          <Quote className="w-6 h-6 text-purple-400" />
+                        </div>
+
+                        {/* Top Section - Profile Image */}
+                        <div className="flex-shrink-0">
+                          <div className="relative inline-block mb-4">
+                            <img
+                              src={testimonial.photo}
+                              alt={testimonial.name}
+                              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24
+                                       mx-auto rounded-full object-cover 
+                                       border-2 border-purple-400
+                                       shadow-lg group-hover:shadow-xl
+                                       transition-all duration-300 group-hover:scale-110
+                                       ring-2 ring-purple-100 group-hover:ring-purple-200"
+                            />
+                            {/* Gradient ring effect */}
+                            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                          </div>
+                        </div>
+
+                        {/* Middle Section - Content */}
+                        <div className="flex-1 flex flex-col justify-center space-y-4">
+                          {/* Feedback */}
+                          <p className="text-gray-700 italic leading-relaxed
+                                       text-sm sm:text-base
+                                       line-clamp-3 sm:line-clamp-4">
+                            "{testimonial.feedback}"
+                          </p>
+                          
+                          {/* Name */}
+                          <h4 className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent
+                                       text-base sm:text-lg lg:text-xl
+                                       leading-tight tracking-tight">
+                            {testimonial.name}
+            </h4>
+                        </div>
+
+                        {/* Bottom Section - Rank Badge */}
+                        <div className="flex-shrink-0 mt-4">
+                          <div className="inline-flex items-center gap-2 
+                                         bg-gradient-to-r from-green-100 to-emerald-100 
+                                         px-3 py-1.5
+                                         rounded-full border border-green-200 
+                                         shadow-sm group-hover:shadow-md transition-all duration-300">
+                            <Star className="w-4 h-4 text-green-600 fill-current" />
+                            <span className="text-sm font-semibold text-green-700">
+                              {testimonial.rank} - {testimonial.year}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                 </div>
               </div>
-
-              {/* Middle Section - Content */}
-              <div className="flex-1 flex flex-col justify-center space-y-4">
-                {/* Feedback */}
-                <p className="text-gray-700 italic leading-relaxed
-                             text-sm sm:text-base
-                             line-clamp-4">
-                  "{testimonial.feedback}"
-                </p>
-                
-                {/* Name */}
-                <h4 className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent
-                             text-base sm:text-lg md:text-xl
-                             leading-tight tracking-tight">
-                  {testimonial.name}
-                </h4>
-              </div>
-
-              {/* Bottom Section - Rank Badge */}
-              <div className="flex-shrink-0">
-                <div className="inline-flex items-center gap-2 
-                               bg-gradient-to-r from-green-100 to-emerald-100 
-                               px-3 py-1.5
-                               rounded-full border border-green-200 
-                               shadow-sm group-hover:shadow-md transition-all duration-300">
-                  <Star className="w-4 h-4 text-green-600 fill-current" />
-                  <span className="text-sm font-semibold text-green-700">
-                    {testimonial.rank} - {testimonial.year}
-                  </span>
-                </div>
-              </div>
+            ))}
           </div>
-        ))}
         </div>
+
+        {/* Slide Indicators */}
+        <div className="flex justify-center mt-8 gap-3">
+          {Array.from({ length: totalSlides }).map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                index === currentIndex
+                  ? 'bg-purple-600 scale-125 shadow-lg'
+                  : 'bg-purple-200 hover:bg-purple-400 hover:scale-110'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
 
         {/* Enhanced Description */}
         <div className="text-center mt-16">

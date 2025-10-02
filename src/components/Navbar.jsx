@@ -49,12 +49,14 @@ const Navbar = () => {
   return (
     <>
       {/* Comprehensive responsive navbar with all screen size support */}
-      <nav className={`bg-white
+      <nav className={`bg-white/95 backdrop-blur-md
                      px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16
                      py-2 sm:py-3 md:py-4
-                     shadow-md fixed top-0 left-0 right-0 z-50 
-                     transition-all duration-300 transform
-                     ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
+                     shadow-lg border-b border-purple-100
+                     fixed top-0 left-0 right-0 z-50 
+                     transition-all duration-500 ease-out transform
+                     ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}
+                     hover:shadow-xl hover:bg-white`}>
         <div className="flex justify-between items-center max-w-7xl mx-auto">
           {/* Logo - Responsive sizing */}
           <Link to="/" className="flex items-center flex-shrink-0">
@@ -72,8 +74,9 @@ const Navbar = () => {
                 <Link
                   to={item.path}
                   style={{ color: mainColor }}
-                  className="transition-colors duration-300 hover:text-purple-500 font-semibold
-                           whitespace-nowrap px-3 py-2 rounded-md hover:bg-purple-50"
+                  className="transition-all duration-300 hover:text-purple-500 font-semibold
+                           whitespace-nowrap px-3 py-2 rounded-md hover:bg-purple-50
+                           hover:scale-105 hover:shadow-md transform ease-out"
                 >
                   {item.text}
                 </Link>
@@ -87,7 +90,8 @@ const Navbar = () => {
               <button
                 onClick={() => { logout(); setCurrentUser(null); }}
                 className="h-10 px-6 rounded-full font-semibold text-base
-                          transition-colors duration-300 flex-shrink-0 flex items-center"
+                          transition-all duration-300 flex-shrink-0 flex items-center
+                          hover:scale-105 hover:shadow-lg transform ease-out"
                 style={{ backgroundColor: mainColor, color: "#fff" }}
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = hoverColor)}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = mainColor)}
