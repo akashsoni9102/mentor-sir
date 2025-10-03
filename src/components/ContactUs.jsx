@@ -18,25 +18,95 @@ const ContactUs = () => {
     e.preventDefault();
     setLoading(true);
 
-    try {
-      const res = await axios.post(`${API_URL}/api/send-message`, formData);
-
-      // ✅ SweetAlert for success
-      await Swal.fire({
-        title: "Message Sent ✅",
-        text: res.data.msg || "Your message has been sent successfully!",
-        icon: "success",
+    // Add validation
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      Swal.fire({
+        title: "Validation Error ❌",
+        text: "Please fill in all fields before sending.",
+        icon: "warning",
         confirmButtonColor: mainColor,
       });
+      setLoading(false);
+      return;
+    }
 
-      setFormData({ name: "", email: "", message: "" });
+    console.log('Sending contact message:', formData);
+    console.log('API URL:', API_URL);
+
+    try {
+      // Try multiple possible endpoints
+      let response;
+      let success = false;
+      
+      // First try: /api/send-message
+      try {
+        console.log('Trying endpoint: /api/send-message');
+        response = await axios.post(`${API_URL}/api/send-message`, formData);
+        success = true;
+        console.log('Success with /api/send-message:', response.data);
+      } catch (error1) {
+        console.log('Failed with /api/send-message:', error1.response?.status, error1.response?.data);
+        
+        // Second try: /api/contact
+        try {
+          console.log('Trying endpoint: /api/contact');
+          response = await axios.post(`${API_URL}/api/contact`, formData);
+          success = true;
+          console.log('Success with /api/contact:', response.data);
+        } catch (error2) {
+          console.log('Failed with /api/contact:', error2.response?.status, error2.response?.data);
+          
+          // Third try: /contact
+          try {
+            console.log('Trying endpoint: /contact');
+            response = await axios.post(`${API_URL}/contact`, formData);
+            success = true;
+            console.log('Success with /contact:', response.data);
+          } catch (error3) {
+            console.log('Failed with /contact:', error3.response?.status, error3.response?.data);
+            
+            // If all fail, throw the original error
+            throw error1;
+          }
+        }
+      }
+
+      if (success) {
+        // ✅ SweetAlert for success
+        await Swal.fire({
+          title: "Message Sent ✅",
+          text: response.data.msg || response.data.message || "Your message has been sent successfully! We'll get back to you soon.",
+          icon: "success",
+          confirmButtonColor: mainColor,
+          background: 'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)',
+          customClass: {
+            popup: 'animate__animated animate__bounceIn shadow-2xl border-2 border-green-200',
+            title: 'text-green-800 font-bold text-xl',
+            content: 'text-green-700 font-medium'
+          }
+        });
+
+        // Clear form on success
+        setFormData({ name: "", email: "", message: "" });
+      }
     } catch (err) {
-      // ✅ SweetAlert for error
+      console.error('All contact endpoints failed:', err);
+      console.error('Error response:', err.response?.data);
+      console.error('Error status:', err.response?.status);
+      
+      // ✅ Enhanced SweetAlert for error
       Swal.fire({
-        title: "Error ❌",
-        text: err.response?.data?.msg || "Failed to send message. Try again later.",
+        title: "Message Failed ❌",
+        text: err.response?.data?.msg || err.response?.data?.message || err.response?.data?.error || "Failed to send message. Please try again later or contact us directly.",
         icon: "error",
         confirmButtonColor: mainColor,
+        background: 'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
+        customClass: {
+          popup: 'animate__animated animate__shakeX shadow-2xl border-2 border-red-200',
+          title: 'text-red-800 font-bold text-xl',
+          content: 'text-red-700 font-medium'
+        },
+        footer: '<p class="text-sm text-gray-600">You can also call us at <strong>+91 9999999999</strong></p>'
       });
     } finally {
       setLoading(false);
