@@ -3,7 +3,7 @@ import { Menu, X, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import AuthModal from "./Auth/AuthModal";
 import { logout } from "../utils/auth";
-import logo from "../assets/logo1.jpg";
+import logo from '../assets/logo.png'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
