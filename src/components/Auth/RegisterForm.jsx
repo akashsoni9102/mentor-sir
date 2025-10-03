@@ -23,21 +23,38 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
     setIsLoading(true);
 
     try {
+      console.log('Submitting registration:', { ...formData, password: '***' });
       const response = await authService.signup(formData);
+      console.log('Registration response:', response);
 
       if (response.success) {
-        // Show success alert
-        await showRegistrationSuccess(response.message || "Account created successfully!");
-
         // Check if OTP verification is required
-        if (response.message && response.message.includes("OTP sent")) {
+        if (response.requiresOtp || (response.message && response.message.includes("OTP sent"))) {
+          console.log('OTP required, switching to OTP mode');
+          
+          // Show OTP sent message
+          await Swal.fire({
+            title: "OTP Sent! ✅",
+            text: response.message || "Please check your email for the OTP code.",
+            icon: "info",
+            confirmButtonColor: "#9929EA",
+            background: 'linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%)',
+            customClass: {
+              popup: 'animate__animated animate__fadeIn shadow-2xl border-2 border-blue-200',
+              title: 'text-blue-800 font-bold text-xl',
+              content: 'text-blue-700 font-medium'
+            }
+          });
+          
           // Switch to OTP mode
           if (setOtpMode && setOtpEmail) {
             setOtpMode(true);
             setOtpEmail(formData.email);
           }
         } else {
-          // Direct registration success - handle token and user
+          // Direct registration success - show success and handle token
+          await showRegistrationSuccess(response.message || "Account created successfully!");
+          
           if (response.data.token && response.data.user) {
             // Save token and user to localStorage
             setToken(response.data.token);
@@ -62,6 +79,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
         }
       } else {
         // Show error for unsuccessful registration
+        console.error('Registration failed:', response.message);
         await Swal.fire({
           title: "Registration Failed!",
           text: response.message || "Registration failed. Please try again.",

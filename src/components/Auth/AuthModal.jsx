@@ -28,19 +28,41 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
     e.preventDefault();
     try {
       if (otpMode) {
-        const response = await authService.verifyOTP(otpEmail || formData.email, otp);
+        console.log('Verifying OTP for:', otpEmail || formData.email, 'OTP:', otp);
+        
+        try {
+          const response = await authService.verifyOTP(otpEmail || formData.email, otp);
+          console.log('OTP verification response:', response);
 
-        await Swal.fire({
-          title: "OTP Verification",
-          text: response.message,
-          icon: response.success ? "success" : "error",
-          confirmButtonColor: mainColor,
-        });
+          await Swal.fire({
+            title: response.success ? "OTP Verified! ✅" : "OTP Verification Failed ❌",
+            text: response.message,
+            icon: response.success ? "success" : "error",
+            confirmButtonColor: mainColor,
+            background: response.success ? 
+              'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)' : 
+              'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
+            customClass: {
+              popup: `animate__animated ${response.success ? 'animate__bounceIn' : 'animate__shakeX'} shadow-2xl border-2 ${response.success ? 'border-green-200' : 'border-red-200'}`,
+              title: `${response.success ? 'text-green-800' : 'text-red-800'} font-bold text-xl`,
+              content: `${response.success ? 'text-green-700' : 'text-red-700'} font-medium`
+            }
+          });
 
-        if (response.success) {
-          setOtpMode(false);
-          // If registration is complete, close modal
-          onClose();
+          if (response.success) {
+            setOtpMode(false);
+            setOtp(""); // Clear OTP
+            // If registration is complete, close modal
+            onClose();
+          }
+        } catch (error) {
+          console.error('OTP verification error:', error);
+          await Swal.fire({
+            title: "OTP Verification Failed ❌",
+            text: error.message || "Failed to verify OTP. Please try again.",
+            icon: "error",
+            confirmButtonColor: mainColor,
+          });
         }
         return;
       }
@@ -185,25 +207,43 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
             )}
 
             {otpMode && (
-              <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none">
-                  <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400 group-focus-within:text-purple-600 transition-colors" />
+              <>
+                {/* OTP Instructions */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                  <div className="flex items-center gap-2">
+                    <Mail className="w-5 h-5 text-blue-500" />
+                    <p className="text-blue-700 font-medium text-sm">
+                      We've sent a verification code to: 
+                      <span className="font-bold">{otpEmail || formData.email}</span>
+                    </p>
+                  </div>
+                  <p className="text-blue-600 text-xs mt-1">
+                    Please check your email and enter the 6-digit code below.
+                  </p>
                 </div>
-                <input
-                  type="text"
-                  placeholder="Enter OTP"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4
-                            text-sm sm:text-base
-                            border border-gray-300 hover:border-purple-300 focus:border-purple-500
-                            rounded-xl
-                            focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-20
-                            transition-all duration-300 hover:shadow-md focus:shadow-lg
-                            bg-white hover:bg-purple-50/30 focus:bg-white"
-                  required
-                />
-              </div>
+
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none">
+                    <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400 group-focus-within:text-purple-600 transition-colors" />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Enter 6-digit OTP"
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
+                    className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4
+                              text-sm sm:text-base text-center tracking-widest
+                              border border-gray-300 hover:border-purple-300 focus:border-purple-500
+                              rounded-xl
+                              focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-20
+                              transition-all duration-300 hover:shadow-md focus:shadow-lg
+                              bg-white hover:bg-purple-50/30 focus:bg-white"
+                    maxLength="6"
+                    pattern="[0-9]{6}"
+                    required
+                  />
+                </div>
+              </>
             )}
 
             {/* Submit Button */}
@@ -234,7 +274,7 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
           </form>
         )}
 
-        {/* Toggle between Login/Register */}
+        {/* Toggle between Login/Register or Go Back from OTP */}
         {!otpMode && (isLogin || !isLogin) && (
           <p className="mt-4 text-center text-sm sm:text-base text-gray-600">
             {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
@@ -246,6 +286,22 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
               {isLogin ? "Register" : "Login"}
             </button>
           </p>
+        )}
+        
+        {/* Go Back from OTP mode */}
+        {otpMode && (
+          <div className="mt-4 text-center">
+            <button
+              onClick={() => {
+                setOtpMode(false);
+                setOtp("");
+                setIsLogin(false); // Go back to registration
+              }}
+              className="text-sm text-gray-600 hover:text-purple-600 transition-colors duration-300 underline"
+            >
+              ← Go back to registration
+            </button>
+          </div>
         )}
 
           <button

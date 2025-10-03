@@ -43,15 +43,23 @@ export const authService = {
   signup: async (userData) => {
     try {
       const response = await authAPI.post('/signup', userData);
+      
+      console.log('Signup API response:', response.data);
+      
+      // Handle different types of responses
+      const success = response.data.success !== false; // Default to true unless explicitly false
+      
       return {
-        success: response.data.success,
+        success: success,
         data: response.data,
-        message: response.data.msg
+        message: response.data.msg || response.data.message,
+        requiresOtp: response.data.msg && response.data.msg.includes('OTP sent')
       };
     } catch (error) {
+      console.error('Signup API error:', error);
       throw {
         success: false,
-        message: error.response?.data?.msg || 'Registration failed. Please try again.',
+        message: error.response?.data?.msg || error.response?.data?.message || 'Registration failed. Please try again.',
         error: error.response?.data
       };
     }
