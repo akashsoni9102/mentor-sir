@@ -47,35 +47,43 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
 
       // Only handle login here since registration is handled by RegisterForm
       if (isLogin) {
-        const response = await authService.login({
+        console.log('Starting login process...');
+        console.log('API_URL:', API_URL);
+        console.log('Login data:', { email: formData.email, password: '***' });
+        
+        // Use direct axios call (revert to original working approach)
+        const response = await axios.post(`${API_URL}/auth/login`, {
           email: formData.email,
           password: formData.password
         });
+        
+        console.log('Login response:', response.data);
 
-        if (response.success && response.token) {
+        // Check for successful login
+        if (response.data.token) {
           // SUCCESS: Show success message
-          await showLoginSuccess(response.message || 'Login successful! Welcome back.');
+          await showLoginSuccess(response.data.msg || 'Login successful! Welcome back.');
 
           // Save token and user to localStorage
-          setToken(response.token);
-          setUser(response.user);
+          setToken(response.data.token);
+          setUser(response.data.user);
 
           // Update parent state
-          setCurrentUser(response.user);
+          setCurrentUser(response.data.user);
 
           onClose();
         } else {
           // FAILURE: Show error message
-          await showLoginError(response.message || 'Invalid credentials. Please check your email and password.');
+          await showLoginError(response.data.msg || 'Invalid credentials. Please check your email and password.');
         }
       }
     } catch (err) {
       // Enhanced error alert for network/server errors
       if (isLogin) {
-        await showLoginError(err.message || 'Login failed. Please check your credentials.');
+        await showLoginError(err.response?.data?.msg || 'Login failed. Please check your credentials.');
       } else {
         await showNetworkError(
-          err.message || 'Network error occurred. Please check your connection and try again.'
+          err.response?.data?.msg || 'Network error occurred. Please check your connection and try again.'
         );
       }
     }

@@ -61,14 +61,28 @@ export const authService = {
   login: async (credentials) => {
     try {
       const response = await authAPI.post('/login', credentials);
-      return {
-        success: response.data.success,
-        data: response.data,
-        message: response.data.msg,
-        token: response.data.token,
-        user: response.data.user
-      };
+      
+      // Handle both success and failure responses from the server
+      const success = response.data.success !== false; // Default to true unless explicitly false
+      
+      if (success && response.data.token) {
+        return {
+          success: true,
+          data: response.data,
+          message: response.data.msg,
+          token: response.data.token,
+          user: response.data.user
+        };
+      } else {
+        // Server returned success: false or no token
+        return {
+          success: false,
+          data: response.data,
+          message: response.data.msg || 'Invalid credentials. Please check your email and password.'
+        };
+      }
     } catch (error) {
+      // Network or server error
       throw {
         success: false,
         message: error.response?.data?.msg || 'Login failed. Please check your credentials.',

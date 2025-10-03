@@ -21,8 +21,11 @@ export const getToken = () => {
   const maxAge = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
   
   if (tokenAge > maxAge) {
-    // Token expired, clean up
-    logout();
+    // Token expired, clean up directly to avoid circular reference
+    localStorage.removeItem("token");
+    localStorage.removeItem("token_timestamp");
+    localStorage.removeItem("user");
+    localStorage.removeItem("user_timestamp");
     return null;
   }
   
@@ -66,14 +69,22 @@ export const getUser = () => {
     const maxAge = 24 * 60 * 60 * 1000; // 24 hours
     
     if (userAge > maxAge) {
-      logout();
+      // Direct cleanup to avoid circular reference
+      localStorage.removeItem("token");
+      localStorage.removeItem("token_timestamp");
+      localStorage.removeItem("user");
+      localStorage.removeItem("user_timestamp");
       return null;
     }
     
     return JSON.parse(user);
   } catch (error) {
     console.error('Error parsing user data:', error);
-    logout(); // Clear corrupted data
+    // Direct cleanup to avoid circular reference
+    localStorage.removeItem("token");
+    localStorage.removeItem("token_timestamp");
+    localStorage.removeItem("user");
+    localStorage.removeItem("user_timestamp");
     return null;
   }
 };
@@ -92,7 +103,11 @@ export const initializeAuth = async () => {
     return { isAuthenticated: true, user };
   } catch (error) {
     console.error('Error initializing auth:', error);
-    logout();
+    // Direct cleanup to avoid circular reference
+    localStorage.removeItem("token");
+    localStorage.removeItem("token_timestamp");
+    localStorage.removeItem("user");
+    localStorage.removeItem("user_timestamp");
     return { isAuthenticated: false, user: null };
   }
 };
