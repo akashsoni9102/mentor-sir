@@ -113,34 +113,34 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
 
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 flex flex-col gap-4 sm:gap-6 w-full 
-                   p-6 sm:p-8 md:p-10
+        className="relative z-10 flex flex-col gap-3 sm:gap-4 w-full 
+                   p-4 sm:p-6
                    bg-white hover:bg-gradient-to-br hover:from-white hover:to-purple-50
                    rounded-2xl lg:rounded-3xl shadow-xl hover:shadow-2xl
                    border border-gray-100 hover:border-purple-200
                    transition-all duration-500 hover:scale-105
                    backdrop-blur-sm"
       >
-        {/* Header */}
-        <div className="text-center mb-4 sm:mb-6">
-          <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
-            <div className="p-2 sm:p-3 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 shadow-lg">
-              <UserPlus className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+        {/* Header - More compact */}
+        <div className="text-center mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
+            <div className="p-2 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 shadow-lg">
+              <UserPlus className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
-            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-purple-500 animate-pulse" />
+            <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-purple-500 animate-pulse" />
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold 
+          <h2 className="text-lg sm:text-xl md:text-2xl font-bold 
                         bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent
                         leading-tight tracking-tight">
             Create Account
           </h2>
-          <p className="text-sm sm:text-base text-gray-600 mt-2">
+          <p className="text-xs sm:text-sm text-gray-600 mt-1">
             Join our UPSC preparation community
           </p>
         </div>
 
         {/* Name Fields */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
           <div className="relative group">
             <div className="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none">
               <User className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400 group-focus-within:text-purple-600 transition-colors" />
@@ -151,7 +151,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
               placeholder="First Name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4
+              className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-2.5 sm:py-3
                         text-sm sm:text-base
                         border border-gray-300 hover:border-purple-300 focus:border-purple-500
                         rounded-xl
@@ -171,7 +171,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
               placeholder="Last Name"
               value={formData.lastname}
               onChange={handleChange}
-              className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4
+              className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-2.5 sm:py-3
                         text-sm sm:text-base
                         border border-gray-300 hover:border-purple-300 focus:border-purple-500
                         rounded-xl
@@ -194,7 +194,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
             placeholder="Email Address"
             value={formData.email}
             onChange={handleChange}
-            className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4
+            className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-2.5 sm:py-3
                       text-sm sm:text-base
                       border border-gray-300 hover:border-purple-300 focus:border-purple-500
                       rounded-xl
@@ -216,7 +216,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
             placeholder="Password"
             value={formData.password}
             onChange={handleChange}
-            className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4
+            className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-2.5 sm:py-3
                       text-sm sm:text-base
                       border border-gray-300 hover:border-purple-300 focus:border-purple-500
                       rounded-xl
@@ -232,7 +232,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
           type="submit"
           disabled={isLoading}
           className="group relative overflow-hidden w-full
-                    px-6 py-3 sm:py-4 rounded-xl font-bold
+                    px-4 py-2.5 sm:py-3 rounded-xl font-bold
                     text-sm sm:text-base
                     text-white shadow-xl hover:shadow-2xl
                     transition-all duration-500 hover:scale-105 hover:-translate-y-1
@@ -255,17 +255,7 @@ const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, 
           </span>
         </button>
 
-        {/* Footer */}
-        <p className="text-xs sm:text-sm text-gray-600 text-center mt-2 sm:mt-4">
-          Already have an account?{" "}
-          <span 
-            onClick={onSwitchToLogin}
-            className="font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent 
-                       cursor-pointer hover:from-purple-700 hover:to-indigo-700 transition-all duration-300 hover:underline"
-          >
-            Sign In
-          </span>
-        </p>
+        {/* Footer removed - handled by parent AuthModal */}
       </form>
     </div>
   );

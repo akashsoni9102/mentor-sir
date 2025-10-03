@@ -102,16 +102,26 @@ export const authService = {
   // OTP verification
   verifyOTP: async (email, otp) => {
     try {
+      console.log('Sending OTP verification request:', { email, otp });
       const response = await authAPI.post('/verifyOtp', { email, otp });
+      
+      console.log('OTP API raw response:', response.data);
+      
+      // Handle both success and failure responses from the server
+      const success = response.data.success !== false; // Default to true unless explicitly false
+      
       return {
-        success: response.data.success,
+        success: success,
         data: response.data,
-        message: response.data.msg
+        message: response.data.msg || response.data.message,
+        token: response.data.token, // Include token if provided after OTP verification
+        user: response.data.user // Include user if provided after OTP verification
       };
     } catch (error) {
+      console.error('OTP verification API error:', error);
       throw {
         success: false,
-        message: error.response?.data?.msg || 'OTP verification failed. Please try again.',
+        message: error.response?.data?.msg || error.response?.data?.message || 'OTP verification failed. Please try again.',
         error: error.response?.data
       };
     }

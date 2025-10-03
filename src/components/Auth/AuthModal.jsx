@@ -31,6 +31,7 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
         console.log('Verifying OTP for:', otpEmail || formData.email, 'OTP:', otp);
         
         try {
+          // Try AuthService first
           const response = await authService.verifyOTP(otpEmail || formData.email, otp);
           console.log('OTP verification response:', response);
 
@@ -50,19 +51,99 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
           });
 
           if (response.success) {
-            setOtpMode(false);
-            setOtp(""); // Clear OTP
-            // If registration is complete, close modal
-            onClose();
+            // Check if OTP verification completed registration (token and user provided)
+            if (response.token && response.user) {
+              console.log('OTP verification completed registration, logging user in');
+              
+              // Save token and user to localStorage
+              setToken(response.token);
+              setUser(response.user);
+              
+              // Update parent state
+              setCurrentUser(response.user);
+              
+              // Clear OTP state
+              setOtpMode(false);
+              setOtp("");
+              
+              // Close modal
+              onClose();
+            } else {
+              console.log('OTP verification successful but no login data, switching to login');
+              
+              // OTP verified but no immediate login - switch to login form
+              setOtpMode(false);
+              setOtp("");
+              setIsLogin(true); // Switch to login mode
+            }
           }
-        } catch (error) {
-          console.error('OTP verification error:', error);
-          await Swal.fire({
-            title: "OTP Verification Failed ❌",
-            text: error.message || "Failed to verify OTP. Please try again.",
-            icon: "error",
-            confirmButtonColor: mainColor,
-          });
+        } catch (authServiceError) {
+          console.error('OTP verification via AuthService failed:', authServiceError);
+          
+          // Fallback to direct API call
+          try {
+            console.log('Falling back to direct OTP API call');
+            const directResponse = await axios.post(`${API_URL}/auth/verifyOtp`, {
+              email: otpEmail || formData.email,
+              otp: otp
+            });
+            
+            console.log('Direct OTP API response:', directResponse.data);
+            
+            const success = directResponse.data.success !== false;
+            
+            await Swal.fire({
+              title: success ? "OTP Verified! ✅" : "OTP Verification Failed ❌",
+              text: directResponse.data.msg || directResponse.data.message,
+              icon: success ? "success" : "error",
+              confirmButtonColor: mainColor,
+              background: success ? 
+                'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)' : 
+                'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
+              customClass: {
+                popup: `animate__animated ${success ? 'animate__bounceIn' : 'animate__shakeX'} shadow-2xl border-2 ${success ? 'border-green-200' : 'border-red-200'}`,
+                title: `${success ? 'text-green-800' : 'text-red-800'} font-bold text-xl`,
+                content: `${success ? 'text-green-700' : 'text-red-700'} font-medium`
+              }
+            });
+            
+            if (success) {
+              // Check if direct API provided token and user
+              if (directResponse.data.token && directResponse.data.user) {
+                console.log('Direct OTP verification completed registration, logging user in');
+                
+                // Save token and user to localStorage
+                setToken(directResponse.data.token);
+                setUser(directResponse.data.user);
+                
+                // Update parent state
+                setCurrentUser(directResponse.data.user);
+                
+                // Clear OTP state
+                setOtpMode(false);
+                setOtp("");
+                
+                // Close modal
+                onClose();
+              } else {
+                console.log('Direct OTP verification successful but no login data, switching to login');
+                
+                // OTP verified but no immediate login - switch to login form
+                setOtpMode(false);
+                setOtp("");
+                setIsLogin(true); // Switch to login mode
+              }
+            }
+            
+          } catch (directError) {
+            console.error('Direct OTP verification also failed:', directError);
+            await Swal.fire({
+              title: "OTP Verification Failed ❌",
+              text: directError.response?.data?.msg || "Failed to verify OTP. Please try again.",
+              icon: "error",
+              confirmButtonColor: mainColor,
+            });
+          }
         }
         return;
       }
