@@ -11,7 +11,7 @@ import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
 
 // Auth utils for persistent login
-import { getUser, initializeAuth, hasValidSession } from "./utils/auth";
+import { getUser, getToken, initializeAuth } from "./utils/auth";
 
 // Component to handle redirect logic
 function AppContent() {
@@ -22,40 +22,43 @@ function AppContent() {
 
   // Initialize authentication state on app start
   useEffect(() => {
-    const initAuth = async () => {
-      try {
-        const authState = await initializeAuth();
-        if (authState.isAuthenticated && authState.user) {
-          setCurrentUser(authState.user);
-        } else {
-          setCurrentUser(null);
-        }
-      } catch (error) {
-        console.error('Failed to initialize auth:', error);
+    console.log('App initializing...');
+    
+    try {
+      // Check for stored token and user
+      const token = getToken();
+      const user = getUser();
+      
+      console.log('Stored token:', !!token);
+      console.log('Stored user:', !!user);
+      
+      if (token && user) {
+        console.log('User found, setting current user:', user);
+        setCurrentUser(user);
+      } else {
+        console.log('No valid session found');
         setCurrentUser(null);
-      } finally {
-        setIsAuthLoading(false);
       }
-    };
-
-    initAuth();
+    } catch (error) {
+      console.error('Failed to initialize auth:', error);
+      setCurrentUser(null);
+    } finally {
+      setIsAuthLoading(false);
+    }
   }, []);
 
-  // Periodically check session validity
+  // Optional: Add a listener for storage changes (when user logs out in another tab)
   useEffect(() => {
-    if (!currentUser) return;
-
-    const checkSession = () => {
-      if (!hasValidSession()) {
+    const handleStorageChange = (e) => {
+      if (e.key === 'token' && !e.newValue) {
+        // Token was removed, user logged out
         setCurrentUser(null);
       }
     };
 
-    // Check session every 5 minutes
-    const sessionCheckInterval = setInterval(checkSession, 5 * 60 * 1000);
-
-    return () => clearInterval(sessionCheckInterval);
-  }, [currentUser]);
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   // Redirect to home on page reload (except for home page)
   useEffect(() => {

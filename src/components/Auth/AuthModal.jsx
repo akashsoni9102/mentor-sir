@@ -61,12 +61,22 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
 
         // Check for successful login
         if (response.data.token) {
-          // SUCCESS: Show success message
-          await showLoginSuccess(response.data.msg || 'Login successful! Welcome back.');
-
+          console.log('Login successful, saving token and user...');
+          console.log('Token:', response.data.token.substring(0, 20) + '...');
+          console.log('User:', response.data.user);
+          
           // Save token and user to localStorage
           setToken(response.data.token);
           setUser(response.data.user);
+          
+          // Verify they were saved
+          const savedToken = localStorage.getItem('token');
+          const savedUser = localStorage.getItem('user');
+          console.log('Verified - Token saved:', !!savedToken);
+          console.log('Verified - User saved:', !!savedUser);
+
+          // SUCCESS: Show success message
+          await showLoginSuccess(response.data.msg || 'Login successful! Welcome back.');
 
           // Update parent state
           setCurrentUser(response.data.user);

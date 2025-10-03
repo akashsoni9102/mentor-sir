@@ -5,10 +5,9 @@ import AuthModal from "./Auth/AuthModal";
 import { logout } from "../utils/auth";
 import logo from '../assets/logo.png'
 
-const Navbar = () => {
+const Navbar = ({ currentUser, setCurrentUser }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
@@ -101,7 +100,12 @@ const Navbar = () => {
           {currentUser ? (
             <div className="hidden md:flex items-center gap-4">
               <button
-                onClick={() => { logout(); setCurrentUser(null); }}
+                onClick={() => { 
+                  console.log('Logout clicked');
+                  logout(); 
+                  setCurrentUser(null); 
+                  console.log('User state cleared');
+                }}
                 className="h-10 px-6 rounded-full font-semibold text-base
                           transition-all duration-300 flex-shrink-0 flex items-center
                           hover:scale-105 hover:shadow-lg transform ease-out"
@@ -267,7 +271,13 @@ const Navbar = () => {
             {currentUser ? (
               <div className="pt-4 border-t border-gray-200">
                 <button
-                  onClick={() => { logout(); setCurrentUser(null); setIsOpen(false); }}
+                  onClick={() => { 
+                    console.log('Logout clicked (mobile)');
+                    logout(); 
+                    setCurrentUser(null); 
+                    setIsOpen(false);
+                    console.log('User state cleared (mobile)');
+                  }}
                   className="w-full h-12 px-6 rounded-full font-semibold 
                             transition-colors duration-300 flex items-center justify-center"
                   style={{ backgroundColor: mainColor, color: "#fff" }}
