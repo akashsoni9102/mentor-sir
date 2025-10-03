@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, User } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import AuthModal from "./Auth/AuthModal";
 import { logout } from "../utils/auth";
 import logo from '../assets/logo.png'
@@ -11,6 +11,7 @@ const Navbar = () => {
   const [currentUser, setCurrentUser] = useState(null);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const location = useLocation();
 
   const mainColor = "#9929EA";
   const hoverColor = "#B454FF";
@@ -69,19 +70,31 @@ const Navbar = () => {
 
           {/* Desktop Menu - Hidden on mobile/tablet, visible on desktop+ */}
           <ul className="hidden lg:flex lg:gap-6 xl:gap-8 text-base lg:text-lg xl:text-xl">
-            {navItems.map((item, idx) => (
-              <li key={idx}>
-                <Link
-                  to={item.path}
-                  style={{ color: mainColor }}
-                  className="transition-all duration-300 hover:text-purple-500 font-semibold
-                           whitespace-nowrap px-3 py-2 rounded-md hover:bg-purple-50
-                           hover:scale-105 hover:shadow-md transform ease-out"
-                >
-                  {item.text}
-                </Link>
-              </li>
-            ))}
+            {navItems.map((item, idx) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <li key={idx} className="relative">
+                  <Link
+                    to={item.path}
+                    style={{ color: mainColor }}
+                    className={`transition-all duration-300 hover:text-purple-500
+                               whitespace-nowrap px-3 py-2 rounded-md hover:bg-purple-50
+                               hover:scale-105 hover:shadow-md transform ease-out
+                               inline-block min-w-fit
+                               ${isActive ? 'font-bold' : 'font-semibold'}`}
+                  >
+                    {/* Invisible bold text to reserve space */}
+                    <span className="invisible font-bold absolute inset-0 px-3 py-2 pointer-events-none">
+                      {item.text}
+                    </span>
+                    {/* Visible text */}
+                    <span className="relative">
+                      {item.text}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Auth / Logout - Responsive sizing and positioning */}
@@ -223,19 +236,31 @@ const Navbar = () => {
             
             {/* Mobile Navigation Links */}
             <div className="flex flex-col gap-2">
-              {navItems.map((item, idx) => (
-                <Link
-                  key={idx}
-                  to={item.path}
-                  style={{ color: mainColor }}
-                  className="transition-colors duration-300 hover:text-purple-500 font-semibold
-                           p-3 rounded-md hover:bg-purple-50
-                           border-b border-gray-100 last:border-b-0"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.text}
-                </Link>
-              ))}
+              {navItems.map((item, idx) => {
+                const isActive = location.pathname === item.path;
+                return (
+                  <Link
+                    key={idx}
+                    to={item.path}
+                    style={{ color: mainColor }}
+                    className={`transition-colors duration-300 hover:text-purple-500
+                               p-3 rounded-md hover:bg-purple-50
+                               border-b border-gray-100 last:border-b-0
+                               relative inline-block w-full
+                               ${isActive ? 'font-bold' : 'font-semibold'}`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {/* Invisible bold text to reserve space */}
+                    <span className="invisible font-bold absolute inset-0 p-3 pointer-events-none">
+                      {item.text}
+                    </span>
+                    {/* Visible text */}
+                    <span className="relative">
+                      {item.text}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Mobile Auth Section */}

@@ -18,9 +18,16 @@ button, a, input, textarea, select {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Enhanced focus states */
+/* Enhanced focus states - remove outline for nav items */
 button:focus,
 a:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* Keep outline only for form inputs for accessibility */
 input:focus,
 textarea:focus,
 select:focus {
