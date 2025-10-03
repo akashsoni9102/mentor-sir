@@ -10,20 +10,52 @@ import Footer from "./components/Footer";
 import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
 
-// Optional: auth utils for persistent login
-import { getUser } from "./utils/auth";
+// Auth utils for persistent login
+import { getUser, initializeAuth, hasValidSession } from "./utils/auth";
 
 // Component to handle redirect logic
 function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Load user from localStorage on app start
+  // Initialize authentication state on app start
   useEffect(() => {
-    const user = getUser();
-    if (user) setCurrentUser(user);
+    const initAuth = async () => {
+      try {
+        const authState = await initializeAuth();
+        if (authState.isAuthenticated && authState.user) {
+          setCurrentUser(authState.user);
+        } else {
+          setCurrentUser(null);
+        }
+      } catch (error) {
+        console.error('Failed to initialize auth:', error);
+        setCurrentUser(null);
+      } finally {
+        setIsAuthLoading(false);
+      }
+    };
+
+    initAuth();
   }, []);
+
+  // Periodically check session validity
+  useEffect(() => {
+    if (!currentUser) return;
+
+    const checkSession = () => {
+      if (!hasValidSession()) {
+        setCurrentUser(null);
+      }
+    };
+
+    // Check session every 5 minutes
+    const sessionCheckInterval = setInterval(checkSession, 5 * 60 * 1000);
+
+    return () => clearInterval(sessionCheckInterval);
+  }, [currentUser]);
 
   // Redirect to home on page reload (except for home page)
   useEffect(() => {
@@ -35,6 +67,18 @@ function AppContent() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [navigate, location.pathname]);
+
+  // Show loading screen while initializing authentication
+  if (isAuthLoading) {
+    return (
+      <div className="fixed inset-0 bg-gradient-to-br from-purple-50 to-indigo-50 flex items-center justify-center z-50">
+        <div className="text-center">
+          <div className="w-12 h-12 mx-auto mb-4 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-lg font-semibold text-purple-700">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

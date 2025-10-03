@@ -1,16 +1,18 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2"; // ✅ Import SweetAlert2
 import { User, Mail, Lock, UserPlus, Sparkles } from "lucide-react";
-import { signup } from "./AuthService";
-import { setToken } from "../../utils/auth";
+import { authService } from "./AuthService";
+import { setToken, setUser } from "../../utils/auth";
+import { showRegistrationSuccess, showNetworkError } from "../../utils/sweetAlertConfig";
 
-const RegisterForm = ({ onSuccess }) => {
+const RegisterForm = ({ onSuccess, onSwitchToLogin, setCurrentUser, setOtpMode, setOtpEmail }) => {
   const [formData, setFormData] = useState({
     name: "",
     lastname: "",
     email: "",
     password: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -18,30 +20,68 @@ const RegisterForm = ({ onSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
+
     try {
-      const response = await signup(formData);
+      const response = await authService.signup(formData);
 
-      // ✅ SweetAlert for success
-      await Swal.fire({
-        title: "Registration Successful ✅",
-        text: response.data.msg || "You have registered successfully!",
-        icon: "success",
-        confirmButtonColor: "#2563eb", // Tailwind's blue-600
-      });
+      if (response.success) {
+        // Show success alert
+        await showRegistrationSuccess(response.message || "Account created successfully!");
 
-      if (response.data.token) {
-        setToken(response.data.token);
+        // Check if OTP verification is required
+        if (response.message && response.message.includes("OTP sent")) {
+          // Switch to OTP mode
+          if (setOtpMode && setOtpEmail) {
+            setOtpMode(true);
+            setOtpEmail(formData.email);
+          }
+        } else {
+          // Direct registration success - handle token and user
+          if (response.data.token && response.data.user) {
+            // Save token and user to localStorage
+            setToken(response.data.token);
+            setUser(response.data.user);
+
+            // Update parent state if callback provided
+            if (setCurrentUser) {
+              setCurrentUser(response.data.user);
+            }
+
+            // Close modal
+            onSuccess();
+          } else {
+            // Registration successful but no immediate login
+            // Switch to login form
+            if (onSwitchToLogin) {
+              onSwitchToLogin();
+            } else {
+              onSuccess();
+            }
+          }
+        }
+      } else {
+        // Show error for unsuccessful registration
+        await Swal.fire({
+          title: "Registration Failed!",
+          text: response.message || "Registration failed. Please try again.",
+          icon: "error",
+          confirmButtonColor: "#9929EA",
+          background: 'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
+          customClass: {
+            popup: 'animate__animated animate__shakeX shadow-2xl border-2 border-red-200',
+            title: 'text-red-800 font-bold text-xl',
+            content: 'text-red-700 font-medium'
+          }
+        });
       }
-
-      onSuccess(); // close modal
     } catch (error) {
-      // ✅ SweetAlert for error
-      Swal.fire({
-        title: "Error ❌",
-        text: error.response?.data?.msg || "Something went wrong. Please try again.",
-        icon: "error",
-        confirmButtonColor: "#2563eb",
-      });
+      // Enhanced error alert for network/server errors
+      await showNetworkError(
+        error.message || 'Registration failed. Please check your connection and try again.'
+      );
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -172,6 +212,7 @@ const RegisterForm = ({ onSuccess }) => {
         {/* Submit Button */}
         <button
           type="submit"
+          disabled={isLoading}
           className="group relative overflow-hidden w-full
                     px-6 py-3 sm:py-4 rounded-xl font-bold
                     text-sm sm:text-base
@@ -179,23 +220,31 @@ const RegisterForm = ({ onSuccess }) => {
                     transition-all duration-500 hover:scale-105 hover:-translate-y-1
                     bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
                     hover:from-purple-700 hover:via-purple-800 hover:to-indigo-700
-                    border-2 border-purple-500 hover:border-purple-400"
+                    border-2 border-purple-500 hover:border-purple-400
+                    disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:translate-y-0"
         >
           {/* Button shine effect */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
                          -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
           
           <span className="relative flex items-center justify-center gap-2 sm:gap-3">
-            <UserPlus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:animate-bounce" />
-            Create Account
+            {isLoading ? (
+              <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            ) : (
+              <UserPlus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:animate-bounce" />
+            )}
+            {isLoading ? "Creating Account..." : "Create Account"}
           </span>
         </button>
 
         {/* Footer */}
         <p className="text-xs sm:text-sm text-gray-600 text-center mt-2 sm:mt-4">
           Already have an account?{" "}
-          <span className="font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent 
-                         cursor-pointer hover:from-purple-700 hover:to-indigo-700 transition-all duration-300">
+          <span 
+            onClick={onSwitchToLogin}
+            className="font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent 
+                       cursor-pointer hover:from-purple-700 hover:to-indigo-700 transition-all duration-300 hover:underline"
+          >
             Sign In
           </span>
         </p>
