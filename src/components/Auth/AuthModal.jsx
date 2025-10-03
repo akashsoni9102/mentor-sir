@@ -3,6 +3,7 @@ import axios from "axios";
 import Swal from "sweetalert2"; // ✅ Import SweetAlert2
 import { User, Mail, Lock, UserPlus, Sparkles } from "lucide-react";
 import { setToken, setUser } from "../../utils/auth";
+import { showLoginSuccess, showLoginError, showNetworkError, showRegistrationSuccess } from "../../utils/sweetAlertConfig";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -55,12 +56,34 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
 
       const response = await axios.post(url, data);
 
-      await Swal.fire({
-        title: isLogin ? "Login" : "Registration",
-        text: response.data.msg,
-        icon: response.data.success ? "success" : "error",
-        confirmButtonColor: mainColor,
-      });
+      // Enhanced SweetAlert2 with custom styling for login
+      if (isLogin) {
+        if (response.data.success) {
+          // SUCCESS: Green tick with celebration 🎉
+          await showLoginSuccess(response.data.msg || 'Login successful! Welcome back.');
+        } else {
+          // FAILURE: Red cross with shake animation ❌
+          await showLoginError(response.data.msg || 'Invalid credentials. Please check your email and password.');
+        }
+      } else {
+        // Registration alert with enhanced styling
+        if (response.data.success) {
+          await showRegistrationSuccess(response.data.msg || 'Account created successfully!');
+        } else {
+          await Swal.fire({
+            title: "Registration Failed!",
+            text: response.data.msg,
+            icon: "error",
+            confirmButtonColor: mainColor,
+            background: 'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
+            customClass: {
+              popup: 'animate__animated animate__shakeX shadow-2xl border-2 border-red-200',
+              title: 'text-red-800 font-bold text-xl',
+              content: 'text-red-700 font-medium'
+            }
+          });
+        }
+      }
 
       if (!isLogin && response.data.msg.includes("OTP sent")) {
         setOtpMode(true);
@@ -75,12 +98,10 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
         onClose();
       }
     } catch (err) {
-      Swal.fire({
-        title: "Error",
-        text: err.response?.data?.msg || "Something went wrong",
-        icon: "error",
-        confirmButtonColor: mainColor,
-      });
+      // Enhanced error alert for network/server errors using utility function
+      await showNetworkError(
+        err.response?.data?.msg || 'Network error occurred. Please check your connection and try again.'
+      );
     }
   };
 
