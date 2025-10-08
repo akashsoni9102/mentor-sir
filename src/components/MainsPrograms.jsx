@@ -80,7 +80,7 @@ const MainsPrograms = () => {
         </h2>
 
         {/* Program Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
           {programs.map((program, idx) => {
             const IconComponent = program.icon;
             return (
@@ -102,7 +102,7 @@ const MainsPrograms = () => {
                   <IconComponent className="w-10 h-10 text-white" />
                 </div>
 
-                <div className="space-y-5 md:space-y-6">
+                <div className="space-y-6">
                   {/* Title & Subtitle */}
                   <div className="space-y-2">
                     <h3
@@ -114,17 +114,17 @@ const MainsPrograms = () => {
                     <p className="text-purple-500 font-medium text-lg">{program.subtitle}</p>
 
                     {/* Duration below subtitle */}
-                    <div className="inline-flex items-center gap-2 justify-center mt-3 bg-gradient-to-r from-purple-100 to-indigo-100 px-4 py-1.5 rounded-full border border-purple-200 shadow-sm">
+                    <div className="inline-flex items-center gap-2 justify-center mt-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-4 py-1 rounded-full border border-purple-200 shadow-sm">
                       <CalendarCheck className="w-4 h-4 text-purple-700" />
                       <span className="text-sm font-semibold text-purple-700">{program.duration}</span>
                     </div>
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-3">{program.description}</p>
+                  <p className="text-gray-600 leading-relaxed text-base md:text-lg">{program.description}</p>
 
                   {/* Features */}
-                  <div className="space-y-2.5 text-left max-w-md mx-auto mt-3">
+                  <div className="space-y-3 text-left max-w-md mx-auto">
                     {program.features.map((feature, featureIdx) => {
                       const FeatureIcon = feature.icon || CheckCircle;
                       return (
@@ -137,18 +137,18 @@ const MainsPrograms = () => {
                   </div>
 
                   {/* Bring a Friend Offer */}
-                  <div className="text-center mt-5 text-green-700 font-semibold text-lg">
+                  <div className="text-center mt-6 text-green-700 font-semibold text-lg">
                     Bring a Friend Offer: ₹10,999
                   </div>
 
                   {/* Price (just above enroll button) */}
-                  <div className="flex justify-center items-center gap-4 mt-2">
+                  <div className="flex justify-center items-center gap-3 mt-2">
                     <span className="text-purple-600 text-base line-through">{program.price.old}</span>
                     <span className="text-indigo-800 text-lg font-bold">{program.price.new}</span>
                   </div>
 
                   {/* Enroll Button */}
-                  <div className="pt-6">
+                  <div className="pt-4">
                     <EnrollButton title={program.title} amount={11999} />
                   </div>
                 </div>
