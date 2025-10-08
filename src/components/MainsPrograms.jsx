@@ -10,7 +10,6 @@ import {
   CalendarCheck,
   Layers,
   Heart,
-  IndianRupee,
 } from "lucide-react";
 import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
@@ -20,7 +19,10 @@ const MainsPrograms = () => {
       title: "Mains Training Program 2.0",
       subtitle: "Experience the power of right mentorship",
       description:
-        "A comprehensive program designed to strengthen your preparation with mentorship, structured study plans, and personalized guidance for UPSC Mains success.",
+        <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
+  A comprehensive program designed to strengthen your preparation with mentorship,
+  structured study plans, and personalized guidance for UPSC Mains success.
+</p>,
       features: [
         { name: "Expert Mentorship", icon: Award },
         { name: "Techniques of Answer Writing", icon: PenTool },
@@ -121,10 +123,12 @@ const MainsPrograms = () => {
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 leading-relaxed text-base md:text-lg">{program.description}</p>
+                  <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4">
+                    {program.description}
+                  </p>
 
                   {/* Features */}
-                  <div className="space-y-3 text-left max-w-md mx-auto">
+                  <div className="space-y-3 text-left max-w-md mx-auto mb-4">
                     {program.features.map((feature, featureIdx) => {
                       const FeatureIcon = feature.icon || CheckCircle;
                       return (
@@ -137,12 +141,12 @@ const MainsPrograms = () => {
                   </div>
 
                   {/* Bring a Friend Offer */}
-                  <div className="text-center mt-6 text-green-700 font-semibold text-lg">
+                  <div className="text-center mt-4 text-green-700 font-semibold text-lg">
                     Bring a Friend Offer: ₹10,999
                   </div>
 
                   {/* Price (just above enroll button) */}
-                  <div className="flex justify-center items-center gap-3 mt-2">
+                  <div className="flex justify-center items-center gap-3 mt-2 mb-4">
                     <span className="text-purple-600 text-base line-through">{program.price.old}</span>
                     <span className="text-indigo-800 text-lg font-bold">{program.price.new}</span>
                   </div>

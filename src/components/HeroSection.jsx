@@ -55,7 +55,7 @@ const HeroSection = () => {
         >
           <Star className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 fill-current" />
           <span className="text-sm sm:text-base font-semibold text-purple-700">
-            Premium Training Program
+            Mentorsir
           </span>
           <Star className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 fill-current" />
         </div>

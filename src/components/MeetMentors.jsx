@@ -21,8 +21,7 @@ const mentors = [
     lines: [
       "3 CSE and 2 Forest Mains",
       "Consistently scored 110+ marks in UPSC Prelims",
-      "Evaluation and Mentorship",
-      "Experience in top UPSC coaching institutes",
+      "Evaluation and Mentorship experience in top UPSC coaching institutes",
     ],
     experience: "3+ Years Experience",
   },

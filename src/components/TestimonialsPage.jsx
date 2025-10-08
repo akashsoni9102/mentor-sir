@@ -292,12 +292,11 @@ const TestimonialsPage = () => {
                        text-lg sm:text-xl md:text-2xl
                        font-medium leading-relaxed
                        max-w-2xl mx-auto">
-            Join the ranks of{" "}
+            Enroll now to experience the{" "}
             <span className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
-              SUCCESSFUL
+              POWER OF RIGHT MENTORSHIP
             </span>{" "}
             <br className="hidden sm:block" />
-            candidates who achieved their dreams with us
           </p>
         </div>
       </div>
