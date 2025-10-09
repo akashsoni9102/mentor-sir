@@ -1,12 +1,13 @@
 import React from "react";
 import { Sparkles, Star, Award } from "lucide-react";
-import img1 from "../assets/img1.jpg";
-import img2 from "../assets/img2.jpg";
+import mentor1 from "../assets/mentors/mentor1.jpeg";
+import mentor2 from "../assets/mentors/mentor2.jpeg";
+import mentor3 from "../assets/mentors/mentor3.jpeg";
 
 const mentors = [
   {
     name: "Mr. Rohit Patel",
-    photo: img1,
+    photo: mentor1,
     lines: [
       "IIT Roorkee Alumunus",
       "CSE and Forest Mains",
@@ -17,7 +18,7 @@ const mentors = [
   },
   {
     name: "Mr. Abhishek Goswami",
-    photo: img2,
+    photo: mentor2,
     lines: [
       "3 CSE and 2 Forest Mains",
       "Consistently scored 110+ marks in UPSC Prelims",
@@ -27,7 +28,7 @@ const mentors = [
   },
   {
     name: "Selected candidates and retired bureaucrats",
-    photo: img1,
+    photo: mentor3,
     lines: [
       "Real-world policy & governance insights",
       "Ethics mastery via case studies",

@@ -1,15 +1,21 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import axios from "axios";
 import Swal from "sweetalert2"; // ✅ Import SweetAlert2
 import { Sparkles, Star, Send, Mail, User, MessageCircle, Loader2 } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+
+
 const ContactUs = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
 
   const mainColor = "#9929EA"; // Brand color
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -299,9 +305,9 @@ const ContactUs = () => {
               <span className="text-sm font-semibold text-green-700">
                 Call Us:
               </span>
-              <a href="tel:+919999999999" 
+              <a href="tel:+919131470459" 
                  className="text-sm font-bold text-green-600 hover:text-green-800 transition-colors duration-300">
-                +91 9999999999
+                +91 9131470459
               </a>
             </div>
           </div>

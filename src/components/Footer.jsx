@@ -1,10 +1,14 @@
-import React from "react";
+import React,{useEffect} from "react";
 import { Link } from "react-router-dom";
 import { Instagram, Youtube, Send } from "lucide-react"; // Send = Telegram icon substitute
 
 const Footer = () => {
   const mainColor = "#9929EA"; // Brand color
   const hoverColor = "#B454FF"; // Hover color
+
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
 
   return (
     <footer
