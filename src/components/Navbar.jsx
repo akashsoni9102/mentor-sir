@@ -51,7 +51,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                      hover:shadow-xl hover:bg-white`}
       >
         <div className="flex justify-between items-center max-w-7xl mx-auto">
-          {/* ✅ Larger Logo without changing navbar height */}
+          {/* Logo */}
           <Link
             to="/"
             className="flex items-center flex-shrink-0 h-10 overflow-hidden"
@@ -61,9 +61,9 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               alt="Mentorsir Logo"
               className="object-contain transition-transform duration-300 hover:scale-105"
               style={{
-                height: "40px", // Increased size (used to be 27px)
+                height: "40px",
                 width: "auto",
-                transform: "translateY(2px)", // small vertical balance tweak
+                transform: "translateY(2px)",
               }}
             />
           </Link>
@@ -90,9 +90,10 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
             })}
           </ul>
 
-          {/* Auth Buttons */}
+          {/* Desktop Auth Buttons */}
           {currentUser ? (
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-4">
+              {/* Logout Button */}
               <button
                 onClick={() => {
                   logout();
@@ -112,6 +113,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 Logout
               </button>
 
+              {/* User Avatar */}
               <div className="relative">
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center
@@ -136,7 +138,8 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               </div>
             </div>
           ) : (
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-4">
+              {/* Desktop Login Button */}
               <button
                 onClick={() => setShowAuth(true)}
                 className="h-10 px-6 rounded-full font-semibold text-base
@@ -152,6 +155,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 Login
               </button>
 
+              {/* Desktop User Icon */}
               <div className="relative">
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center
@@ -172,17 +176,24 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
             </div>
           )}
 
-          {/* Mobile Menu Toggle */}
-          <div className="lg:hidden flex items-center gap-3">
+          {/* Mobile Auth Button + Menu Toggle */}
+          <div className="lg:hidden flex items-center gap-2">
+            {!currentUser && (
+              <button
+                onClick={() => setShowAuth(true)}
+                className="h-9 px-4 rounded-full font-semibold text-sm
+                           bg-purple-700 text-white
+                           transition-colors duration-300 hover:bg-purple-600"
+              >
+                Login
+              </button>
+            )}
+
             <button
               className="p-1 hover:bg-purple-50 rounded-md transition-colors duration-200"
               onClick={() => setIsOpen(!isOpen)}
             >
-              {isOpen ? (
-                <X size={24} color={mainColor} />
-              ) : (
-                <Menu size={24} color={mainColor} />
-              )}
+              {isOpen ? <X size={24} color={mainColor} /> : <Menu size={24} color={mainColor} />}
             </button>
           </div>
         </div>
@@ -217,6 +228,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
         )}
       </nav>
 
+      {/* Auth Modal */}
       {showAuth && (
         <AuthModal
           onClose={() => setShowAuth(false)}

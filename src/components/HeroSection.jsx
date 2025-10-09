@@ -87,7 +87,7 @@ const HeroSection = () => {
         {/* Swapped Buttons */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
           {/* Now white button (View Details) */}
-          <Link to="/mains-programs" className="w-full sm:w-auto">
+          <Link to="/mains-programs" className="w-auto sm:w-auto">
             <button
               className="relative overflow-hidden
                           w-full sm:w-auto px-8 py-4 rounded-full font-bold text-lg
@@ -113,7 +113,7 @@ const HeroSection = () => {
           <a
             href={randompdf}
             download="MainsTrainingBrochure.pdf"
-            className="group w-full sm:w-auto"
+            className="group w-auto sm:w-auto"
           >
             <button
               className="group relative overflow-hidden
