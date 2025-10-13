@@ -44,7 +44,7 @@ const Footer = () => {
                              hover:from-purple-300 hover:to-indigo-300 transition-all duration-300
                              group-hover:scale-110 cursor-pointer"
               >
-                M|S
+                m|s
               </h3>
             </Link>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-xs mx-auto md:mx-0">
@@ -138,7 +138,7 @@ const Footer = () => {
             <p className="text-gray-400 text-xs sm:text-sm text-center sm:text-left">
               © {new Date().getFullYear()}{" "}
               <span className="font-semibold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-                M|S
+                m|s
               </span>
               . All rights reserved.
             </p>
