@@ -10,7 +10,7 @@ import {
 
 const SweetAlertDemo = () => {
   const handleLoginSuccess = () => {
-    showLoginSuccess('Welcome back! You have successfully logged in.');
+    showLoginSuccess('Welcome! You have successfully logged in.');
   };
 
   const handleLoginError = () => {

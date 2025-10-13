@@ -132,10 +132,10 @@ export const infoAlert = {
  */
 
 // Login Success Alert
-export const showLoginSuccess = (message = 'Welcome back! Login successful.') => {
+export const showLoginSuccess = (message = 'Welcome! Login successful.') => {
   return Swal.fire({
     ...successAlert,
-    title: 'Welcome Back! 🎉',
+    title: 'Welcome! 🎉',
     text: message,
     confirmButtonText: '🚀 Continue'
   });
