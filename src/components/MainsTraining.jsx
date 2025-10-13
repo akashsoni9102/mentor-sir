@@ -1,6 +1,6 @@
 import React from "react";
 import { Users, PenTool, Target, UserCheck, Shield, RotateCcw, Download, Sparkles, Star } from "lucide-react";
-import randompdf from "../assets/randompdf.pdf";
+import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 
 const trainings = [
   { name: "Mentorship", icon: Users, color: "from-purple-500 to-indigo-500" },
@@ -127,7 +127,7 @@ const MainsTraining = () => {
 
         {/* Download Button */}
         <div className="flex justify-center">
-          <a href={randompdf} download="MainsTrainingBrochure.pdf" className="group">
+          <a href={MTP_brochure} download="MainsTrainingBrochure.pdf" className="group">
             <button className="relative overflow-hidden
                               px-8 py-4 rounded-full font-bold text-lg
                               text-white shadow-xl hover:shadow-2xl

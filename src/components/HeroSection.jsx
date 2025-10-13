@@ -10,7 +10,7 @@ import {
   Youtube,
   Send,
 } from "lucide-react";
-import randompdf from "../assets/randompdf.pdf";
+import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 
 const HeroSection = () => {
   const mainColor = "#9929EA";
@@ -118,7 +118,7 @@ const HeroSection = () => {
           </Link>
 
           <a
-            href={randompdf}
+            href={MTP_brochure}
             download="MainsTrainingBrochure.pdf"
             className="group w-auto sm:w-auto"
           >
