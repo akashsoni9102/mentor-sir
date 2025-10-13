@@ -1,17 +1,15 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-import Swal from "sweetalert2"; // ✅ Import SweetAlert2
+import Swal from "sweetalert2";
 import { Sparkles, Star, Send, Mail, User, MessageCircle, Loader2 } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL;
-
-
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const mainColor = "#9929EA"; // Brand color
+  const mainColor = "#9929EA";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -24,7 +22,6 @@ const ContactUs = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Add validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       Swal.fire({
         title: "Validation Error ❌",
@@ -36,71 +33,26 @@ const ContactUs = () => {
       return;
     }
 
-    console.log('Sending contact message:', formData);
-    console.log('API URL:', API_URL);
-
     try {
-      // Try multiple possible endpoints
-      let response;
-      let success = false;
-      
-      // First try: /api/send-message
-      try {
-        console.log('Trying endpoint: /api/send-message');
-        response = await axios.post(`${API_URL}/api/send-message`, formData);
-        success = true;
-        console.log('Success with /api/send-message:', response.data);
-      } catch (error1) {
-        console.log('Failed with /api/send-message:', error1.response?.status, error1.response?.data);
-        
-        // Second try: /api/contact
-        try {
-          console.log('Trying endpoint: /api/contact');
-          response = await axios.post(`${API_URL}/api/contact`, formData);
-          success = true;
-          console.log('Success with /api/contact:', response.data);
-        } catch (error2) {
-          console.log('Failed with /api/contact:', error2.response?.status, error2.response?.data);
-          
-          // Third try: /contact
-          try {
-            console.log('Trying endpoint: /contact');
-            response = await axios.post(`${API_URL}/contact`, formData);
-            success = true;
-            console.log('Success with /contact:', response.data);
-          } catch (error3) {
-            console.log('Failed with /contact:', error3.response?.status, error3.response?.data);
-            
-            // If all fail, throw the original error
-            throw error1;
-          }
+      const response = await axios.post(`${API_URL}/send-message`, formData);
+
+      Swal.fire({
+        title: "Message Sent ✅",
+        text: response.data.msg || response.data.message || "Your message has been sent successfully! We'll get back to you soon.",
+        icon: "success",
+        confirmButtonColor: mainColor,
+        background: 'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)',
+        customClass: {
+          popup: 'animate__animated animate__bounceIn shadow-2xl border-2 border-green-200',
+          title: 'text-green-800 font-bold text-xl',
+          content: 'text-green-700 font-medium'
         }
-      }
+      });
 
-      if (success) {
-        // ✅ SweetAlert for success
-        await Swal.fire({
-          title: "Message Sent ✅",
-          text: response.data.msg || response.data.message || "Your message has been sent successfully! We'll get back to you soon.",
-          icon: "success",
-          confirmButtonColor: mainColor,
-          background: 'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)',
-          customClass: {
-            popup: 'animate__animated animate__bounceIn shadow-2xl border-2 border-green-200',
-            title: 'text-green-800 font-bold text-xl',
-            content: 'text-green-700 font-medium'
-          }
-        });
-
-        // Clear form on success
-        setFormData({ name: "", email: "", message: "" });
-      }
+      setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      console.error('All contact endpoints failed:', err);
-      console.error('Error response:', err.response?.data);
-      console.error('Error status:', err.response?.status);
-      
-      // ✅ Enhanced SweetAlert for error
+      console.error("Failed to send message:", err);
+
       Swal.fire({
         title: "Message Failed ❌",
         text: err.response?.data?.msg || err.response?.data?.message || err.response?.data?.error || "Failed to send message. Please try again later or contact us directly.",
@@ -112,7 +64,7 @@ const ContactUs = () => {
           title: 'text-red-800 font-bold text-xl',
           content: 'text-red-700 font-medium'
         },
-        footer: '<p class="text-sm text-gray-600">You can also call us at <strong>+91 9999999999</strong></p>'
+        footer: '<p class="text-sm text-gray-600">You can also call us at <strong>+91 9131470459</strong></p>'
       });
     } finally {
       setLoading(false);
@@ -134,7 +86,6 @@ const ContactUs = () => {
         <div className="absolute bottom-20 left-16 xs:bottom-24 xs:left-20 sm:bottom-28 sm:left-24 md:bottom-32 md:left-28 lg:bottom-40 lg:left-32 xl:bottom-48 xl:left-40 2xl:bottom-56 2xl:left-48 3xl:bottom-64 3xl:left-56 4xl:bottom-80 4xl:left-64 animate-pulse delay-700">
           <Sparkles className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-9 lg:h-9 xl:w-11 xl:h-11 2xl:w-13 2xl:h-13 3xl:w-15 3xl:h-15 4xl:w-18 4xl:h-18 text-indigo-300 opacity-50" />
         </div>
-        
         {/* Gradient orbs */}
         <div className="absolute top-10 left-10 xs:top-12 xs:left-12 sm:top-16 sm:left-16 md:top-20 md:left-20 lg:top-24 lg:left-24 xl:top-28 xl:left-28 2xl:top-32 2xl:left-32 3xl:top-40 3xl:left-40 4xl:top-48 4xl:left-48 
                        w-32 h-32 xs:w-40 xs:h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96 2xl:w-112 2xl:h-112 3xl:w-128 3xl:h-128 4xl:w-144 4xl:h-144 
@@ -271,7 +222,6 @@ const ContactUs = () => {
                         border-2 border-purple-500 hover:border-purple-400
                         ${loading ? "opacity-70 cursor-not-allowed" : ""}`}
             >
-              {/* Button shine effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
                              -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               
@@ -284,7 +234,7 @@ const ContactUs = () => {
                 {loading ? "Sending..." : "Send Message"}
               </span>
             </button>
-        </form>
+          </form>
 
           {/* Footer Message */}
           <div className="text-center mt-8 space-y-4">
