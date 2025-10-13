@@ -58,7 +58,7 @@ const MainsTraining = () => {
                       mb-12 sm:mb-16 md:mb-20
                       bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent
                       leading-tight tracking-tight">
-          We Train You
+          Features of MTP 2.0
         </h2>
 
         {/* Training Cards Grid - 3 per row on medium+ screens */}

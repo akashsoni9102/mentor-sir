@@ -1,6 +1,15 @@
-import React,{useEffect} from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Star, Download, ArrowRight, Sparkles, PhoneCall } from "lucide-react";
+import {
+  Star,
+  Download,
+  ArrowRight,
+  Sparkles,
+  PhoneCall,
+  Instagram,
+  Youtube,
+  Send,
+} from "lucide-react";
 import randompdf from "../assets/randompdf.pdf";
 
 const HeroSection = () => {
@@ -14,10 +23,10 @@ const HeroSection = () => {
   return (
     <section
       className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50 
-                       text-center 
-                       pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28
-                       pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28
-                       px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
+                 text-center 
+                 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28
+                 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28
+                 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
     >
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -51,7 +60,7 @@ const HeroSection = () => {
         >
           <Star className="w-5 h-5 text-purple-600 fill-current" />
           <span className="text-base font-semibold text-purple-700">
-            Mentorsir
+            MTP 2.0
           </span>
           <Star className="w-5 h-5 text-purple-600 fill-current" />
         </div>
@@ -65,7 +74,7 @@ const HeroSection = () => {
         >
           MAINS TRAINING
           <br className="hidden sm:block" />
-          <span className="block sm:inline"> PROGRAM [MTP 2.0]</span>
+          <span className="block sm:inline"> PROGRAM</span>
         </h1>
 
         {/* Subtitle */}
@@ -84,9 +93,8 @@ const HeroSection = () => {
           </p>
         </div>
 
-        {/* Swapped Buttons */}
+        {/* Buttons */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-          {/* Now white button (View Details) */}
           <Link to="/mains-programs" className="w-auto sm:w-auto">
             <button
               className="relative overflow-hidden
@@ -109,7 +117,6 @@ const HeroSection = () => {
             </button>
           </Link>
 
-          {/* Now gradient button (Download Brochure) */}
           <a
             href={randompdf}
             download="MainsTrainingBrochure.pdf"
@@ -141,7 +148,7 @@ const HeroSection = () => {
         </div>
 
         {/* Footer Info */}
-        <div className="mt-16 pt-8 border-t border-purple-200">
+        <div className="mt-16 pt-8 border-t border-purple-200 space-y-6">
           <p className="text-lg text-gray-500 font-medium flex justify-center items-center gap-3">
             <span className="flex items-center gap-2">
               <PhoneCall className="w-5 h-5 text-purple-600 animate-pulse" />
@@ -154,6 +161,37 @@ const HeroSection = () => {
               +91 9131470459
             </a>
           </p>
+
+          {/* Social Links */}
+          <div className="flex justify-center items-center gap-6">
+            <p className="text-gray-600 font-medium">Follow us on:</p>
+            <div className="flex items-center gap-5">
+              <a
+                href="https://instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pink-600 hover:text-pink-700 transition-transform duration-300 hover:scale-125"
+              >
+                <Instagram className="w-6 h-6" />
+              </a>
+              <a
+                href="https://t.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-500 hover:text-blue-600 transition-transform duration-300 hover:scale-125"
+              >
+                <Send className="w-6 h-6" />
+              </a>
+              <a
+                href="https://youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-red-600 hover:text-red-700 transition-transform duration-300 hover:scale-125"
+              >
+                <Youtube className="w-6 h-6" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

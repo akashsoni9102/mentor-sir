@@ -10,8 +10,8 @@ import testi7 from "../assets/testimonials/testi7.jpeg";
 import testi8 from "../assets/testimonials/testi8.jpeg";
 
 const testimonials = [
-  { name: "Cherish", photo: testi1 },
-  { name: "Cherish", photo: testi2 },
+  { name: "Lalita", photo: testi1 },
+  { name: "Lalita", photo: testi2 },
   { name: "Yashvi Khatri", photo: testi3 },
   { name: "Vedika Payak", photo: testi4 },
   { name: "Padma", photo: testi5 },
@@ -167,7 +167,7 @@ const TestimonialsPage = () => {
                                 src={testimonial.photo}
                                 alt={testimonial.name}
                                 className="w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80
-                                           object-cover rounded-2xl
+                                           object-contain rounded-2xl
                                            shadow-md hover:shadow-xl transition-transform duration-500 
                                            group-hover:scale-110"
                               />
