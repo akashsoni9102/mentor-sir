@@ -167,7 +167,7 @@ const HeroSection = () => {
             <p className="text-gray-600 font-medium">Follow us on:</p>
             <div className="flex items-center gap-5">
               <a
-                href="https://instagram.com/"
+                href="https://www.instagram.com/mentorsir.official?igsh=MWxqMXoycTBuam9tOQ=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-pink-600 hover:text-pink-700 transition-transform duration-300 hover:scale-125"
@@ -175,7 +175,7 @@ const HeroSection = () => {
                 <Instagram className="w-6 h-6" />
               </a>
               <a
-                href="https://t.me/"
+                href="https://t.me/mentorsir"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-500 hover:text-blue-600 transition-transform duration-300 hover:scale-125"
@@ -183,7 +183,7 @@ const HeroSection = () => {
                 <Send className="w-6 h-6" />
               </a>
               <a
-                href="https://youtube.com/"
+                href="https://m.youtube.com/@mentorsir.official"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-red-600 hover:text-red-700 transition-transform duration-300 hover:scale-125"
