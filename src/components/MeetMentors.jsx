@@ -1,8 +1,8 @@
 import React from "react";
 import { Sparkles, Star, Award } from "lucide-react";
-import mentor1 from "../assets/mentors/mentor1.jpeg";
+import mentor1 from "../assets/mentors/mentor1.png";
 import mentor2 from "../assets/mentors/mentor2.jpeg";
-import mentor3 from "../assets/mentors/mentor3.jpeg";
+import mentor3 from "../assets/mentors/mentor3.png";
 
 const mentors = [
   {
@@ -101,7 +101,7 @@ const MeetMentors = () => {
                 <img
                   src={mentor.photo}
                   alt={mentor.name}
-                  className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover
+                  className="w-32 h-32 md:w-36 md:h-36 rounded-full object-contain
                              border-2 border-purple-400 shadow-lg ring-2 ring-purple-100"
                 />
               </div>

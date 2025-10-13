@@ -9,15 +9,16 @@ import testi6 from "../assets/testimonials/testi6.jpeg";
 import testi7 from "../assets/testimonials/testi7.jpeg";
 import testi8 from "../assets/testimonials/testi8.jpeg";
 
+// Lalita, Lalita, Yashvi Khatri, Vedika Payak, Padma, Niti, Minakshi, Amrita Antil
 const testimonials = [
-  { name: "Lalita", photo: testi1 },
-  { name: "Lalita", photo: testi2 },
-  { name: "Yashvi Khatri", photo: testi3 },
-  { name: "Vedika Payak", photo: testi4 },
-  { name: "Padma", photo: testi5 },
-  { name: "Niti", photo: testi6 },
-  { name: "Minakshi", photo: testi7 },
-  { name: "Amrita Antil", photo: testi8 },
+  { name: "", photo: testi1 },
+  { name: "", photo: testi2 },
+  { name: "", photo: testi3 },
+  { name: "", photo: testi4 },
+  { name: "", photo: testi5 },
+  { name: "", photo: testi6 },
+  { name: "", photo: testi7 },
+  { name: "", photo: testi8 },
 ];
 
 const TestimonialsPage = () => {
@@ -175,7 +176,7 @@ const TestimonialsPage = () => {
 
                             {/* Light black, italic, prefixed with ~ */}
                             <h4 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-800 italic">
-                              ~ {testimonial.name}
+                              {/*~*/} {testimonial.name}
                             </h4>
                           </div>
                         </div>
