@@ -20,7 +20,9 @@ const MainsPrograms = () => {
       subtitle: "Experience the power of right mentorship",
       description: (
         <div className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness ...
+          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
+          build clarity, focus, and discipline - guiding aspirants to write
+          better and grow consistently.
         </div>
       ),
       features: [
@@ -127,9 +129,8 @@ const MainsPrograms = () => {
                   </div>
 
                   {/* Description */}
-                  
-                    {program.description}
-               
+
+                  {program.description}
 
                   {/* Features */}
                   <div className="space-y-3 text-left max-w-md mx-auto mb-4">
