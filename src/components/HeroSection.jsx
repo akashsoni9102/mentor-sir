@@ -117,12 +117,39 @@ const HeroSection = () => {
             </button>
           </Link>
 
-          <a
+          {/* <a
             href={MTP_brochure}
             download="MainsTrainingBrochure.pdf"
             className="group w-auto sm:w-auto"
-          >
+          > */}
             <button
+              onClick={() => {
+                const fileUrl = MTP_brochure;
+                const fileName = "MainsTrainingBrochure.pdf";
+
+                // Create a temporary link and trigger download
+                const link = document.createElement("a");
+                link.href = fileUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Show desktop notification
+                if (Notification.permission === "granted") {
+                  new Notification("Download Complete", {
+                    body: `${fileName} has been downloaded successfully!`,
+                  });
+                } else if (Notification.permission !== "denied") {
+                  Notification.requestPermission().then((permission) => {
+                    if (permission === "granted") {
+                      new Notification("Download Complete", {
+                        body: `${fileName} has been downloaded successfully!`,
+                      });
+                    }
+                  });
+                }
+              }}
               className="group relative overflow-hidden
                           w-full sm:w-auto px-8 py-4 rounded-full font-bold text-lg
                           text-white shadow-lg hover:shadow-2xl
@@ -144,7 +171,7 @@ const HeroSection = () => {
                 Download Brochure
               </span>
             </button>
-          </a>
+          {/* </a> */}
         </div>
 
         {/* Footer Info */}

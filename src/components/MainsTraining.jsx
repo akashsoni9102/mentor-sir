@@ -91,7 +91,9 @@ const MainsTraining = () => {
         <div className="flex justify-center mb-6">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-6 py-3 rounded-full border border-purple-200 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
             <Star className="w-5 h-5 text-purple-600 fill-current" />
-            <span className="text-base font-semibold text-purple-700">Training Excellence</span>
+            <span className="text-base font-semibold text-purple-700">
+              Training Excellence
+            </span>
             <Star className="w-5 h-5 text-purple-600 fill-current" />
           </div>
         </div>
@@ -111,7 +113,9 @@ const MainsTraining = () => {
                 className="group relative flex flex-col justify-start bg-white rounded-3xl shadow-lg p-6 md:p-8 text-center border border-gray-100 hover:border-purple-200 transition-all duration-500 hover:scale-105 hover:-translate-y-2 cursor-pointer"
               >
                 {/* Icon */}
-                <div className={`mx-auto mb-5 w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br ${training.color} flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}>
+                <div
+                  className={`mx-auto mb-5 w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br ${training.color} flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}
+                >
                   <IconComponent className="w-12 h-12 text-white" />
                 </div>
 
@@ -126,11 +130,21 @@ const MainsTraining = () => {
                     <li key={i} className="flex items-start gap-3">
                       {/* Arrow bullet */}
                       <span className="flex-shrink-0 mt-1">
-                        <svg className="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                        <svg
+                          className="w-4 h-4 text-purple-500"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M10.293 15.707a1 1 0 010-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z"
+                            clipRule="evenodd"
+                          />
                         </svg>
                       </span>
-                      <span className="text-gray-700 text-sm sm:text-base md:text-lg">{point}</span>
+                      <span className="text-gray-700 text-sm sm:text-base md:text-lg">
+                        {point}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -157,14 +171,47 @@ const MainsTraining = () => {
 
         {/* Download Button */}
         <div className="flex justify-center">
-          <a href={MTP_brochure} download="MainsTrainingBrochure.pdf" className="group">
-            <button className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 border-2 border-purple-500 hover:border-purple-400">
+          {/* <a
+            href={MTP_brochure}
+            download="MainsTrainingBrochure.pdf"
+            className="group"
+          > */}
+            <button
+              onClick={() => {
+    const fileUrl = MTP_brochure;
+    const fileName = "MainsTrainingBrochure.pdf";
+
+    // Create a temporary link and trigger download
+    const link = document.createElement("a");
+    link.href = fileUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // Show desktop notification
+    if (Notification.permission === "granted") {
+      new Notification("Download Complete", {
+        body: `${fileName} has been downloaded successfully!`,
+      });
+    } else if (Notification.permission !== "denied") {
+      Notification.requestPermission().then((permission) => {
+        if (permission === "granted") {
+          new Notification("Download Complete", {
+            body: `${fileName} has been downloaded successfully!`,
+          });
+        }
+      });
+    }
+  }}
+              className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 border-2 border-purple-500 hover:border-purple-400"
+            >
               <span className="relative flex items-center justify-center gap-3">
                 <Download className="w-5 h-5 group-hover:animate-bounce" />
                 Download Training Guide
               </span>
             </button>
-          </a>
+          {/* </a> */}
         </div>
       </div>
     </section>

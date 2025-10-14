@@ -167,7 +167,9 @@ const MainsPrograms = () => {
 
                   {/* Enroll Button */}
                   <div className="pt-4">
-                    <EnrollButton title={program.title} amount={11999} />
+                    <EnrollButton formUrl="https://forms.gle/QFSP5adrb9qEdPPK7" />
+
+                    {/* <EnrollButton title={program.title} amount={11999} /> */}
                   </div>
                 </div>
               </div>

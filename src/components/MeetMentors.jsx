@@ -1,8 +1,9 @@
 import React from "react";
 import { Sparkles, Star, Award } from "lucide-react";
-import mentor1 from "../assets/mentors/mentor1.png";
+import mentor1 from "../assets/mentors/mentor1.jpeg";
 import mentor2 from "../assets/mentors/mentor2.jpeg";
-import mentor3 from "../assets/mentors/mentor3.png";
+import mentor3 from "../assets/mentors/mentor3.jpeg";
+import mentor4 from "../assets/mentors/mentor4.jpg";
 
 const mentors = [
   {
@@ -26,9 +27,20 @@ const mentors = [
     ],
     experience: "3+ Years Experience",
   },
+   {
+    name: "Mr. Wazid Hussain",
+    photo: mentor3,
+    lines: [
+      "IIT Roorkee Alumunus",
+      "HPSC Mains",
+      "Mentorship & Evaluation experience at Top UPSC coachings institutes",
+      "Fitness trainer for Army personnel &  Cricket coach",
+    ],
+    experience: "2+ Years Experience",
+  },
   {
     name: "Selected candidates and retired bureaucrats",
-    photo: mentor3,
+    photo: mentor4,
     lines: [
       "Real-world policy & governance insights",
       "Ethics mastery via case studies",
@@ -101,7 +113,7 @@ const MeetMentors = () => {
                 <img
                   src={mentor.photo}
                   alt={mentor.name}
-                  className="w-32 h-32 md:w-36 md:h-36 rounded-full object-contain
+                  className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover
                              border-2 border-purple-400 shadow-lg ring-2 ring-purple-100"
                 />
               </div>
