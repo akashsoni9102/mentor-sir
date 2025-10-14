@@ -178,7 +178,45 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
 
           {/* Mobile Auth Button + Menu Toggle */}
           <div className="lg:hidden flex items-center gap-2">
-            {!currentUser && (
+            {currentUser ? (
+              <>
+                {/* Logout Button */}
+                <button
+                  onClick={() => {
+                    logout();
+                    setCurrentUser(null);
+                    setIsOpen(false);
+                  }}
+                  className="h-9 px-4 rounded-full font-semibold text-sm
+                             bg-purple-700 text-white
+                             transition-colors duration-300 hover:bg-purple-600"
+                >
+                  Logout
+                </button>
+
+                {/* User Avatar */}
+                <div
+                  className="w-8 h-8 rounded-full flex items-center justify-center
+                             bg-gradient-to-br from-white/20 to-white/5
+                             backdrop-blur-md border border-white/30
+                             shadow-lg hover:shadow-xl
+                             transition-all duration-300 hover:scale-105
+                             cursor-pointer"
+                  style={{
+                    background: `linear-gradient(135deg, ${mainColor}15, ${mainColor}05)`,
+                    borderColor: `${mainColor}30`,
+                  }}
+                >
+                  <span
+                    className="font-bold text-sm uppercase"
+                    style={{ color: mainColor }}
+                  >
+                    {currentUser.name?.charAt(0) || ""}
+                    {currentUser.lastname?.charAt(0) || ""}
+                  </span>
+                </div>
+              </>
+            ) : (
               <button
                 onClick={() => setShowAuth(true)}
                 className="h-9 px-4 rounded-full font-semibold text-sm
@@ -189,6 +227,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               </button>
             )}
 
+            {/* Menu Toggle */}
             <button
               className="p-1 hover:bg-purple-50 rounded-md transition-colors duration-200"
               onClick={() => setIsOpen(!isOpen)}
