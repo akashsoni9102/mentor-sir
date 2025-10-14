@@ -62,6 +62,7 @@ const EnrollButton = ({ title, amount = 1000000 }) => {
   return (
     <button
       onClick={openRazorpay}
+      disabled={true}
       style={{
         padding: "10px 20px",
         background: "#9929EA",
