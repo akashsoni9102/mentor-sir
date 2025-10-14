@@ -1,4 +1,4 @@
-import React,{useEffect} from "react";
+import React from "react";
 import {
   Sparkles,
   Star,
@@ -14,20 +14,14 @@ import {
 import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
 const MainsPrograms = () => {
-  useEffect(() => {
-    // Scroll to top when this page loads
-    window.scrollTo(0, 0);
-  }, []);
   const programs = [
     {
       title: "Mains Training Program 2.0",
       subtitle: "Experience the power of right mentorship",
       description: (
-        <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
-          build clarity, focus, and discipline - guiding aspirants to write
-          better and grow consistently.
-        </p>
+        <div className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
+          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness ...
+        </div>
       ),
       features: [
         { name: "Mentorship", icon: Award },
@@ -133,9 +127,9 @@ const MainsPrograms = () => {
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4">
+                  
                     {program.description}
-                  </p>
+               
 
                   {/* Features */}
                   <div className="space-y-3 text-left max-w-md mx-auto mb-4">
