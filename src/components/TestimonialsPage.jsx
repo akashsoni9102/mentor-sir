@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Sparkles, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import testi1 from "../assets/testimonials/testi1.jpeg";
 import testi2 from "../assets/testimonials/testi2.jpeg";
-import testi3 from "../assets/testimonials/testi3.jpeg";
 import testi4 from "../assets/testimonials/testi4.jpeg";
 import testi5 from "../assets/testimonials/testi5.jpeg";
 import testi6 from "../assets/testimonials/testi6.jpeg";
@@ -13,7 +12,6 @@ import testi8 from "../assets/testimonials/testi8.jpeg";
 const testimonials = [
   { name: "", photo: testi1 },
   { name: "", photo: testi2 },
-  { name: "", photo: testi3 },
   { name: "", photo: testi4 },
   { name: "", photo: testi5 },
   { name: "", photo: testi6 },
