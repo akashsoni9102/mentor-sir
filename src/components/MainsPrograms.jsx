@@ -20,13 +20,13 @@ const MainsPrograms = () => {
       subtitle: "Experience the power of right mentorship",
       description: (
         <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-          A comprehensive program designed to strengthen your preparation with
-          mentorship, structured study plans, and personalized guidance for UPSC
-          Mains success.
+          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
+          build clarity, focus, and discipline - guiding aspirants to write
+          better and grow consistently.
         </p>
       ),
       features: [
-        { name: "Expert Mentorship", icon: Award },
+        { name: "Mentorship", icon: Award },
         { name: "Techniques of Answer Writing", icon: PenTool },
         { name: "Daily Tracking", icon: CalendarCheck },
         { name: "Thematic Test", icon: Layers },
