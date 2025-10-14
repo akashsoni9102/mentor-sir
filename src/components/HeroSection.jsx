@@ -111,7 +111,7 @@ const HeroSection = () => {
                            -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
               ></div>
               <span className="relative flex items-center justify-center gap-3">
-                View Details
+                Enroll Now
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
               </span>
             </button>

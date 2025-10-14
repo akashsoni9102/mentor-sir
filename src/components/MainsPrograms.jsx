@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useEffect} from "react";
 import {
   Sparkles,
   Star,
@@ -14,17 +14,23 @@ import {
 import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
 const MainsPrograms = () => {
+  useEffect(() => {
+    // Scroll to top when this page loads
+    window.scrollTo(0, 0);
+  }, []);
   const programs = [
     {
       title: "Mains Training Program 2.0",
       subtitle: "Experience the power of right mentorship",
-      description:
+      description: (
         <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-  A comprehensive program designed to strengthen your preparation with mentorship,
-  structured study plans, and personalized guidance for UPSC Mains success.
-</p>,
+          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
+          build clarity, focus, and discipline - guiding aspirants to write
+          better and grow consistently.
+        </p>
+      ),
       features: [
-        { name: "Expert Mentorship", icon: Award },
+        { name: "Mentorship", icon: Award },
         { name: "Techniques of Answer Writing", icon: PenTool },
         { name: "Daily Tracking", icon: CalendarCheck },
         { name: "Thematic Test", icon: Layers },
@@ -113,12 +119,16 @@ const MainsPrograms = () => {
                     >
                       {program.title}
                     </h3>
-                    <p className="text-purple-500 font-medium text-lg">{program.subtitle}</p>
+                    <p className="text-purple-500 font-medium text-lg">
+                      {program.subtitle}
+                    </p>
 
                     {/* Duration below subtitle */}
                     <div className="inline-flex items-center gap-2 justify-center mt-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-4 py-1 rounded-full border border-purple-200 shadow-sm">
                       <CalendarCheck className="w-4 h-4 text-purple-700" />
-                      <span className="text-sm font-semibold text-purple-700">{program.duration}</span>
+                      <span className="text-sm font-semibold text-purple-700">
+                        {program.duration}
+                      </span>
                     </div>
                   </div>
 
@@ -132,9 +142,14 @@ const MainsPrograms = () => {
                     {program.features.map((feature, featureIdx) => {
                       const FeatureIcon = feature.icon || CheckCircle;
                       return (
-                        <div key={featureIdx} className="flex items-center gap-3 text-gray-700">
+                        <div
+                          key={featureIdx}
+                          className="flex items-center gap-3 text-gray-700"
+                        >
                           <FeatureIcon className="w-5 h-5 text-purple-600 flex-shrink-0" />
-                          <span className="font-medium text-base">{feature.name}</span>
+                          <span className="font-medium text-base">
+                            {feature.name}
+                          </span>
                         </div>
                       );
                     })}
@@ -147,8 +162,12 @@ const MainsPrograms = () => {
 
                   {/* Price (just above enroll button) */}
                   <div className="flex justify-center items-center gap-3 mt-2 mb-4">
-                    <span className="text-purple-600 text-base line-through">{program.price.old}</span>
-                    <span className="text-indigo-800 text-lg font-bold">{program.price.new}</span>
+                    <span className="text-purple-600 text-base line-through">
+                      {program.price.old}
+                    </span>
+                    <span className="text-indigo-800 text-lg font-bold">
+                      {program.price.new}
+                    </span>
                   </div>
 
                   {/* Enroll Button */}
