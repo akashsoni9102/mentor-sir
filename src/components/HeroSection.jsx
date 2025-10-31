@@ -95,16 +95,17 @@ const HeroSection = () => {
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-          <Link to="/mains-programs" className="w-auto sm:w-auto">
+          {/* Enroll Now Button */}
+          <Link to="/mains-programs" className="w-auto sm:w-auto max-w-[280px]">
             <button
               className="relative overflow-hidden
-                          w-full sm:w-auto px-8 py-4 rounded-full font-bold text-lg
+                          w-auto sm:w-auto px-8 py-4 rounded-full font-bold text-lg
                           bg-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600
                           text-purple-600 hover:text-white
                           border-2 border-purple-500 hover:border-purple-400
                           shadow-lg hover:shadow-2xl
                           transition-all duration-500 hover:scale-110 hover:-translate-y-2
-                          active:scale-95 active:duration-75 backdrop-blur-sm"
+                          active:scale-95 active:duration-75 backdrop-blur-sm whitespace-nowrap"
             >
               <div
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-200/30 to-transparent 
@@ -117,61 +118,54 @@ const HeroSection = () => {
             </button>
           </Link>
 
-          {/* <a
-            href={MTP_brochure}
-            download="MainsTrainingBrochure.pdf"
-            className="group w-auto sm:w-auto"
-          > */}
-            <button
-              onClick={() => {
-                const fileUrl = MTP_brochure;
-                const fileName = "MainsTrainingBrochure.pdf";
+          {/* Download Brochure Button */}
+          <button
+            onClick={() => {
+              const fileUrl = MTP_brochure;
+              const fileName = "MainsTrainingBrochure.pdf";
 
-                // Create a temporary link and trigger download
-                const link = document.createElement("a");
-                link.href = fileUrl;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+              const link = document.createElement("a");
+              link.href = fileUrl;
+              link.download = fileName;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
 
-                // Show desktop notification
-                if (Notification.permission === "granted") {
-                  new Notification("Download Complete", {
-                    body: `${fileName} has been downloaded successfully!`,
-                  });
-                } else if (Notification.permission !== "denied") {
-                  Notification.requestPermission().then((permission) => {
-                    if (permission === "granted") {
-                      new Notification("Download Complete", {
-                        body: `${fileName} has been downloaded successfully!`,
-                      });
-                    }
-                  });
-                }
-              }}
-              className="group relative overflow-hidden
-                          w-full sm:w-auto px-8 py-4 rounded-full font-bold text-lg
-                          text-white shadow-lg hover:shadow-2xl
-                          transition-all duration-500 hover:scale-110 hover:-translate-y-2
-                          bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
-                          hover:from-purple-700 hover:via-purple-800 hover:to-indigo-700
-                          border-2 border-purple-500 hover:border-purple-400
-                          active:scale-95 active:duration-75"
-              style={{
-                background: `linear-gradient(135deg, ${mainColor}, ${hoverColor}, #6366f1)`,
-              }}
-            >
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
-                           -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
-              ></div>
-              <span className="relative flex items-center justify-center gap-3">
-                <Download className="w-5 h-5 group-hover:animate-bounce" />
-                Download Brochure
-              </span>
-            </button>
-          {/* </a> */}
+              if (Notification.permission === "granted") {
+                new Notification("Download Complete", {
+                  body: `${fileName} has been downloaded successfully!`,
+                });
+              } else if (Notification.permission !== "denied") {
+                Notification.requestPermission().then((permission) => {
+                  if (permission === "granted") {
+                    new Notification("Download Complete", {
+                      body: `${fileName} has been downloaded successfully!`,
+                    });
+                  }
+                });
+              }
+            }}
+            className="group relative overflow-hidden
+                        w-auto sm:w-auto max-w-[280px] px-8 py-4 rounded-full font-bold text-lg
+                        text-white shadow-lg hover:shadow-2xl
+                        transition-all duration-500 hover:scale-110 hover:-translate-y-2
+                        bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
+                        hover:from-purple-700 hover:via-purple-800 hover:to-indigo-700
+                        border-2 border-purple-500 hover:border-purple-400
+                        active:scale-95 active:duration-75 whitespace-nowrap"
+            style={{
+              background: `linear-gradient(135deg, ${mainColor}, ${hoverColor}, #6366f1)`,
+            }}
+          >
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
+                         -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+            ></div>
+            <span className="relative flex items-center justify-center gap-3">
+              <Download className="w-5 h-5 group-hover:animate-bounce" />
+              Download Brochure
+            </span>
+          </button>
         </div>
 
         {/* Footer Info */}

@@ -152,7 +152,7 @@ const MainsPrograms = () => {
 
                   {/* Bring a Friend Offer */}
                   <div className="text-center mt-4 text-green-700 font-semibold text-lg">
-                    Bring a Friend Offer: ₹10,999
+                    Bring a Friend Offer: ₹10,999 each
                   </div>
 
                   {/* Price (just above enroll button) */}
@@ -167,7 +167,7 @@ const MainsPrograms = () => {
 
                   {/* Enroll Button */}
                   <div className="pt-4">
-                    <EnrollButton formUrl="https://forms.gle/QFSP5adrb9qEdPPK7" />
+                    <EnrollButton/>
 
                     {/* <EnrollButton title={program.title} amount={11999} /> */}
                   </div>

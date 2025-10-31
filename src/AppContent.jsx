@@ -9,6 +9,7 @@ import TestimonialsPage from "./components/TestimonialsPage";
 import Footer from "./components/Footer";
 import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
+import EnrollPage from "./components/EnrollPage";
 
 // Auth utils
 import { getUser, getToken } from "./utils/auth";
@@ -116,6 +117,10 @@ function AppContent() {
               </div>
             }
           />
+
+          {/* Payment Page */}
+
+          <Route path="/payment" element={<EnrollPage />} />
 
           {/* Fallback 404 */}
           <Route
