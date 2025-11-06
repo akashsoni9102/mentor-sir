@@ -13,9 +13,12 @@
   top: 0;
   left: 0;
   width: 100%;
+  white-space: nowrap; /* keep text in one line */
+  overflow: hidden;
+  text-overflow: ellipsis; /* handle overflow gracefully */
 }
 
-/* Inner text container */
+/* Inner container */
 .offer-banner .flex {
   width: 100%;
   padding: 0 3.5rem; /* leaves space for the X button */
@@ -58,4 +61,33 @@ nav,
 .navbar {
   top: var(--banner-height, 60px) !important;
   transition: top 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .offer-banner {
+    height: 50px;
+    font-size: 0.9rem;
+  }
+  .offer-banner .flex {
+    padding: 0 2.5rem;
+  }
+  .offer-banner button {
+    right: 10px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .offer-banner {
+    height: 45px;
+    font-size: 0.8rem;
+  }
+  .offer-banner .flex {
+    padding: 0 2rem;
+  }
+  .offer-banner button {
+    right: 8px;
+    font-size: 18px;
+  }
 }
