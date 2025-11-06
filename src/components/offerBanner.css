@@ -1,92 +1,96 @@
+:root {
+  --banner-height: 60px;
+}
+
+/* Container */
 .offer-banner {
-  background: linear-gradient(90deg, #7e22ce, #ec4899);
-  height: 60px;
-  width: 100%;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
-  color: white;
-  font-weight: 600;
+  width: 100%;
+  height: var(--banner-height);
+  background: linear-gradient(90deg, #7e22ce, #ec4899);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem; /* equal spacing left & right */
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 1rem;
-}
-
-/* Inner flex container */
-.banner-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  position: relative;
-}
-
-/* Centered text */
-.banner-text {
-  width: 100%;
-  text-align: center;
-  font-size: 1rem;
+  z-index: 1000;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-right: 2.5rem; /* reserve space for X button */
+  box-sizing: border-box;
+}
+
+/* Text */
+.banner-text {
+  flex: 1;
+  text-align: center;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Close button */
 .close-btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: white;
+  color: #fff;
   font-size: 22px;
   font-weight: bold;
   cursor: pointer;
   transition: color 0.3s ease;
+  margin-left: 1rem;
 }
 
 .close-btn:hover {
   color: #f3e8ff;
 }
 
-/* Responsive design */
+/* Body spacing */
+body {
+  padding-top: var(--banner-height);
+  transition: padding-top 0.3s ease;
+}
+
+nav,
+.navbar {
+  top: var(--banner-height) !important;
+  transition: top 0.3s ease;
+}
+
+/* Tablet */
 @media (max-width: 768px) {
   .offer-banner {
     height: 50px;
-    font-size: 0.9rem;
-    padding: 0 0.8rem;
+    padding: 0 1.2rem;
   }
 
   .banner-text {
     font-size: 0.9rem;
-    padding-right: 2.2rem; /* enough space for button */
   }
 
   .close-btn {
-    right: 6px;
     font-size: 20px;
   }
 }
 
+/* ✅ Mobile */
 @media (max-width: 480px) {
   .offer-banner {
     height: 45px;
-    font-size: 0.8rem;
-    padding: 0 0.5rem;
+    padding: 0 1rem; /* equal left-right space */
   }
 
   .banner-text {
-    font-size: 0.8rem;
-    padding-right: 2rem; /* ensure space even on tiny screens */
+    font-size: 0.85rem;
+    text-align: center;
   }
 
   .close-btn {
-    right: 4px;
     font-size: 18px;
+    margin-left: 0.5rem;
   }
 }
