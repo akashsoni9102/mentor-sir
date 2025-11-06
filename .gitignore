@@ -7,10 +7,17 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependency directories
 node_modules
+
+# Build outputs
 dist
 dist-ssr
+
+# Local environment files
 *.local
+.env
+.env.*        # includes .env.development, .env.production, etc.
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +29,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Optional: lockfiles (if you only use one package manager)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
