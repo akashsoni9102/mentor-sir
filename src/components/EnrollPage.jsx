@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Mail, Phone } from "lucide-react";
+import QR from "../assets/QR.jpeg";
 
 export default function EnrollPage() {
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function EnrollPage() {
       >
         <h2
           style={{
-            color: "#6A1B9A", // purple-700
+            color: "#6A1B9A",
             fontSize: "1.8rem",
             marginBottom: "16px",
           }}
@@ -38,7 +39,7 @@ export default function EnrollPage() {
           <b>Pay & Enroll</b>
         </h2>
 
-        {/* QR Image Placeholder */}
+        {/* ✅ Fixed QR Image */}
         <div
           style={{
             width: "220px",
@@ -49,11 +50,19 @@ export default function EnrollPage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#9C27B0",
-            fontWeight: "500",
+            overflow: "hidden",
+            backgroundColor: "#fdf6ff",
           }}
         >
-          QR Image Here
+          <img
+            src={QR}
+            alt="QR Code for Payment"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+            }}
+          />
         </div>
 
         {/* Prices Section */}
@@ -78,7 +87,7 @@ export default function EnrollPage() {
           NOTE: Kindly take a screenshot for future reference.
         </p>
 
-        {/* New Instruction */}
+        {/* Instruction */}
         <p
           style={{
             color: "#6A1B9A",
@@ -90,7 +99,7 @@ export default function EnrollPage() {
           After payment, kindly send the screenshot to the given contact number.
         </p>
 
-        {/* Contact Info with Clickable Icons */}
+        {/* Contact Info */}
         <div
           style={{
             color: "#4A148C",
@@ -101,7 +110,7 @@ export default function EnrollPage() {
             gap: "10px",
           }}
         >
-          {/* Clickable Email */}
+          {/* Email */}
           <a
             href="mailto:contact.mentorsir@gmail.com"
             style={{
@@ -117,9 +126,9 @@ export default function EnrollPage() {
             contact.mentorsir@gmail.com
           </a>
 
-          {/* Clickable Phone */}
+          {/* Phone */}
           <a
-            href="tel:+919131470459"
+            href="tel:+918826629459"
             style={{
               display: "flex",
               alignItems: "center",
@@ -130,7 +139,7 @@ export default function EnrollPage() {
             }}
           >
             <Phone size={18} color="#6A1B9A" />
-            +91 9131470459
+            +91 8826629459
           </a>
         </div>
       </div>

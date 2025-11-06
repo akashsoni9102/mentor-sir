@@ -255,9 +255,9 @@ const ContactUs = () => {
               <span className="text-sm font-semibold text-green-700">
                 Call Us:
               </span>
-              <a href="tel:+919131470459" 
+              <a href="tel:+918826629459" 
                  className="text-sm font-bold text-green-600 hover:text-green-800 transition-colors duration-300">
-                +91 9131470459
+                +91 8826629459
               </a>
             </div>
           </div>
