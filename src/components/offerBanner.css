@@ -1,0 +1,61 @@
+.offer-banner {
+  background: linear-gradient(90deg, #7e22ce, #ec4899);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Inner text container */
+.offer-banner .flex {
+  width: 100%;
+  padding: 0 3.5rem; /* leaves space for the X button */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+/* Close (X) button styling */
+.offer-banner button {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.offer-banner button:hover {
+  color: #f3e8ff;
+}
+
+/* Adjust page spacing */
+body {
+  padding-top: var(--banner-height, 60px);
+  transition: padding-top 0.3s ease;
+}
+
+/* Navbar offset */
+nav,
+.navbar {
+  top: var(--banner-height, 60px) !important;
+  transition: top 0.3s ease;
+}

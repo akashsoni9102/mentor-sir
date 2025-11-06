@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
-
+import OfferBanner from "./components/OfferBanner";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import MainsTraining from "./components/MainsTraining";
@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
 import EnrollPage from "./components/EnrollPage";
+
 
 // Auth utils
 import { getUser, getToken } from "./utils/auth";
@@ -61,10 +62,12 @@ function AppContent() {
 
   return (
     <>
+      <OfferBanner/>
       <Navbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
 
       <main className="pt-16 sm:pt-18 md:pt-20 lg:pt-22 transition-all duration-500 ease-out">
         <Routes>
+        
           {/* Home Page */}
           <Route
             path="/"

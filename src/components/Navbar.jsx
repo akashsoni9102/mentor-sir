@@ -22,6 +22,8 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
     { path: "/contactus", text: "Call UPSC Expert" },
   ];
 
+  
+
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
