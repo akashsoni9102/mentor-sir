@@ -16,7 +16,7 @@ import {
 import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 
 const HeroSection = () => {
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(false); // ✅ Default unmuted
   const [isVisible, setIsVisible] = useState(true);
   const [position, setPosition] = useState({ x: 20, y: 20 });
   const videoRef = useRef(null);
@@ -54,6 +54,14 @@ const HeroSection = () => {
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseup", handleMouseUp);
     };
+  }, []);
+
+  // --- Try to play sound automatically (for browsers that support it) ---
+  useEffect(() => {
+    const tryUnmute = setTimeout(() => {
+      setIsMuted(false);
+    }, 1000);
+    return () => clearTimeout(tryUnmute);
   }, []);
 
   return (
@@ -197,7 +205,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ✅ Floating Vertical YouTube "Reel" Player */}
+      {/* ✅ Floating YouTube Reel Player */}
       {isVisible && (
         <div
           ref={videoRef}
@@ -206,8 +214,8 @@ const HeroSection = () => {
             position: "fixed",
             bottom: position.y,
             right: position.x,
-            width: "min(220px, 35vw)", // Responsive width
-            aspectRatio: "9 / 16", // ✅ Vertical ratio like Reels
+            width: "min(220px, 35vw)",
+            aspectRatio: "9 / 16",
             backgroundColor: "#000",
             zIndex: 1000,
             borderRadius: "12px",
@@ -219,9 +227,10 @@ const HeroSection = () => {
           <iframe
             width="100%"
             height="100%"
-            src={`https://www.youtube.com/embed/videoseries?list=PLbkA9YClSB_pdzSKyPvIvpJRx1EybrM_Z&autoplay=1&loop=1&playlist=PLbkA9YClSB_pdzSKyPvIvpJRx1EybrM_Z&mute=${isMuted ? 1 : 0}`}
+            src={`https://www.youtube.com/embed/videoseries?list=PLbkA9YClSB_pdzSKyPvIvpJRx1EybrM_Z&autoplay=1&loop=1&playlist=PLbkA9YClSB_pdzSKyPvIvpJRx1EybrM_Z&mute=${isMuted ? 1 : 0}&playsinline=1`}
             title="MTP Playlist"
-            allow="autoplay; encrypted-media; fullscreen"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
             style={{
               border: "none",
               width: "100%",
