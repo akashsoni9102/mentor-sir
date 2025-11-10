@@ -77,31 +77,32 @@ export default function EnrollPage() {
             }}
           >
             <b>Regular Price:</b>{" "}
-            <span style={{ fontWeight: "800", color: "#FF0000" }}>
+            <span style={{ fontWeight: "900", color: "#FF0000",  fontSize: "1.25rem" }}>
               <strong>₹11,999</strong>
             </span>
           </p>
 
           <p
-            style={{
-              fontSize: "1rem",
-              color: "#5E35B1",
-              margin: "10px 0",
-              lineHeight: "1.6",
-              borderRadius: "10px",
-              padding: "0 8px",
-              fontWeight: "600",
-            }}
-          >
-            Students interested in the{" "}
-            <span style={{ color: "#4A148C", fontWeight: "700" }}>
-              Bring a Friend
-            </span>{" "}
-            offer are requested to{" "}
-            <span style={{ color: "#6A1B9A", fontWeight: "700" }}>
-              contact us before proceeding with the payment.
-            </span>
-          </p>
+  style={{
+    fontSize: "1rem",
+    color: "#5E35B1",
+    margin: "10px 0",
+    lineHeight: "1.6",
+    borderRadius: "10px",
+    padding: "0 8px",
+    fontWeight: "600",
+  }}
+>
+  Students interested in {" "}
+  <span style={{ color: "#FF0000", fontWeight: "800", fontSize: "1.15rem" }}>
+    Bring a Friend
+  </span>{" "}
+  offer are requested to{" "}
+  <span style={{ color: "#6A1B9A", fontWeight: "700" }}>
+    contact us before proceeding with the payment.
+  </span>
+</p>
+
         </div>
 
         {/* Note */}

@@ -90,7 +90,9 @@ const HeroSection = () => {
                      mb-8 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
         >
           <Star className="w-5 h-5 text-purple-600 fill-current" />
-          <span className="text-base font-semibold text-purple-700">MTP 2.0</span>
+          <span className="text-base font-semibold text-purple-700">
+            MTP 2.0
+          </span>
           <Star className="w-5 h-5 text-purple-600 fill-current" />
         </div>
 
@@ -224,20 +226,24 @@ const HeroSection = () => {
             cursor: "grab",
           }}
         >
-          <iframe
-            width="100%"
-            height="100%"
-            src={`https://www.youtube.com/embed/videoseries?list=PLbkA9YClSB_pdzSKyPvIvpJRx1EybrM_Z&autoplay=1&loop=1&playlist=PLbkA9YClSB_pdzSKyPvIvpJRx1EybrM_Z&mute=${isMuted ? 1 : 0}&playsinline=1`}
-            title="MTP Playlist"
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            allowFullScreen
-            style={{
-              border: "none",
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-            }}
-          ></iframe>
+         <iframe
+  width="100%"
+  height="100%"
+  src={`https://www.youtube.com/embed/zD9rbjfRYSY?autoplay=1&mute=${
+    isMuted ? 1 : 0
+  }&playsinline=1`}
+  title="MTP Playlist"
+  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+  allowFullScreen
+  style={{
+    border: "none",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  }}
+></iframe>
+
+         
 
           {/* Mute / Close Buttons */}
           <div
