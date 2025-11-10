@@ -226,12 +226,10 @@ const HeroSection = () => {
             cursor: "grab",
           }}
         >
-         <iframe
+          <iframe
   width="100%"
   height="100%"
-  src={`https://www.youtube.com/embed/zD9rbjfRYSY?autoplay=1&mute=${
-    isMuted ? 1 : 0
-  }&playsinline=1`}
+  src={`https://www.youtube.com/embed/zD9rbjfRYSY?autoplay=1&mute=${isMuted ? 1 : 0}&playsinline=1`}
   title="MTP Playlist"
   allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
   allowFullScreen
@@ -243,7 +241,6 @@ const HeroSection = () => {
   }}
 ></iframe>
 
-         
 
           {/* Mute / Close Buttons */}
           <div
