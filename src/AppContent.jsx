@@ -11,6 +11,9 @@ import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
 import EnrollPage from "./components/EnrollPage";
 
+import PrivacyPolicy from './components/PrivacyPolicy';
+// import RefundPolicy from "./pages/RefundPolicy";
+import TermsAndConditions from "./components/TermsAndConditions";
 
 // Auth utils
 import { getUser, getToken } from "./utils/auth";
@@ -62,12 +65,11 @@ function AppContent() {
 
   return (
     <>
-      <OfferBanner/>
+      <OfferBanner />
       <Navbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
 
       <main className="pt-16 sm:pt-18 md:pt-20 lg:pt-22 transition-all duration-500 ease-out">
         <Routes>
-        
           {/* Home Page */}
           <Route
             path="/"
@@ -133,6 +135,13 @@ function AppContent() {
                 404 | Page Not Found
               </div>
             }
+          />
+
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          {/* <Route path="/refund-policy" element={<RefundPolicy />} /> */}
+          <Route
+            path="/terms-and-conditions"
+            element={<TermsAndConditions />}
           />
         </Routes>
       </main>

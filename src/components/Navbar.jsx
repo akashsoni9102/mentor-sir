@@ -16,10 +16,12 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
   const hoverColor = "#B454FF";
 
   const navItems = [
-    { path: "/mains-programs", text: "Mains Training" },
+    { path: "/mains-programs", text: "Our Programs" },
     { path: "/mentors", text: "Meet Mentors" },
     { path: "/testimonials", text: "Our Testimonials" },
     { path: "/contactus", text: "Call UPSC Expert" },
+    // { path: "/test", text: "Prelims Test Series" },
+    // { path: "https://ms-attendance-portal.vercel.app", text: "Attendance", external: true },
   ];
 
   

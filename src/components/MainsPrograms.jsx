@@ -15,6 +15,30 @@ import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
 const MainsPrograms = () => {
   const programs = [
+    // {
+    //   title: "Pre Training Program",
+    //   subtitle: "Experience the power of right mentorship",
+    //   description: (
+    //     <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
+    //       MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
+    //       build clarity, focus, and discipline - guiding aspirants to write
+    //       better and grow consistently.
+    //     </p>
+    //   ),
+    //   features: [
+    //     { name: "Mentorship", icon: Award },
+    //     { name: "Techniques of Answer Writing", icon: PenTool },
+    //     { name: "Daily Tracking", icon: CalendarCheck },
+    //     { name: "Thematic Test", icon: Layers },
+    //     { name: "Peer Group Learning", icon: Users },
+    //     { name: "Meditation", icon: Heart },
+    //   ],
+    //   duration: "3 Months",
+    //   price: { old: "₹24,000", new: "₹11,999" },
+    //   friendOffer: "₹10,999",
+    //   icon: BookOpen,
+    //   gradient: "from-purple-500 to-indigo-500",
+    // },
     {
       title: "Mains Training Program 2.0",
       subtitle: "Experience the power of right mentorship",
@@ -80,7 +104,7 @@ const MainsPrograms = () => {
                      mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 
                      bg-clip-text text-transparent leading-tight tracking-tight"
         >
-          Mains Training Programs
+          Our Programs
         </h2>
 
         {/* Program Cards */}
