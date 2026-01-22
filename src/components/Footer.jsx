@@ -318,13 +318,13 @@ const Footer = () => {
                 Privacy Policy
               </Link>
 
-              {/* <Link
+              <Link
                 to="/refund-policy"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="text-gray-400 hover:text-purple-400 transition-colors duration-300"
               >
                 Refund Policy
-              </Link> */}
+              </Link>
 
               <Link
                 to="/terms-and-conditions"

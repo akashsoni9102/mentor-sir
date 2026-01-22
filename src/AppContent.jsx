@@ -12,7 +12,7 @@ import ContactUs from "./components/ContactUs";
 import EnrollPage from "./components/EnrollPage";
 
 import PrivacyPolicy from './components/PrivacyPolicy';
-// import RefundPolicy from "./pages/RefundPolicy";
+import RefundPolicy from './components/RefundPolicy';
 import TermsAndConditions from "./components/TermsAndConditions";
 
 // Auth utils
@@ -138,7 +138,7 @@ function AppContent() {
           />
 
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          {/* <Route path="/refund-policy" element={<RefundPolicy />} /> */}
+          <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route
             path="/terms-and-conditions"
             element={<TermsAndConditions />}
