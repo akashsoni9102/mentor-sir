@@ -331,7 +331,7 @@ const Footer = () => {
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="text-gray-400 hover:text-purple-400 transition-colors duration-300"
               >
-                Terms of Service
+                Terms and Conditions
               </Link>
             </div>
           </div>
