@@ -15,6 +15,16 @@ import PrivacyPolicy from './components/PrivacyPolicy';
 import RefundPolicy from './components/RefundPolicy';
 import TermsAndConditions from "./components/TermsAndConditions";
 
+
+import AdminDashboard from './test/pages/AdminDashboard';
+import StudentDashboard from './test/pages/StudentDashboard';
+import TestAttempt from './test/pages/TestAttempt';
+import TestResult from './test/pages/TestResult';
+import Leaderboard from './test/pages/Leaderboard';
+import Revision from './test/pages/Revision';
+import TestPayment from './test/pages/TestPayment';
+import ProtectedRoute from './test/components/ProtectedRoute';
+
 // Auth utils
 import { getUser, getToken } from "./utils/auth";
 
@@ -142,6 +152,64 @@ function AppContent() {
           <Route
             path="/terms-and-conditions"
             element={<TermsAndConditions />}
+          />
+
+          {/* routes of test project:: */}
+          <Route
+            path="/admin/*"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/*"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <StudentDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/test/:testId"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <TestAttempt />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/result/:attemptId"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <TestResult />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/leaderboard/:testId"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <Leaderboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/revision"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <Revision />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/test-payment"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <TestPayment />
+              </ProtectedRoute>
+            }
           />
         </Routes>
       </main>

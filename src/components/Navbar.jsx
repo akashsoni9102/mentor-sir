@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, User } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthModal from "./Auth/AuthModal";
 import { logout } from "../utils/auth";
 import mentorsir_logo from "../assets/logo/mentorsir_logo.png";
@@ -11,6 +11,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const mainColor = "#9929EA";
   const hoverColor = "#B454FF";
@@ -20,8 +21,6 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
     { path: "/mentors", text: "Meet Mentors" },
     { path: "/testimonials", text: "Our Testimonials" },
     { path: "/contactus", text: "Call UPSC Expert" },
-    // { path: "/test", text: "Prelims Test Series" },
-    // { path: "https://ms-attendance-portal.vercel.app", text: "Attendance", external: true },
   ];
 
   
@@ -41,6 +40,15 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
+
+  // Listen for custom event to open login modal
+  useEffect(() => {
+    const handleOpenLoginModal = () => {
+      setShowAuth(true);
+    };
+    window.addEventListener('openLoginModal', handleOpenLoginModal);
+    return () => window.removeEventListener('openLoginModal', handleOpenLoginModal);
+  }, []);
 
   return (
     <>
@@ -92,6 +100,32 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 </li>
               );
             })}
+            {/* Test Link - redirects to student dashboard if logged in, or opens login modal */}
+            <li>
+              {currentUser ? (
+                <Link
+                  to={currentUser.role === "admin" ? "/admin" : "/student"}
+                  style={{ color: mainColor }}
+                  className="transition-all duration-300 hover:text-purple-500
+                             whitespace-nowrap px-3 py-2 rounded-md hover:bg-purple-50
+                             hover:scale-105 hover:shadow-md transform ease-out
+                             inline-block min-w-fit font-semibold"
+                >
+                  Test
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setShowAuth(true)}
+                  style={{ color: mainColor }}
+                  className="transition-all duration-300 hover:text-purple-500
+                             whitespace-nowrap px-3 py-2 rounded-md hover:bg-purple-50
+                             hover:scale-105 hover:shadow-md transform ease-out
+                             inline-block min-w-fit font-semibold"
+                >
+                  Test
+                </button>
+              )}
+            </li>
           </ul>
 
           {/* Desktop Auth Buttons */}
@@ -102,6 +136,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 onClick={() => {
                   logout();
                   setCurrentUser(null);
+                  navigate("/");
                 }}
                 className="h-10 px-6 rounded-full font-semibold text-base
                           transition-all duration-300 flex-shrink-0 flex items-center
@@ -190,6 +225,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                     logout();
                     setCurrentUser(null);
                     setIsOpen(false);
+                    navigate("/");
                   }}
                   className="h-9 px-4 rounded-full font-semibold text-sm
                              bg-purple-700 text-white
@@ -267,6 +303,32 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 </Link>
               );
             })}
+            {/* Test Link for Mobile */}
+            {currentUser ? (
+              <Link
+                to={currentUser.role === "admin" ? "/admin" : "/student"}
+                style={{ color: mainColor }}
+                className="transition-colors duration-300 hover:text-purple-500
+                           p-3 rounded-md hover:bg-purple-50
+                           border-b border-gray-100 font-semibold"
+                onClick={() => setIsOpen(false)}
+              >
+                Test
+              </Link>
+            ) : (
+              <button
+                onClick={() => {
+                  setShowAuth(true);
+                  setIsOpen(false);
+                }}
+                style={{ color: mainColor }}
+                className="transition-colors duration-300 hover:text-purple-500
+                           p-3 rounded-md hover:bg-purple-50
+                           border-b border-gray-100 text-left font-semibold"
+              >
+                Test
+              </button>
+            )}
           </div>
         )}
       </nav>
