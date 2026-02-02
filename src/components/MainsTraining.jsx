@@ -13,7 +13,7 @@ import {
 import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 
 /* =======================
-   PTP 2.0 DATA
+   PTP  DATA
    (Same color theme as MTP)
 ======================= */
 const ptpTrainings = [
@@ -133,7 +133,7 @@ const MainsTraining = () => {
 
         {/* ================= PTP SECTION ================= */}
         <h2 className="text-center text-4xl sm:text-5xl md:text-6xl font-bold mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
-          Features of PTP 2.0
+          Features of PTP 
         </h2>
 
         {/* 2 CARDS PER ROW → PERFECT BALANCE */}
