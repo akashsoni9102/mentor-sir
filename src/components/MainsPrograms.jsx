@@ -15,30 +15,30 @@ import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
 const MainsPrograms = () => {
   const programs = [
-    // {
-    //   title: "Pre Training Program",
-    //   subtitle: "Experience the power of right mentorship",
-    //   description: (
-    //     <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-    //       MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
-    //       build clarity, focus, and discipline - guiding aspirants to write
-    //       better and grow consistently.
-    //     </p>
-    //   ),
-    //   features: [
-    //     { name: "Mentorship", icon: Award },
-    //     { name: "Techniques of Answer Writing", icon: PenTool },
-    //     { name: "Daily Tracking", icon: CalendarCheck },
-    //     { name: "Thematic Test", icon: Layers },
-    //     { name: "Peer Group Learning", icon: Users },
-    //     { name: "Meditation", icon: Heart },
-    //   ],
-    //   duration: "3 Months",
-    //   price: { old: "₹24,000", new: "₹11,999" },
-    //   friendOffer: "₹10,999",
-    //   icon: BookOpen,
-    //   gradient: "from-purple-500 to-indigo-500",
-    // },
+    {
+      title: "Pre Training Program",
+      subtitle: "Experience the power of right mentorship",
+      description: (
+        <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
+          A holistic, exam-oriented UPSC Prelims  program designed to take you
+          safely from uncertainty in Prelims (60–80 zone) to confident 100+
+          score
+        </p>
+      ),
+      features: [
+        { name: "GS: PYQ-first GS preparation with mentor connect & smart elimination strategies", icon: Award },
+        { name: "CSAT: IIT & IIM-led CSAT ensuring safe qualification with confidence", icon: PenTool },
+        { name: "Current Affairs: 1.5-year integrated, Prelims-focused current affairs with smart revision", icon: CalendarCheck },
+        { name: "Mentorship: Guidance by selected candidates with psychology support for exam resilience", icon: Layers },
+        // { name: "Peer Group Learning", icon: Users },
+        // { name: "Meditation", icon: Heart },
+      ],
+      duration: "3 Months",
+      price: { old: "₹6,999", new: "₹5,999" },
+      friendOffer: "₹5,999",
+      icon: BookOpen,
+      gradient: "from-purple-500 to-indigo-500",
+    },
     {
       title: "Mains Training Program 2.0",
       subtitle: "Experience the power of right mentorship",
@@ -191,7 +191,7 @@ const MainsPrograms = () => {
 
                   {/* Enroll Button */}
                   <div className="pt-4">
-                    <EnrollButton/>
+                    <EnrollButton />
 
                     {/* <EnrollButton title={program.title} amount={11999} /> */}
                   </div>

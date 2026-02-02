@@ -97,10 +97,10 @@ const PrivacyPolicy = () => {
           Grievance Officer
         </h2>
         <p>
-          Name: __________ <br />
-          Designation: __________ <br />
+          {/* Name: mentor|sir <br /> */}
+          {/* Designation: __________ <br /> */}
           Company: Mentorsir <br />
-          Phone: __________ <br />
+          Phone: +91 8826629459 <br />
           Time: Monday – Friday (9:00 – 18:00)
         </p>
       </div>

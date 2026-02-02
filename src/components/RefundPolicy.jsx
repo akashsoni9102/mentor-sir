@@ -57,8 +57,8 @@ const RefundPolicy = () => {
 
         <p>
           In case of any refunds approved by <strong>Mentorsir</strong>, the
-          refund process will be completed within <strong>7 days</strong> from
-          the date of approval.
+          refund will be processed within <strong>7 days</strong> to
+          the original payment method.
         </p>
       </div>
     </div>

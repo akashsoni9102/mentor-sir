@@ -17,6 +17,7 @@ export default function EnrollPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
+  
   useEffect(() => {
     window.scrollTo(0, 0);
     const token = localStorage.getItem("token");
@@ -112,108 +113,60 @@ export default function EnrollPage() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f5f6fa", padding: 24 }}>
-      <div
-        style={{
-          maxWidth: 1100,
-          margin: "auto",
-          display: "grid",
-          gridTemplateColumns: "2fr 1fr",
-          gap: 24,
-        }}
-      >
+    <div className="min-h-screen bg-gray-50 py-6 sm:py-8 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* 🛒 CART ITEM */}
-        <div
-          style={{
-            background: "#fff",
-            padding: 24,
-            borderRadius: 16,
-            boxShadow: "0 8px 24px rgba(0,0,0,.08)",
-          }}
-        >
-          <h2 style={{ marginBottom: 16 }}>🛒 Your Cart</h2>
+        <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-2xl shadow-lg">
+          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">🛒 Your Cart</h2>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: 16,
-              border: "1px solid #eee",
-              borderRadius: 12,
-            }}
-          >
-            <div>
-              <h3>Mains Training Program 2.0</h3>
-              <p style={{ color: "#666", fontSize: 14 }}>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 p-4 sm:p-6 border border-gray-200 rounded-xl">
+            <div className="flex-1">
+              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1">Mains Training Program 2.0</h3>
+              <p className="text-sm text-gray-600">
                 Full access • Recorded + Live
               </p>
             </div>
-            <strong style={{ fontSize: 18 }}>₹11,999</strong>
+            <strong className="text-lg sm:text-xl font-bold text-gray-900">₹11,999</strong>
           </div>
         </div>
 
         {/* 💳 ORDER SUMMARY */}
-        <div
-          style={{
-            background: "#fff",
-            padding: 24,
-            borderRadius: 16,
-            boxShadow: "0 8px 24px rgba(0,0,0,.08)",
-            height: "fit-content",
-          }}
-        >
-          <h3 style={{ marginBottom: 16 }}>Order Summary</h3>
+        <div className="lg:col-span-1 bg-white p-4 sm:p-6 rounded-2xl shadow-lg h-fit">
+          <h3 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6">Order Summary</h3>
 
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <span>Subtotal</span>
-            <span>₹11,999</span>
+          <div className="flex justify-between text-sm sm:text-base mb-2">
+            <span className="text-gray-600">Subtotal</span>
+            <span className="font-medium text-gray-900">₹11,999</span>
           </div>
 
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <span>Tax</span>
-            <span>₹0</span>
+          <div className="flex justify-between text-sm sm:text-base mb-3">
+            <span className="text-gray-600">Tax</span>
+            <span className="font-medium text-gray-900">₹0</span>
           </div>
 
-          <hr style={{ margin: "12px 0" }} />
+          <hr className="my-3 sm:my-4 border-gray-200" />
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              fontWeight: 700,
-              fontSize: 18,
-            }}
-          >
-            <span>Total</span>
-            <span>₹11,999</span>
+          <div className="flex justify-between font-bold text-base sm:text-lg mb-4 sm:mb-6">
+            <span className="text-gray-900">Total</span>
+            <span className="text-gray-900">₹11,999</span>
           </div>
 
           <button
             onClick={handlePayment}
             disabled={processing}
-            style={{
-              marginTop: 20,
-              width: "100%",
-              padding: 14,
-              borderRadius: 12,
-              border: "none",
-              background: processing
-                ? "#ccc"
-                : "linear-gradient(135deg,#9929EA,#6A1B9A)",
-              color: "#fff",
-              fontSize: 16,
-              fontWeight: 700,
-              cursor: processing ? "not-allowed" : "pointer",
-            }}
+            className={`w-full py-3 sm:py-4 px-4 rounded-xl border-none text-white text-sm sm:text-base font-bold transition-all ${
+              processing
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 cursor-pointer active:scale-95"
+            } flex items-center justify-center gap-2`}
           >
             {processing ? (
               <>
-                <Loader2 size={18} className="animate-spin" /> Processing...
+                <Loader2 size={18} className="animate-spin" /> <span>Processing...</span>
               </>
             ) : isLoggedIn ? (
               <>
-                <CreditCard size={18} /> Pay Securely
+                <CreditCard size={18} /> <span>Pay Securely</span>
               </>
             ) : (
               "Login to Continue"

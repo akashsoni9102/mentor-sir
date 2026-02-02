@@ -167,27 +167,27 @@ const TestAttempt = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900" style={{ fontFamily: 'Manrope, sans-serif' }}>
-              {test.title}
-            </h1>
-            <p className="text-sm text-gray-600">
-              Question {currentQuestion + 1} of {test.questions.length}
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className={`flex items-center gap-2 ${timerColor} font-bold text-xl mono`} data-testid="test-timer">
-              <Clock size={24} />
-              <span>
-                {minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}
-              </span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+          <div className="flex items-center justify-between mb-2 gap-2">
+            <div className="flex-1 min-w-0">
+              <h1 className="text-base sm:text-xl font-bold text-gray-900 truncate" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                {test.title}
+              </h1>
+              <p className="text-xs sm:text-sm text-gray-600">
+                Question {currentQuestion + 1} of {test.questions.length}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+              <div className={`flex items-center gap-1 sm:gap-2 ${timerColor} font-bold text-lg sm:text-xl mono`} data-testid="test-timer">
+                <Clock size={18} className="sm:w-6 sm:h-6" />
+                <span>
+                  {minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
+          <div className="w-full bg-gray-200 rounded-full h-2">
             <div
               className="bg-blue-600 h-2 rounded-full transition-all"
               style={{ width: `${((currentQuestion + 1) / test.questions.length) * 100}%` }}
@@ -197,15 +197,15 @@ const TestAttempt = () => {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 py-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
-          <div className="mb-6">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 md:p-8 mb-4 sm:mb-6">
+          <div className="mb-4 sm:mb-6">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-900 mb-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
               {currentQ.text}
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             {currentQ.options.map((option, index) => {
               const isSelected = answers[currentQ.id] === index;
               return (
@@ -213,21 +213,21 @@ const TestAttempt = () => {
                   key={index}
                   onClick={() => handleAnswerSelect(currentQ.id, index)}
                   data-testid={`option-button-${index}`}
-                  className={`w-full text-left p-4 rounded-lg border-2 transition-all hover:-translate-y-1 ${
+                  className={`w-full text-left p-3 sm:p-4 rounded-lg border-2 transition-all hover:-translate-y-1 ${
                     isSelected
                       ? 'border-blue-500 bg-blue-50'
                       : 'border-gray-200 hover:border-blue-300 bg-white'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 sm:gap-3">
                     <div
-                      className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                         isSelected ? 'border-blue-600 bg-blue-600' : 'border-gray-400'
                       }`}
                     >
-                      {isSelected && <div className="w-3 h-3 bg-white rounded-full"></div>}
+                      {isSelected && <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-white rounded-full"></div>}
                     </div>
-                    <span className="text-gray-900 font-medium">{option}</span>
+                    <span className="text-sm sm:text-base text-gray-900 font-medium break-words">{option}</span>
                   </div>
                 </button>
               );
@@ -235,24 +235,24 @@ const TestAttempt = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
           <button
             onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
             disabled={currentQuestion === 0}
             data-testid="previous-question-button"
-            className="flex items-center gap-2 px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={18} className="sm:w-5 sm:h-5" />
             Previous
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 justify-center overflow-x-auto pb-2 sm:pb-0">
             {test.questions.map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentQuestion(index)}
                 data-testid={`question-nav-${index}`}
-                className={`w-10 h-10 rounded-lg font-medium transition-all ${
+                className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg font-medium transition-all text-xs sm:text-sm flex-shrink-0 ${
                   index === currentQuestion
                     ? 'bg-blue-600 text-white'
                     : answers[test.questions[index].id] !== undefined
@@ -269,18 +269,18 @@ const TestAttempt = () => {
             <button
               onClick={() => setCurrentQuestion(currentQuestion + 1)}
               data-testid="next-question-button"
-              className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all active:scale-95"
+              className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all active:scale-95 text-sm sm:text-base"
             >
               Next
-              <ChevronRight size={20} />
+              <ChevronRight size={18} className="sm:w-5 sm:h-5" />
             </button>
           ) : (
             <button
               onClick={handleSubmit}
               data-testid="submit-test-button"
-              className="flex items-center gap-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all active:scale-95 font-semibold"
+              className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all active:scale-95 font-semibold text-sm sm:text-base"
             >
-              <Flag size={20} />
+              <Flag size={18} className="sm:w-5 sm:h-5" />
               Submit Test
             </button>
           )}

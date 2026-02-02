@@ -247,19 +247,34 @@ const ContactUs = () => {
             </p>
             
             {/* Call Us Section */}
-            <div className="inline-flex items-center gap-2 
-                           bg-gradient-to-r from-green-100 to-emerald-100 
-                           px-4 py-2
-                           rounded-full border border-green-200 
-                           shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
-              <span className="text-sm font-semibold text-green-700">
-                Call Us:
-              </span>
-              <a href="tel:+918826629459" 
-                 className="text-sm font-bold text-green-600 hover:text-green-800 transition-colors duration-300">
-                +91 8826629459
-              </a>
-            </div>
+<div className="flex justify-center">
+  <div className="space-y-2 text-sm text-center">
+
+    <div className="flex items-center justify-center gap-2">
+      <span className="font-medium text-gray-600">📞 Phone:</span>
+      <a
+        href="tel:+918826629459"
+        className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+      >
+        +91 8826629459
+      </a>
+    </div>
+
+    <div className="flex items-center justify-center gap-2">
+      <span className="font-medium text-gray-600">✉️ Email:</span>
+      <a
+        href="mailto:contact.mentorsir@gmail.com"
+        className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+      >
+        contact.mentorsir@gmail.com
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
           </div>
         </div>
       </div>

@@ -15,7 +15,7 @@ export default function OfferBanner() {
     <div className="offer-banner">
       <div className="banner-text">
         {/* 🎉 100% <b>MONEY BACK GUARANTEE</b> on MTP 2.0 */}
-        🎉 <b>Launched Our PTP and MTP Programs</b>
+         <b>You focus on preparation, we guide you smartly towards prelims 2026 success</b>
       </div>
       <button onClick={() => setVisible(false)} className="close-btn" aria-label="Close offer">
         ✖
