@@ -7,7 +7,9 @@ import { useNavigate } from "react-router-dom";
 const API_URL =
   import.meta.env.VITE_BACKEND_URL ||
   import.meta.env.VITE_API_URL ||
-  "http://localhost:5000";
+  "http://localhost:5000" ||
+  "https://ms-backend-vercel.vercel.app" ||
+  "https://ms-backend-vercel-akashsoni9102s-projects.vercel.app/";
 
 const API = `${API_URL}/api`;
 
@@ -17,7 +19,6 @@ export default function EnrollPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
-  
   useEffect(() => {
     window.scrollTo(0, 0);
     const token = localStorage.getItem("token");
@@ -68,7 +69,7 @@ export default function EnrollPage() {
       const orderRes = await axios.post(
         `${API}/payment/create-order`,
         { amount },
-        { headers: { Authorization: `Bearer ${token}` } }
+        { headers: { Authorization: `Bearer ${token}` } },
       );
 
       const { order, key } = orderRes.data;
@@ -95,7 +96,7 @@ export default function EnrollPage() {
               razorpay_payment_id: res.razorpay_payment_id,
               razorpay_signature: res.razorpay_signature,
             },
-            { headers: { Authorization: `Bearer ${token}` } }
+            { headers: { Authorization: `Bearer ${token}` } },
           );
           Swal.fire("Payment Successful 🎉", "", "success");
           navigate("/student");
@@ -117,22 +118,30 @@ export default function EnrollPage() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* 🛒 CART ITEM */}
         <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-2xl shadow-lg">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">🛒 Your Cart</h2>
+          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">
+            🛒 Your Cart
+          </h2>
 
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 p-4 sm:p-6 border border-gray-200 rounded-xl">
             <div className="flex-1">
-              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1">Mains Training Program 2.0</h3>
+              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1">
+                Mains Training Program 2.0
+              </h3>
               <p className="text-sm text-gray-600">
                 Full access • Recorded + Live
               </p>
             </div>
-            <strong className="text-lg sm:text-xl font-bold text-gray-900">₹11,999</strong>
+            <strong className="text-lg sm:text-xl font-bold text-gray-900">
+              ₹11,999
+            </strong>
           </div>
         </div>
 
         {/* 💳 ORDER SUMMARY */}
         <div className="lg:col-span-1 bg-white p-4 sm:p-6 rounded-2xl shadow-lg h-fit">
-          <h3 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6">Order Summary</h3>
+          <h3 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6">
+            Order Summary
+          </h3>
 
           <div className="flex justify-between text-sm sm:text-base mb-2">
             <span className="text-gray-600">Subtotal</span>
@@ -162,7 +171,8 @@ export default function EnrollPage() {
           >
             {processing ? (
               <>
-                <Loader2 size={18} className="animate-spin" /> <span>Processing...</span>
+                <Loader2 size={18} className="animate-spin" />{" "}
+                <span>Processing...</span>
               </>
             ) : isLoggedIn ? (
               <>
