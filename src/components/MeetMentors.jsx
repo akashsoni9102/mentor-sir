@@ -3,33 +3,45 @@ import { Sparkles, Star, Award } from "lucide-react";
 import mentor1 from "../assets/mentors/mentor1.jpeg";
 import mentor2 from "../assets/mentors/mentor2.jpeg";
 import mentor3 from "../assets/mentors/mentor3.jpeg";
-import mentor4 from "../assets/mentors/mentor4.jpg";
+import mentor4 from "../assets/mentors/mentor4.jpeg"
+import mentor5 from "../assets/mentors/mentor5.jpg";
 
 const mentors = [
-  {
-    name: "Mr. Rohit Patel",
+   {
+    name: "Mr. Abhishek Tiwari",
     photo: mentor1,
     lines: [
-      "IIT Roorkee Alumunus",
-      "CSE and Forest Mains",
-      "Certified Counsellor",
-      "National Volleyball Player",
+      "2 Interviews, IIT NIT",
+      "GS + CSAT Mentor",
+      "TEDx Speaker",
     ],
-    experience: "5+ Years Experience",
+    experience: "3+ Years Experience",
   },
   {
     name: "Mr. Abhishek Goswami",
     photo: mentor2,
     lines: [
-      "3 CSE and 2 Forest Mains",
-      "Consistently scored 110+ marks in UPSC Prelims",
-      "Evaluation and Mentorship experience in top UPSC coaching institutes",
+       <span><strong>118+</strong> Scorer in Prelims</span>,
+      "3 CSE and 2 IFoS Mains",
+      "GS Faculty",
+      
     ],
     experience: "3+ Years Experience",
   },
+  {
+    name: "Mr. Rohit Patel",
+    photo: mentor3,
+    lines: [
+      "IIT Roorkee Alumunus",
+      "CSE and IFoS Mains",
+      "UPSC Strategy Mentor",
+   
+    ],
+    experience: "5+ Years Experience",
+  },
    {
     name: "Mr. Wazid Hussain",
-    photo: mentor3,
+    photo: mentor4,
     lines: [
       "IIT Roorkee Alumunus",
       "HPSC Mains",
@@ -40,7 +52,7 @@ const mentors = [
   },
   {
     name: "Selected candidates and retired bureaucrats",
-    photo: mentor4,
+    photo: mentor5,
     lines: [
       "Real-world policy & governance insights",
       "Ethics mastery via case studies",

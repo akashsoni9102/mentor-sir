@@ -3,7 +3,6 @@ import { Routes, Route } from "react-router-dom";
 import OfferBanner from "./components/OfferBanner";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
-import MainsTraining from "./components/MainsTraining";
 import MeetMentors from "./components/MeetMentors";
 import TestimonialsPage from "./components/TestimonialsPage";
 import Footer from "./components/Footer";
@@ -86,7 +85,6 @@ function AppContent() {
             element={
               <div className="fade-in">
                 <HeroSection />
-                <MainsTraining />
                 <MeetMentors />
                 <TestimonialsPage />
               </div>

@@ -12,6 +12,11 @@ import {
   Volume2,
   VolumeX,
   X,
+  Target,
+  PenTool,
+  ClipboardCheck,
+  Brain,
+  Users,
 } from "lucide-react";
 import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 
@@ -21,6 +26,115 @@ const HeroSection = () => {
   const [position, setPosition] = useState({ x: 20, y: 20 });
   const videoRef = useRef(null);
   const posRef = useRef({ x: 0, y: 0, dragging: false });
+
+  // Features data for PTP
+  const ptpTrainings = [
+    {
+      name: "General Studies (GS – Prelims Core)",
+      icon: Target,
+      color: "from-purple-500 to-indigo-500",
+      points: [
+        "Daily & weekly tests with detailed explanations",
+        "Mentor Connect sessions by Abhishek Sir (110+ GS scorer) for smart MCQ solving",
+        "PYQ-first, concept-driven coverage of all GS subjects",
+        "Static + current integration with focus on examiner's mindset",
+      ],
+    },
+    {
+      name: "CSAT – Qualifying with Confidence",
+      icon: PenTool,
+      color: "from-indigo-500 to-blue-500",
+      points: [
+        "Taught by IIT & IIM graduate faculty, 2× UPSC interview appeared",
+        "PYQ-based practice & exam-hall question selection strategy",
+        "Step-by-step coverage of aptitude, reasoning & comprehension",
+        "Special support for non-maths background students",
+      ],
+    },
+    {
+      name: "Current Affairs (1.5 Years Integrated)",
+      icon: ClipboardCheck,
+      color: "from-blue-500 to-cyan-500",
+      points: [
+        "1.5 years Prelims-oriented current affairs coverage by experts",
+        "Monthly + thematic linkage with static GS topics",
+        "Clear focus on what to read & what to skip",
+        "Concise notes, MCQs & structured revision plans",
+      ],
+    },
+    {
+      name: "Mentorship & Psychological Support",
+      icon: Brain,
+      color: "from-cyan-500 to-teal-500",
+      points: [
+        "Exam stress & mindset counselling by Rohit Sir (IIT Roorkee & certified Counselor)",
+        "Guidance by selected candidates & experienced mentors",
+        "Personal study planning, performance review & course correction",
+        "Continuous motivation, accountability & honest feedback",
+      ],
+    },
+  ];
+
+  // Features data for MTP
+  const mtpTrainings = [
+    {
+      name: "Mentorship",
+      icon: Users,
+      color: "from-purple-500 to-indigo-500",
+      points: [
+        "By Selected officers & Experienced mentors",
+        "Safe space to discuss all your concerns",
+      ],
+    },
+    {
+      name: "Answer Writing",
+      icon: PenTool,
+      color: "from-indigo-500 to-blue-500",
+      points: [
+        "Deliberate practice based on sports methodology",
+        "Workshops for sub-parts, intro-conclusion, diagrams, flowcharts etc.",
+        "Doubt clearing classes",
+      ],
+    },
+    {
+      name: "Daily Tracking",
+      icon: Target,
+      color: "from-blue-500 to-cyan-500",
+      points: [
+        "Reminder calls by Mentors",
+        "Live Tracker for Discipline",
+        "Appreciation for consistency",
+      ],
+    },
+    {
+      name: "Thematic Test",
+      icon: ClipboardCheck,
+      color: "from-cyan-500 to-teal-500",
+      points: [
+        "Sectional tests and simulator FLTs",
+        "Evaluation with Personalized feedback",
+      ],
+    },
+    {
+      name: "Peer Group Learning",
+      icon: Users,
+      color: "from-teal-500 to-green-500",
+      points: [
+        "Buddy Group of 3 Students",
+        "Group Discussions and Peer evaluation",
+      ],
+    },
+    {
+      name: "Meditation",
+      icon: Brain,
+      color: "from-green-500 to-purple-500",
+      points: [
+        "Guided meditation sessions",
+        "Learn stress management",
+        "Handling exam pressure for optimum performance",
+      ],
+    },
+  ];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -65,144 +179,300 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section
-      className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50 
-                 text-center pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28
-                 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28
-                 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
-    >
-      {/* Background sparkles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 left-10 animate-pulse">
-          <Sparkles className="w-8 h-8 text-purple-300 opacity-60" />
+    <section className="relative bg-white text-gray-800">
+      {/* ==================== PRELIMS TRAINING PROGRAM SECTION ==================== */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        {/* Background sparkles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-10 left-10 animate-pulse">
+            <Sparkles className="w-8 h-8 text-purple-300 opacity-60" />
+          </div>
+          <div className="absolute top-20 right-16 animate-pulse delay-1000">
+            <Sparkles className="w-6 h-6 text-indigo-300 opacity-40" />
+          </div>
         </div>
-        <div className="absolute top-20 right-16 animate-pulse delay-1000">
-          <Sparkles className="w-6 h-6 text-indigo-300 opacity-40" />
+
+        {/* Content */}
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-6 py-3 rounded-full border border-purple-200 mb-8 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
+            <Star className="w-5 h-5 text-purple-600 fill-current" />
+            <span className="text-base font-semibold text-purple-700">PTP 2.0</span>
+            <Star className="w-5 h-5 text-purple-600 fill-current" />
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent leading-tight tracking-tight">
+            PRELIMS TRAINING <br className="hidden sm:block" />
+            <span className="block sm:inline">PROGRAM</span>
+          </h1>
+
+          <p className="text-gray-600 text-lg sm:text-xl md:text-2xl font-medium leading-relaxed max-w-2xl mx-auto mb-12">
+            Master the art of Prelims with comprehensive preparation strategy and expert mentorship
+          </p>
+
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+            <Link to="/pre-training-programs">
+              <button className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg bg-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600 text-purple-600 hover:text-white border-2 border-purple-500 hover:border-purple-400 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 active:scale-95">
+                <span className="flex items-center justify-center gap-3">
+                  Enroll Now
+                  <ArrowRight className="w-5 h-5" />
+                </span>
+              </button>
+            </Link>
+
+            <button
+              onClick={() => {
+                const link = document.createElement("a");
+                link.href = MTP_brochure;
+                link.download = "PrelimsTrainingBrochure.pdf";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+              className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg text-white shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 border-2 border-purple-500 hover:border-purple-400 active:scale-95"
+            >
+              <span className="flex items-center justify-center gap-3">
+                <Download className="w-5 h-5" /> Download Brochure
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto">
-        <div
-          className="inline-flex items-center gap-2 
-                     bg-gradient-to-r from-purple-100 to-indigo-100 
-                     px-6 py-3 rounded-full border border-purple-200 
-                     mb-8 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
-        >
-          <Star className="w-5 h-5 text-purple-600 fill-current" />
-          <span className="text-base font-semibold text-purple-700">
-            MTP 2.0
-          </span>
-          <Star className="w-5 h-5 text-purple-600 fill-current" />
+      {/* ==================== FEATURES OF PTP 2.0 SECTION ==================== */}
+      <div className="relative overflow-hidden bg-white pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <h2 className="text-center text-4xl sm:text-5xl md:text-6xl font-bold mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
+            Features of PTP 2.0
+          </h2>
+
+          {/* 2 CARDS PER ROW */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {ptpTrainings.map((training, idx) => {
+              const IconComponent = training.icon;
+              return (
+                <div
+                  key={idx}
+                  className="group bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100 hover:border-purple-200 transition-all duration-500 hover:scale-105 hover:-translate-y-2"
+                >
+                  <div
+                    className={`mx-auto mb-5 w-20 h-20 rounded-full bg-gradient-to-br ${training.color} flex items-center justify-center shadow-lg`}
+                  >
+                    <IconComponent className="w-12 h-12 text-white" />
+                  </div>
+
+                  <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-gray-700 to-purple-700 bg-clip-text text-transparent text-center">
+                    {training.name}
+                  </h3>
+
+                  <ul className="flex flex-col gap-3 text-left px-2">
+                    {training.points.map((point, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="text-purple-500 mt-1">➤</span>
+                        <span className="text-gray-700 text-sm md:text-base">
+                          {point}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== MAINS TRAINING PROGRAM SECTION ==================== */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        {/* Background sparkles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-10 left-10 animate-pulse">
+            <Sparkles className="w-8 h-8 text-purple-300 opacity-60" />
+          </div>
+          <div className="absolute top-20 right-16 animate-pulse delay-1000">
+            <Sparkles className="w-6 h-6 text-indigo-300 opacity-40" />
+          </div>
         </div>
 
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl
-                      font-bold mb-8
-                      bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 
-                      bg-clip-text text-transparent leading-tight tracking-tight"
-        >
-          MAINS TRAINING <br className="hidden sm:block" />
-          <span className="block sm:inline"> PROGRAM</span>
-        </h1>
+        {/* Content */}
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-6 py-3 rounded-full border border-purple-200 mb-8 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
+            <Star className="w-5 h-5 text-purple-600 fill-current" />
+            <span className="text-base font-semibold text-purple-700">MTP 2.0</span>
+            <Star className="w-5 h-5 text-purple-600 fill-current" />
+          </div>
 
-        <p
-          className="text-gray-600 text-lg sm:text-xl md:text-2xl
-                     font-medium leading-relaxed max-w-2xl mx-auto mb-12"
-        >
-          <span className="inline-flex items-center gap-3">
-            <Star className="w-6 h-6 text-yellow-500 fill-current animate-pulse" />
-            <span className="bg-gradient-to-r from-gray-700 to-gray-600 bg-clip-text text-transparent font-semibold">
-              Experience the Power of Right Mentorship
-            </span>
-            <Star className="w-6 h-6 text-yellow-500 fill-current animate-pulse delay-300" />
-          </span>
-        </p>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent leading-tight tracking-tight">
+            MAINS TRAINING <br className="hidden sm:block" />
+            <span className="block sm:inline">PROGRAM</span>
+          </h1>
 
-        {/* Buttons */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-          <Link to="/mains-programs">
-            <button
-              className="relative overflow-hidden
-                          px-8 py-4 rounded-full font-bold text-lg
-                          bg-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600
-                          text-purple-600 hover:text-white
-                          border-2 border-purple-500 hover:border-purple-400
-                          shadow-lg hover:shadow-2xl
-                          transition-all duration-500 hover:scale-110 hover:-translate-y-2
-                          active:scale-95"
-            >
-              <span className="flex items-center justify-center gap-3">
-                Enroll Now
-                <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+          <p className="text-gray-600 text-lg sm:text-xl md:text-2xl font-medium leading-relaxed max-w-2xl mx-auto mb-12">
+            <span className="inline-flex items-center gap-3">
+              <Star className="w-6 h-6 text-yellow-500 fill-current animate-pulse" />
+              <span className="bg-gradient-to-r from-gray-700 to-gray-600 bg-clip-text text-transparent font-semibold">
+                Experience the Power of Right Mentorship
               </span>
-            </button>
-          </Link>
-
-          <button
-            onClick={() => {
-              const link = document.createElement("a");
-              link.href = MTP_brochure;
-              link.download = "MainsTrainingBrochure.pdf";
-              document.body.appendChild(link);
-              link.click();
-              document.body.removeChild(link);
-            }}
-            className="relative overflow-hidden
-                        px-8 py-4 rounded-full font-bold text-lg text-white
-                        shadow-lg hover:shadow-2xl
-                        transition-all duration-500 hover:scale-110 hover:-translate-y-2
-                        bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
-                        border-2 border-purple-500 hover:border-purple-400
-                        active:scale-95"
-          >
-            <span className="flex items-center justify-center gap-3">
-              <Download className="w-5 h-5" /> Download Brochure
+              <Star className="w-6 h-6 text-yellow-500 fill-current animate-pulse delay-300" />
             </span>
-          </button>
-        </div>
-
-        {/* Contact Info */}
-        <div className="mt-16 pt-8 border-t border-purple-200 space-y-6">
-          <p className="text-lg text-gray-500 font-medium flex justify-center items-center gap-3">
-            <PhoneCall className="w-5 h-5 text-purple-600 animate-pulse" />
-            Call for query:{" "}
-            <a
-              href="tel:+918826629459"
-              className="text-purple-700 font-semibold hover:text-purple-900"
-            >
-              +91 8826629459
-            </a>
           </p>
 
-          <div className="flex justify-center items-center gap-6">
-            <p className="text-gray-600 font-medium">Follow us on:</p>
-            <div className="flex items-center gap-5">
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+            <Link to="/mains-programs">
+              <button className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg bg-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600 text-purple-600 hover:text-white border-2 border-purple-500 hover:border-purple-400 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 active:scale-95">
+                <span className="flex items-center justify-center gap-3">
+                  Enroll Now
+                  <ArrowRight className="w-5 h-5" />
+                </span>
+              </button>
+            </Link>
+
+            <button
+              onClick={() => {
+                const link = document.createElement("a");
+                link.href = MTP_brochure;
+                link.download = "MainsTrainingBrochure.pdf";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+              className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg text-white shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 border-2 border-purple-500 hover:border-purple-400 active:scale-95"
+            >
+              <span className="flex items-center justify-center gap-3">
+                <Download className="w-5 h-5" /> Download Brochure
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== FEATURES OF MTP 2.0 SECTION ==================== */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <h2 className="text-center text-4xl sm:text-5xl md:text-6xl font-bold mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
+            Features of MTP 2.0
+          </h2>
+
+          {/* 3 CARDS PER ROW */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {mtpTrainings.map((training, idx) => {
+              const IconComponent = training.icon;
+              return (
+                <div
+                  key={idx}
+                  className="group bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100 hover:border-purple-200 transition-all duration-500 hover:scale-105 hover:-translate-y-2"
+                >
+                  <div
+                    className={`mx-auto mb-5 w-20 h-20 rounded-full bg-gradient-to-br ${training.color} flex items-center justify-center shadow-lg`}
+                  >
+                    <IconComponent className="w-12 h-12 text-white" />
+                  </div>
+
+                  <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-gray-700 to-purple-700 bg-clip-text text-transparent text-center">
+                    {training.name}
+                  </h3>
+
+                  <ul className="flex flex-col gap-3 text-left px-2">
+                    {training.points.map((point, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="text-purple-500 mt-1">➤</span>
+                        <span className="text-gray-700 text-sm md:text-base">
+                          {point}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Download Training Guide Button */}
+          <div className="flex justify-center mt-12">
+            <button
+              onClick={() => {
+                const link = document.createElement("a");
+                link.href = MTP_brochure;
+                link.download = "TrainingGuide.pdf";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+              className="px-8 py-4 rounded-full font-bold text-lg text-white bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 shadow-xl hover:scale-105 transition-all"
+            >
+              <Download className="inline-block mr-2" />
+              Download Training Guide
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== CONTACT DETAILS SECTION ==================== */}
+      <div className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-12 text-white">
+            Get in Touch With Us
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {/* Phone Section */}
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105">
+              <PhoneCall className="w-12 h-12 text-purple-400 mx-auto mb-4" />
+              <h3 className="text-xl font-bold mb-4">Call Us</h3>
               <a
-                href="https://www.instagram.com/mentorsir.official"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-pink-600 hover:text-pink-700 hover:scale-125 transition-transform duration-300"
+                href="tel:+918826629459"
+                className="text-2xl font-semibold text-purple-400 hover:text-purple-300 transition-colors duration-300"
               >
-                <Instagram className="w-6 h-6" />
+                +91 8826629459
               </a>
-              <a
-                href="https://t.me/mentorsir"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-500 hover:text-blue-600 hover:scale-125 transition-transform duration-300"
-              >
-                <Send className="w-6 h-6" />
-              </a>
-              <a
-                href="https://m.youtube.com/@mentorsir.official"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-red-600 hover:text-red-700 hover:scale-125 transition-transform duration-300"
-              >
-                <Youtube className="w-6 h-6" />
-              </a>
+              <p className="text-gray-400 mt-2">Available for queries anytime</p>
             </div>
+
+            {/* Social Links Section */}
+            <div className="bg-gray-800 rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105">
+              <h3 className="text-xl font-bold mb-6">Follow Us</h3>
+              <div className="flex justify-center items-center gap-8">
+                <a
+                  href="https://www.instagram.com/mentorsir.official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pink-500 hover:text-pink-400 hover:scale-125 transition-transform duration-300"
+                  title="Instagram"
+                >
+                  <Instagram className="w-8 h-8" />
+                </a>
+                <a
+                  href="https://t.me/mentorsir"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-400 hover:text-blue-300 hover:scale-125 transition-transform duration-300"
+                  title="Telegram"
+                >
+                  <Send className="w-8 h-8" />
+                </a>
+                <a
+                  href="https://m.youtube.com/@mentorsir.official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-500 hover:text-red-400 hover:scale-125 transition-transform duration-300"
+                  title="YouTube"
+                >
+                  <Youtube className="w-8 h-8" />
+                </a>
+              </div>
+              <p className="text-gray-400 mt-4">Stay updated with latest content</p>
+            </div>
+          </div>
+
+          {/* Quick Contact Info */}
+          <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl p-8 shadow-lg">
+            <p className="text-lg font-medium mb-4">
+              Have any questions? Reach out to our support team!
+            </p>
+            <p className="text-gray-100 text-sm">
+              We're here to help you prepare for your UPSC exams with the best mentorship and guidance.
+            </p>
           </div>
         </div>
       </div>
@@ -227,22 +497,21 @@ const HeroSection = () => {
           }}
         >
           <iframe
-  width="100%"
-  height="100%"
-  src={`https://www.youtube.com/embed/huGvplIo_XQ?autoplay=1&mute=${
-    isMuted ? 1 : 0
-  }&playsinline=1`}
-  title="MTP Playlist"
-  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-  allowFullScreen
-  style={{
-    border: "none",
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-  }}
-></iframe>
-
+            width="100%"
+            height="100%"
+            src={`https://www.youtube.com/embed/huGvplIo_XQ?autoplay=1&mute=${
+              isMuted ? 1 : 0
+            }&playsinline=1`}
+            title="MTP Playlist"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
+            style={{
+              border: "none",
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          ></iframe>
 
           {/* Mute / Close Buttons */}
           <div
