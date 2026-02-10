@@ -12,6 +12,7 @@ const EnrollButton = () => {
   return (
     <button
       onClick={handlePayment}
+      disabled
       className="group relative overflow-hidden w-full
                 px-6 py-3
                 rounded-xl
