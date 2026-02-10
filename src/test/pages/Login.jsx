@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { LogIn, UserPlus } from 'lucide-react';
 import api from '../utils/api';
 import { toast } from 'sonner';
+import OAuthLoginButtons from '../../components/Auth/OAuthLoginButtons';
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -163,6 +164,13 @@ const Login = () => {
                   </>
                 )}
               </button>
+
+              {/* OAuth 2.0 Section with Divider */}
+              {isLogin && (
+                <div className="mt-8">
+                  <OAuthLoginButtons showDivider={true} dividerText="or continue with" />
+                </div>
+              )}
             </form>
 
             <div className="mt-6 text-center">

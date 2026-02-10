@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
 const AdminDashboard = () => {
   const [tests, setTests] = useState([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showAdmitModal, setShowAdmitModal] = useState(false);
   const [selectedTest, setSelectedTest] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const navigate = useNavigate();
@@ -89,14 +90,24 @@ const AdminDashboard = () => {
                 <h2 className="text-lg sm:text-xl font-bold text-gray-900" style={{ fontFamily: 'Manrope, sans-serif' }}>
                   Tests
                 </h2>
-                <button
-                  onClick={() => setShowCreateModal(true)}
-                  data-testid="create-test-button"
-                  className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-2 rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all active:scale-95 shadow-sm"
-                  title="Create Test"
-                >
-                  <Plus size={18} className="sm:w-5 sm:h-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setShowAdmitModal(true)}
+                    data-testid="admit-student-button"
+                    className="bg-white border border-purple-200 text-purple-700 p-2 rounded-lg hover:bg-purple-50 transition-all"
+                    title="Admit Student"
+                  >
+                    <Users size={16} />
+                  </button>
+                  <button
+                    onClick={() => setShowCreateModal(true)}
+                    data-testid="create-test-button"
+                    className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-2 rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all active:scale-95 shadow-sm"
+                    title="Create Test"
+                  >
+                    <Plus size={18} className="sm:w-5 sm:h-5" />
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-3">
@@ -307,6 +318,70 @@ const AdminDashboard = () => {
           test={showCreateModal.mode === 'edit' ? showCreateModal.test : null}
         />
       )}
+      {showAdmitModal && (
+        <AdmitStudentModal
+          onClose={() => setShowAdmitModal(false)}
+          onSuccess={() => setShowAdmitModal(false)}
+        />
+      )}
+    </div>
+  );
+};
+
+const AdmitStudentModal = ({ onClose, onSuccess }) => {
+  const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'student' });
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const payload = { ...formData };
+      await api.post('/auth/admin/admit', payload);
+      toast.success('Student admitted successfully');
+      onSuccess();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to admit student');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-md border border-purple-100">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold">Admit Student</h3>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-700">×</button>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div>
+            <label className="block text-sm text-gray-700 mb-1">Full Name</label>
+            <input name="name" value={formData.name} onChange={handleChange} className="w-full px-3 py-2 border rounded" placeholder="Student name" />
+          </div>
+          <div>
+            <label className="block text-sm text-gray-700 mb-1">Email</label>
+            <input name="email" value={formData.email} onChange={handleChange} required type="email" className="w-full px-3 py-2 border rounded" placeholder="student@example.com" />
+          </div>
+          <div>
+            <label className="block text-sm text-gray-700 mb-1">Password</label>
+            <input name="password" value={formData.password} onChange={handleChange} required type="password" className="w-full px-3 py-2 border rounded" placeholder="strong password" />
+          </div>
+          <div>
+            <label className="block text-sm text-gray-700 mb-1">Role</label>
+            <select name="role" value={formData.role} onChange={handleChange} className="w-full px-3 py-2 border rounded">
+              <option value="student">Student</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-2 justify-end">
+            <button type="button" onClick={onClose} className="px-3 py-2 rounded border">Cancel</button>
+            <button type="submit" disabled={loading} className="px-4 py-2 rounded bg-purple-600 text-white">{loading ? 'Saving...' : 'Admit'}</button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

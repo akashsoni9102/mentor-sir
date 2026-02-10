@@ -11,11 +11,11 @@ const mentors = [
     name: "Mr. Abhishek Tiwari",
     photo: mentor1,
     lines: [
-      "2 Interviews, IIT NIT",
+      "2 Interviews, IIM NIT",
       "GS + CSAT Mentor",
       "TEDx Speaker",
     ],
-    experience: "3+ Years Experience",
+    experience: "5+ Years Experience",
   },
   {
     name: "Mr. Abhishek Goswami",

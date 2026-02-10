@@ -152,7 +152,7 @@ function AppContent() {
             element={<TermsAndConditions />}
           />
 
-          {/* routes of test project:: */}
+          {/* routes of test project::
           <Route
             path="/admin/*"
             element={
@@ -208,7 +208,7 @@ function AppContent() {
                 <TestPayment />
               </ProtectedRoute>
             }
-          />
+          /> */}
         </Routes>
       </main>
 

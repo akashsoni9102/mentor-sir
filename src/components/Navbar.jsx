@@ -21,9 +21,12 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
     { path: "/mentors", text: "Meet Mentors" },
     { path: "/testimonials", text: "Our Testimonials" },
     { path: "/contactus", text: "Call UPSC Expert" },
+    {
+      path: "https://ms-test-portal.vercel.app/login",
+      text: "Test",
+      external: true,
+    },
   ];
-
-  
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,8 +49,9 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
     const handleOpenLoginModal = () => {
       setShowAuth(true);
     };
-    window.addEventListener('openLoginModal', handleOpenLoginModal);
-    return () => window.removeEventListener('openLoginModal', handleOpenLoginModal);
+    window.addEventListener("openLoginModal", handleOpenLoginModal);
+    return () =>
+      window.removeEventListener("openLoginModal", handleOpenLoginModal);
   }, []);
 
   return (
@@ -101,7 +105,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               );
             })}
             {/* Test Link - redirects to student dashboard if logged in, or opens login modal */}
-            <li>
+            {/* <li>
               {currentUser ? (
                 <Link
                   to={currentUser.role === "admin" ? "/admin" : "/student"}
@@ -125,7 +129,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                   Test
                 </button>
               )}
-            </li>
+            </li> */}
           </ul>
 
           {/* Desktop Auth Buttons */}
@@ -272,7 +276,11 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               className="p-1 hover:bg-purple-50 rounded-md transition-colors duration-200"
               onClick={() => setIsOpen(!isOpen)}
             >
-              {isOpen ? <X size={24} color={mainColor} /> : <Menu size={24} color={mainColor} />}
+              {isOpen ? (
+                <X size={24} color={mainColor} />
+              ) : (
+                <Menu size={24} color={mainColor} />
+              )}
             </button>
           </div>
         </div>

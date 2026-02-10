@@ -58,6 +58,51 @@ export const authService = {
       };
     }
   },
+
+  /**
+   * OAuth 2.0 Methods
+   * Industry-standard implementation
+   */
+
+  // Get current authenticated user (OAuth or traditional)
+  getCurrentUser: async () => {
+    try {
+      const response = await authAPI.get("/oauth/me");
+      return response.data;
+    } catch (err) {
+      return {
+        success: false,
+        message: err.response?.data?.message || err.message,
+      };
+    }
+  },
+
+  // Initiate Google OAuth login
+  loginWithGoogle: () => {
+    const oauthUrl = `${API_URL}/oauth/google`;
+    window.location.href = oauthUrl;
+  },
+
+  // Initiate GitHub OAuth login (optional)
+  loginWithGitHub: () => {
+    const oauthUrl = `${API_URL}/oauth/github`;
+    window.location.href = oauthUrl;
+  },
+
+  // Verify and process OAuth callback token
+  verifyOAuthToken: async (token) => {
+    try {
+      const response = await axios.get(`${API_URL}/oauth/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      return { success: true, ...response.data };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.response?.data?.message || err.message,
+      };
+    }
+  },
 };
 
 export default authService;

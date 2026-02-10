@@ -19,6 +19,7 @@ import {
   Users,
 } from "lucide-react";
 import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
+import PTP_Brochure from '../assets/brochure/PTPBrochure.pdf'
 
 const HeroSection = () => {
   const [isMuted, setIsMuted] = useState(false); // ✅ Default unmuted
@@ -211,7 +212,7 @@ const HeroSection = () => {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-            <Link to="/pre-training-programs">
+            <Link to="/mains-programs">
               <button className="relative overflow-hidden px-8 py-4 rounded-full font-bold text-lg bg-white hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600 text-purple-600 hover:text-white border-2 border-purple-500 hover:border-purple-400 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 active:scale-95">
                 <span className="flex items-center justify-center gap-3">
                   Enroll Now
@@ -223,7 +224,7 @@ const HeroSection = () => {
             <button
               onClick={() => {
                 const link = document.createElement("a");
-                link.href = MTP_brochure;
+                link.href = PTP_Brochure;
                 link.download = "PrelimsTrainingBrochure.pdf";
                 document.body.appendChild(link);
                 link.click();

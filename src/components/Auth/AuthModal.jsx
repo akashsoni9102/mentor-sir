@@ -5,6 +5,7 @@ import { setToken, setUser } from "../../utils/auth";
 import { showLoginSuccess, showLoginError, showNetworkError } from "../../utils/sweetAlertConfig";
 import { authService } from "./AuthService";
 import RegisterForm from "./RegisterForm";
+import OAuthLoginButtons from "./OAuthLoginButtons";
 import Swal from "sweetalert2";
 
 const AuthModal = ({ onClose, setCurrentUser }) => {
@@ -305,6 +306,13 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
                 )}
               </span>
             </button>
+
+            {/* OAuth 2.0 Section - Only show in login mode */}
+            {isLogin && !otpMode && (
+              <div className="mt-8">
+                <OAuthLoginButtons showDivider={true} dividerText="or continue with" />
+              </div>
+            )}
           </form>
         )}
 
