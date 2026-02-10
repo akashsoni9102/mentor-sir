@@ -312,7 +312,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               );
             })}
             {/* Test Link for Mobile */}
-            {currentUser ? (
+            {/* {currentUser ? (
               <Link
                 to={currentUser.role === "admin" ? "/admin" : "/student"}
                 style={{ color: mainColor }}
@@ -336,7 +336,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               >
                 Test
               </button>
-            )}
+            )} */}
           </div>
         )}
       </nav>
