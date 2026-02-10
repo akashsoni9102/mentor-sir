@@ -183,7 +183,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
           ) : (
             <div className="hidden lg:flex items-center gap-4">
               {/* Desktop Login Button */}
-              <button
+              {/* <button
                 onClick={() => setShowAuth(true)}
                 className="h-10 px-6 rounded-full font-semibold text-base
                           transition-colors duration-300 flex-shrink-0 flex items-center"
@@ -196,7 +196,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 }
               >
                 Login
-              </button>
+              </button> */}
 
               {/* Desktop User Icon */}
               <div className="relative">
@@ -239,7 +239,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 </button>
 
                 {/* User Avatar */}
-                <div
+                {/* <div
                   className="w-8 h-8 rounded-full flex items-center justify-center
                              bg-gradient-to-br from-white/20 to-white/5
                              backdrop-blur-md border border-white/30
@@ -258,11 +258,12 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                     {currentUser.name?.charAt(0) || ""}
                     {currentUser.lastname?.charAt(0) || ""}
                   </span>
-                </div>
+                </div> */}
               </>
             ) : (
               <button
                 onClick={() => setShowAuth(true)}
+                disabled
                 className="h-9 px-4 rounded-full font-semibold text-sm
                            bg-purple-700 text-white
                            transition-colors duration-300 hover:bg-purple-600"
