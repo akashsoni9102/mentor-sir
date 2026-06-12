@@ -17,6 +17,14 @@ import {
   ClipboardCheck,
   Brain,
   Users,
+  Heart,
+  Dumbbell,
+  Apple,
+  Moon,
+  LineChart,
+  Layers,
+  GitBranch,
+  UsersRound,
 } from "lucide-react";
 import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 import PTP_Brochure from '../assets/brochure/PTPBrochure.pdf'
@@ -28,111 +36,118 @@ const HeroSection = () => {
   const videoRef = useRef(null);
   const posRef = useRef({ x: 0, y: 0, dragging: false });
 
-  // Features data for PTP
-  const ptpTrainings = [
-    {
-      name: "General Studies (GS – Prelims Core)",
-      icon: Target,
-      color: "from-purple-500 to-indigo-500",
-      points: [
-        "Daily & weekly tests with detailed explanations",
-        "Mentor Connect sessions by Abhishek Sir (110+ GS scorer) for smart MCQ solving",
-        "PYQ-first, concept-driven coverage of all GS subjects",
-        "Static + current integration with focus on examiner's mindset",
-      ],
-    },
-    {
-      name: "CSAT – Qualifying with Confidence",
-      icon: PenTool,
-      color: "from-indigo-500 to-blue-500",
-      points: [
-        "Taught by IIT & IIM graduate faculty, 2× UPSC interview appeared",
-        "PYQ-based practice & exam-hall question selection strategy",
-        "Step-by-step coverage of aptitude, reasoning & comprehension",
-        "Special support for non-maths background students",
-      ],
-    },
-    {
-      name: "Current Affairs (1.5 Years Integrated)",
-      icon: ClipboardCheck,
-      color: "from-blue-500 to-cyan-500",
-      points: [
-        "1.5 years Prelims-oriented current affairs coverage by experts",
-        "Monthly + thematic linkage with static GS topics",
-        "Clear focus on what to read & what to skip",
-        "Concise notes, MCQs & structured revision plans",
-      ],
-    },
-    {
-      name: "Mentorship & Psychological Support",
-      icon: Brain,
-      color: "from-cyan-500 to-teal-500",
-      points: [
-        "Exam stress & mindset counselling by Rohit Sir (IIT Roorkee & certified Counselor)",
-        "Guidance by selected candidates & experienced mentors",
-        "Personal study planning, performance review & course correction",
-        "Continuous motivation, accountability & honest feedback",
-      ],
-    },
-  ];
 
-  // Features data for MTP
-  const mtpTrainings = [
+
+  // Features data for gem program
+  const gemprogram = [
+  {
+    name: "GS I, II, III, IV Coverage",
+    icon: Users,              // Represents broad subject coverage
+    color: "from-purple-500 to-indigo-500",
+  },
+  {
+    name: "Daily Answer Writing and Personalized Evaluation",
+    icon: PenTool,           // Writing & evaluation
+    color: "from-indigo-500 to-blue-500",
+  },
+  {
+    name: "11 Live Zoom Tests and Handwritten Toppers Answers",
+    icon: Target,            // Tests & goal achievement
+    color: "from-blue-500 to-cyan-500",
+  },
+  {
+    name: "Introduction, Body and Conclusion Mastery",
+    icon: ClipboardCheck,    // Structure & checking
+    color: "from-cyan-500 to-teal-500",
+  },
+  {
+    name: "Personalized Integral Mentorship & Progress Monitoring",
+    icon: LineChart,         // Progress tracking / growth
+    color: "from-green-500 to-purple-500",
+  },
+  {
+    name: "Data, Diagrams & Examples for Enrichment",
+    icon: Layers,            // Visual data & layers of examples
+    color: "from-green-500 to-purple-500",
+  },
+  {
+    name: "Structure and Sub part Training",
+    icon: GitBranch,         // Branching structure / sub-parts
+    color: "from-green-500 to-purple-500",
+  },
+  {
+    name: "Peer Group Learning",
+    icon: UsersRound,        // Collaborative learning
+    color: "from-teal-500 to-green-500",
+  },
+];
+
+  // Features data for mentorship program
+  const mentorshipprogram = [
     {
-      name: "Mentorship",
-      icon: Users,
+      name: "Academic",
+      icon: Target,
       color: "from-purple-500 to-indigo-500",
       points: [
-        "By Selected officers & Experienced mentors",
-        "Safe space to discuss all your concerns",
-      ],
-    },
-    {
-      name: "Answer Writing",
-      icon: PenTool,
-      color: "from-indigo-500 to-blue-500",
-      points: [
-        "Deliberate practice based on sports methodology",
-        "Workshops for sub-parts, intro-conclusion, diagrams, flowcharts etc.",
-        "Doubt clearing classes",
-      ],
-    },
-    {
-      name: "Daily Tracking",
-      icon: Target,
-      color: "from-blue-500 to-cyan-500",
-      points: [
-        "Reminder calls by Mentors",
-        "Live Tracker for Discipline",
-        "Appreciation for consistency",
-      ],
-    },
-    {
-      name: "Thematic Test",
-      icon: ClipboardCheck,
-      color: "from-cyan-500 to-teal-500",
-      points: [
-        "Sectional tests and simulator FLTs",
-        "Evaluation with Personalized feedback",
-      ],
-    },
-    {
-      name: "Peer Group Learning",
-      icon: Users,
-      color: "from-teal-500 to-green-500",
-      points: [
-        "Buddy Group of 3 Students",
-        "Group Discussions and Peer evaluation",
+        "Conceptual Clarity",
+        "Smart Study Plans",
+        "Answer Writing",
+        "Test Series",
       ],
     },
     {
       name: "Meditation",
-      icon: Brain,
-      color: "from-green-500 to-purple-500",
+      icon: Heart,        // or Flower2 / Sparkles
+      color: "from-indigo-500 to-blue-500",
       points: [
-        "Guided meditation sessions",
-        "Learn stress management",
-        "Handling exam pressure for optimum performance",
+        "Clarity & Calmness",
+        "Mindfulness",
+        "Emotional Balance",
+        "Inner Strength",
+      ],
+    },
+    {
+      name: "Physical",
+      icon: Dumbbell,     // or Activity / Bike
+      color: "from-blue-500 to-cyan-500",
+      points: [
+        "Energy & Fitness",
+        "Stamina Building",
+        "Daily Routine",
+        "Well-being",
+      ],
+    },
+    {
+      name: "Mental",
+      icon: Brain,
+      color: "from-cyan-500 to-teal-500",
+      points: [
+        "Mindset Building",
+        "Focus & Confidence",
+        "Motivation",
+        "Stress Control",
+      ],
+    },
+    {
+      name: "Diet",
+      icon: Apple,        // or Utensils / Salad
+      color: "from-green-500 to-emerald-500",
+      points: [
+        "Balanced Nutrition",
+        "Peak Performance",
+        "Health Habits",
+        "Sustainable Energy",
+      ],
+    },
+    {
+      name: "Sleep-Pressure Management",
+      icon: Moon,         // or Bed / AlarmClock
+      color: "from-slate-500 to-gray-700",
+      points: [
+        "Quality Sleep",
+        "Sleep Management",
+        "Resilience & Recovery",
+        "Peak Productivity",
       ],
     },
   ];
@@ -181,7 +196,7 @@ const HeroSection = () => {
 
   return (
     <section className="relative bg-white text-gray-800">
-      {/* ==================== PRELIMS TRAINING PROGRAM SECTION ==================== */}
+      {/* ==================== GEM 3.0 PROGRAM SECTION ==================== */}
       <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         {/* Background sparkles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -197,17 +212,17 @@ const HeroSection = () => {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-6 py-3 rounded-full border border-purple-200 mb-8 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
             <Star className="w-5 h-5 text-purple-600 fill-current" />
-            <span className="text-base font-semibold text-purple-700">PTP 2.0</span>
+            <span className="text-base font-semibold text-purple-700">GEM 3.0</span>
             <Star className="w-5 h-5 text-purple-600 fill-current" />
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent leading-tight tracking-tight">
-            PRELIMS TRAINING <br className="hidden sm:block" />
+            GEM 3.0 <br className="hidden sm:block" />
             <span className="block sm:inline">PROGRAM</span>
           </h1>
 
           <p className="text-gray-600 text-lg sm:text-xl md:text-2xl font-medium leading-relaxed max-w-2xl mx-auto mb-12">
-            Master the art of Prelims with comprehensive preparation strategy and expert mentorship
+            Guided Ecosystem for Mains - Answer Writing Program
           </p>
 
           {/* Buttons */}
@@ -240,16 +255,16 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ==================== FEATURES OF PTP 2.0 SECTION ==================== */}
+      {/* ==================== FEATURES OF GEM 3.0 SECTION ==================== */}
       <div className="relative overflow-hidden bg-white pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="relative z-10 max-w-7xl mx-auto">
           <h2 className="text-center text-4xl sm:text-5xl md:text-6xl font-bold mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
-            Features of PTP 2.0
+            Features of GEM 3.0
           </h2>
 
           {/* 2 CARDS PER ROW */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {ptpTrainings.map((training, idx) => {
+            {gemprogram.map((training, idx) => {
               const IconComponent = training.icon;
               return (
                 <div
@@ -266,7 +281,7 @@ const HeroSection = () => {
                     {training.name}
                   </h3>
 
-                  <ul className="flex flex-col gap-3 text-left px-2">
+                  {/* <ul className="flex flex-col gap-3 text-left px-2">
                     {training.points.map((point, i) => (
                       <li key={i} className="flex gap-3">
                         <span className="text-purple-500 mt-1">➤</span>
@@ -275,7 +290,7 @@ const HeroSection = () => {
                         </span>
                       </li>
                     ))}
-                  </ul>
+                  </ul> */}
                 </div>
               );
             })}
@@ -283,7 +298,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ==================== MAINS TRAINING PROGRAM SECTION ==================== */}
+      {/* ==================== INTEGRAL MENTORSHIP PROGRAM SECTION ==================== */}
       <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         {/* Background sparkles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -299,20 +314,24 @@ const HeroSection = () => {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-indigo-100 px-6 py-3 rounded-full border border-purple-200 mb-8 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
             <Star className="w-5 h-5 text-purple-600 fill-current" />
-            <span className="text-base font-semibold text-purple-700">MTP 2.0</span>
+            <span className="text-base font-semibold text-purple-700">Integral Mentorship Program</span>
             <Star className="w-5 h-5 text-purple-600 fill-current" />
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent leading-tight tracking-tight">
-            MAINS TRAINING <br className="hidden sm:block" />
-            <span className="block sm:inline">PROGRAM</span>
-          </h1>
+          <div className="mb-8">
+            <span className="block sm:inline-block text-xl sm:text-2xl md:text-3xl font-semibold italic tracking-wide text-purple-600 uppercase mb-1 sm:mb-0 sm:mr-3">
+              full year
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent leading-tight tracking-tight">
+              INTEGRAL MENTORSHIP <span className="whitespace-nowrap">PROGRAM</span>
+            </h1>
+          </div>
 
           <p className="text-gray-600 text-lg sm:text-xl md:text-2xl font-medium leading-relaxed max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center gap-3">
               <Star className="w-6 h-6 text-yellow-500 fill-current animate-pulse" />
               <span className="bg-gradient-to-r from-gray-700 to-gray-600 bg-clip-text text-transparent font-semibold">
-                Experience the Power of Right Mentorship
+                One Program | All Dimensions | Bounless Growth
               </span>
               <Star className="w-6 h-6 text-yellow-500 fill-current animate-pulse delay-300" />
             </span>
@@ -348,16 +367,16 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ==================== FEATURES OF MTP 2.0 SECTION ==================== */}
+      {/* ==================== FEATURES OF INTEGRAL MENTORSHIP PROGRAM SECTION ==================== */}
       <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="relative z-10 max-w-7xl mx-auto">
-          <h2 className="text-center text-4xl sm:text-5xl md:text-6xl font-bold mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
-            Features of MTP 2.0
-          </h2>
+         <h2 className="text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-16 px-4 break-words leading-tight bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
+  Features of Integral Mentorship Program
+</h2>
 
           {/* 3 CARDS PER ROW */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {mtpTrainings.map((training, idx) => {
+            {mentorshipprogram.map((training, idx) => {
               const IconComponent = training.icon;
               return (
                 <div
@@ -500,9 +519,8 @@ const HeroSection = () => {
           <iframe
             width="100%"
             height="100%"
-            src={`https://www.youtube.com/embed/huGvplIo_XQ?autoplay=1&mute=${
-              isMuted ? 1 : 0
-            }&playsinline=1`}
+            src={`https://www.youtube.com/embed/huGvplIo_XQ?autoplay=1&mute=${isMuted ? 1 : 0
+              }&playsinline=1`}
             title="MTP Playlist"
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
             allowFullScreen

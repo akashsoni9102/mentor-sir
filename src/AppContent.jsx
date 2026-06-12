@@ -9,6 +9,8 @@ import Footer from "./components/Footer";
 import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
 import EnrollPage from "./components/EnrollPage";
+import Subjects from "./components/Subjects";
+import Coachings from "./components/Coachings";
 
 import PrivacyPolicy from './components/PrivacyPolicy';
 import RefundPolicy from './components/RefundPolicy';
@@ -100,6 +102,12 @@ function AppContent() {
               </div>
             }
           />
+          <Route
+            path="/coachings/*"
+            element={<Coachings />} />
+          <Route
+            path="/subjects/*"
+            element={<Subjects />} />
 
           {/* Meet Mentors */}
           <Route

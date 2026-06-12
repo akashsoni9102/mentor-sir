@@ -10,14 +10,20 @@ import {
   CalendarCheck,
   Layers,
   Heart,
+  GraduationCap,
+  Brain,
+  Dumbbell,
+  Flower2,
+  Apple,
+  Bed,
 } from "lucide-react";
 import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
 const MainsPrograms = () => {
   const programs = [
     {
-      title: "Pre Training Program",
-      subtitle: "Experience the power of right mentorship",
+      title: "GEM 3.0",
+      subtitle: "Guided Ecosystem for Mains - Answer Writing Program",
       description: (
         <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
           A holistic, exam-oriented UPSC Prelims  program designed to take you
@@ -26,15 +32,15 @@ const MainsPrograms = () => {
         </p>
       ),
       features: [
-        { name: "GS: PYQ-first GS preparation with mentor connect & smart elimination strategies", icon: Award },
-        { name: "CSAT: IIT & IIM-led CSAT ensuring safe qualification with confidence", icon: PenTool },
-        { name: "Current Affairs: 1.5-year integrated, Prelims-focused current affairs with smart revision", icon: CalendarCheck },
-        { name: "Mentorship: Guidance by selected candidates with psychology support for exam resilience", icon: Layers },
-        // { name: "Peer Group Learning", icon: Users },
-        // { name: "Meditation", icon: Heart },
+        { name: "ACADEMIC: Conceptual clarity, Smart study plans, Answer writing, Test series", icon: GraduationCap },
+        { name: "MENTAL: Mindset building, focus & Cofidence, Motivation, Stress control", icon: Brain },
+        { name: "PHYSICAL: Energy & Fitness, Stamina building, Daily routine, Well-being", icon: Dumbbell },
+        { name: "MEDITATION: Clarity & Calmness, Mindfulness, Emotional balance, Inner strength", icon: Flower2 },
+        { name: "DIET: Balanced nutrition, Peak performance, Healthy habits, Sustainable energy", icon: Apple },
+        { name: "SLEEP-PRESSURE MANAGEMENT: Quality sleep, Stress management, ", icon: Bed },
       ],
       duration: "3 Months",
-      price: { old: "₹6,999", new: "₹5,999" },
+      price: { old: "₹15,000", new: "₹9,000" },
       friendOffer: "₹5,999",
       icon: BookOpen,
       gradient: "from-purple-500 to-indigo-500",

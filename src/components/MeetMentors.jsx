@@ -5,6 +5,7 @@ import mentor2 from "../assets/mentors/mentor2.jpeg";
 import mentor3 from "../assets/mentors/mentor3.jpeg";
 import mentor4 from "../assets/mentors/mentor4.jpeg"
 import mentor5 from "../assets/mentors/mentor5.jpg";
+import mentor6 from "../assets/mentors/mentor6.jpeg";
 
 const mentors = [
    {
@@ -16,6 +17,19 @@ const mentors = [
       "TEDx Speaker",
     ],
     experience: "5+ Years Experience",
+  },
+  {
+    name: "Mr. Amit Kumar Kardam",
+    photo: mentor6,
+    lines: [
+      //  <span><strong>118+</strong> Scorer in Prelims</span>,
+      "3 UPSC CSE Interviews/5 Mains",
+      "4 times 430+ Marks in GS",
+      "CAPF AIR 441",
+      "State Award in Scouting",
+      
+    ],
+    experience: "4+ Years Experience",
   },
   {
     name: "Mr. Abhishek Goswami",
