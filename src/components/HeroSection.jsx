@@ -40,47 +40,47 @@ const HeroSection = () => {
 
   // Features data for gem program
   const gemprogram = [
-  {
-    name: "GS I, II, III, IV Coverage",
-    icon: Users,              // Represents broad subject coverage
-    color: "from-purple-500 to-indigo-500",
-  },
-  {
-    name: "Daily Answer Writing and Personalized Evaluation",
-    icon: PenTool,           // Writing & evaluation
-    color: "from-indigo-500 to-blue-500",
-  },
-  {
-    name: "11 Live Zoom Tests and Handwritten Toppers Answers",
-    icon: Target,            // Tests & goal achievement
-    color: "from-blue-500 to-cyan-500",
-  },
-  {
-    name: "Introduction, Body and Conclusion Mastery",
-    icon: ClipboardCheck,    // Structure & checking
-    color: "from-cyan-500 to-teal-500",
-  },
-  {
-    name: "Personalized Integral Mentorship & Progress Monitoring",
-    icon: LineChart,         // Progress tracking / growth
-    color: "from-green-500 to-purple-500",
-  },
-  {
-    name: "Data, Diagrams & Examples for Enrichment",
-    icon: Layers,            // Visual data & layers of examples
-    color: "from-green-500 to-purple-500",
-  },
-  {
-    name: "Structure and Sub part Training",
-    icon: GitBranch,         // Branching structure / sub-parts
-    color: "from-green-500 to-purple-500",
-  },
-  {
-    name: "Peer Group Learning",
-    icon: UsersRound,        // Collaborative learning
-    color: "from-teal-500 to-green-500",
-  },
-];
+    {
+      name: "GS I, II, III, IV Coverage",
+      icon: Users,              // Represents broad subject coverage
+      color: "from-purple-500 to-indigo-500",
+    },
+    {
+      name: "Daily Answer Writing and Personalized Evaluation",
+      icon: PenTool,           // Writing & evaluation
+      color: "from-indigo-500 to-blue-500",
+    },
+    {
+      name: "11 Live Zoom Tests and Handwritten Toppers Answers",
+      icon: Target,            // Tests & goal achievement
+      color: "from-blue-500 to-cyan-500",
+    },
+    {
+      name: "Introduction, Body and Conclusion Mastery",
+      icon: ClipboardCheck,    // Structure & checking
+      color: "from-cyan-500 to-teal-500",
+    },
+    {
+      name: "Personalized Integral Mentorship & Progress Monitoring",
+      icon: LineChart,         // Progress tracking / growth
+      color: "from-green-500 to-purple-500",
+    },
+    {
+      name: "Data, Diagrams & Examples for Enrichment",
+      icon: Layers,            // Visual data & layers of examples
+      color: "from-green-500 to-purple-500",
+    },
+    {
+      name: "Structure and Sub part Training",
+      icon: GitBranch,         // Branching structure / sub-parts
+      color: "from-green-500 to-purple-500",
+    },
+    {
+      name: "Peer Group Learning",
+      icon: UsersRound,        // Collaborative learning
+      color: "from-teal-500 to-green-500",
+    },
+  ];
 
   // Features data for mentorship program
   const mentorshipprogram = [
@@ -258,10 +258,9 @@ const HeroSection = () => {
       {/* ==================== FEATURES OF GEM 3.0 SECTION ==================== */}
       <div className="relative overflow-hidden bg-white pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="relative z-10 max-w-7xl mx-auto">
-          <h2 className="text-center text-4xl sm:text-5xl md:text-6xl font-bold mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
-            Features of GEM 3.0
+          <h2 className="text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-16 px-4 break-words leading-tight bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
+            Features of GEM 3.0 Program
           </h2>
-
           {/* 2 CARDS PER ROW */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {gemprogram.map((training, idx) => {
@@ -370,9 +369,9 @@ const HeroSection = () => {
       {/* ==================== FEATURES OF INTEGRAL MENTORSHIP PROGRAM SECTION ==================== */}
       <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 pt-12 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 pb-12 sm:pb-16 md:pb-20 lg:pb-24 xl:pb-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="relative z-10 max-w-7xl mx-auto">
-         <h2 className="text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-16 px-4 break-words leading-tight bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
-  Features of Integral Mentorship Program
-</h2>
+          <h2 className="text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-16 px-4 break-words leading-tight bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent">
+            Features of Integral Mentorship Program
+          </h2>
 
           {/* 3 CARDS PER ROW */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -522,8 +521,9 @@ const HeroSection = () => {
             src={`https://www.youtube.com/embed/huGvplIo_XQ?autoplay=1&mute=${isMuted ? 1 : 0
               }&playsinline=1`}
             title="MTP Playlist"
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            allowFullScreen
+            // allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            // allowFullScreen
+             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
             style={{
               border: "none",
               width: "100%",

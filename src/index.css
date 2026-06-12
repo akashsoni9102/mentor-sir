@@ -107,3 +107,16 @@ select:focus {
   background: linear-gradient(135deg, #7c3aed, #6d28d9);
 }
 
+.perspective-1000 {
+  perspective: 1000px;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-0 {
+  transform: rotateY(0deg);
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+

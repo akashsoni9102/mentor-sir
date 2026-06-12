@@ -16,22 +16,52 @@ import {
   Flower2,
   Apple,
   Bed,
+  GitBranch,
+  UsersRound,
+  LineChart,
+  ClipboardCheck,
+  Target
 } from "lucide-react";
 import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
 const MainsPrograms = () => {
   const programs = [
+    // GEM 3.0 PREOGRAM
     {
-      title: "GEM 3.0",
+      title: "GEM 3.0 Program",
       subtitle: "Guided Ecosystem for Mains - Answer Writing Program",
       description: (
         <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-          A holistic, exam-oriented UPSC Prelims  program designed to take you
-          safely from uncertainty in Prelims (60–80 zone) to confident 100+
-          score
+          An Integral Multidimensional Result Oriented UPSC Mains Program Vovering Marks, Health, Sleep, Diet and Stress Management
         </p>
       ),
       features: [
+        { name: "GS I, II, III, IV Coverage", icon: Users },
+        { name: "Daily Answer Writing and Personalized Evaluation", icon: PenTool },
+        { name: "11 Live Zoom Tests and Handwritten Toppers Answers", icon: Target },
+        { name: "Introduction, Body and Conclusion Mastery", icon: ClipboardCheck },
+        { name: "Personalized Integral Mentorship & Progress Monitoring", icon: LineChart },
+        { name: "Data, Diagrams & Examples for Enrichment, ", icon: Layers },
+        { name: "Structure and Sub part Training, ", icon: GitBranch },
+        { name: "Peer Group Learning, ", icon: UsersRound },
+      ],
+      duration: "3 Months",
+      price: { old: "₹15,000", new: "₹9,000" },
+      friendOffer: "₹8,000",
+      icon: BookOpen,
+      gradient: "from-purple-500 to-indigo-500",
+    },
+    // FULL YEAR INTEGRAL MENTORSHIP PROGRAM
+    {
+      title: "Full Year Integral Mentorship Program",
+      // subtitle: "Experience the Power of Right Mentorship",
+      description: (
+        <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
+          A Complete mentorship Ecosystem. One Program | All Dimensions | Boundless Growth.
+        </p>
+      ),
+      features: [
+        { name: "Complete Access of GEM 3.0 Program", icon: GraduationCap },
         { name: "ACADEMIC: Conceptual clarity, Smart study plans, Answer writing, Test series", icon: GraduationCap },
         { name: "MENTAL: Mindset building, focus & Cofidence, Motivation, Stress control", icon: Brain },
         { name: "PHYSICAL: Energy & Fitness, Stamina building, Daily routine, Well-being", icon: Dumbbell },
@@ -39,33 +69,9 @@ const MainsPrograms = () => {
         { name: "DIET: Balanced nutrition, Peak performance, Healthy habits, Sustainable energy", icon: Apple },
         { name: "SLEEP-PRESSURE MANAGEMENT: Quality sleep, Stress management, ", icon: Bed },
       ],
-      duration: "3 Months",
-      price: { old: "₹15,000", new: "₹9,000" },
-      friendOffer: "₹5,999",
-      icon: BookOpen,
-      gradient: "from-purple-500 to-indigo-500",
-    },
-    {
-      title: "Mains Training Program 2.0",
-      subtitle: "Experience the power of right mentorship",
-      description: (
-        <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-          MentorSir MTP 2.0 blends answer writing, mentorship & mindfulness to
-          build clarity, focus, and discipline - guiding aspirants to write
-          better and grow consistently.
-        </p>
-      ),
-      features: [
-        { name: "Mentorship", icon: Award },
-        { name: "Techniques of Answer Writing", icon: PenTool },
-        { name: "Daily Tracking", icon: CalendarCheck },
-        { name: "Thematic Test", icon: Layers },
-        { name: "Peer Group Learning", icon: Users },
-        { name: "Meditation", icon: Heart },
-      ],
-      duration: "3 Months",
-      price: { old: "₹24,000", new: "₹11,999" },
-      friendOffer: "₹10,999",
+      duration: "1 Year",
+      price: { old: "₹50,000", new: "₹27,000" },
+      friendOffer: "₹26,000",
       icon: BookOpen,
       gradient: "from-purple-500 to-indigo-500",
     },
@@ -161,7 +167,10 @@ const MainsPrograms = () => {
                   {/* Description */}
 
                   {program.description}
-
+                  {/* "What we offers" line */}
+                  <h3 className="text-xl sm:text-2xl font-bold text-center text-purple-700 mt-6 mb-3">
+                    What we offers
+                  </h3>
                   {/* Features */}
                   <div className="space-y-3 text-left max-w-md mx-auto mb-4">
                     {program.features.map((feature, featureIdx) => {
@@ -182,7 +191,7 @@ const MainsPrograms = () => {
 
                   {/* Bring a Friend Offer */}
                   <div className="text-center mt-4 text-green-700 font-semibold text-lg">
-                    Bring a Friend Offer: ₹10,999 each
+                    Bring a Friend Offer: {program.friendOffer}
                   </div>
 
                   {/* Price (just above enroll button) */}

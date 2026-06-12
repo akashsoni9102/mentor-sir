@@ -27,7 +27,7 @@ const Coachings = () => {
           className="text-3xl md:text-4xl font-bold text-center mb-2"
           style={{ color: mainColor }}
         >
-          Our Coachings
+          Coachings
         </h1>
         <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
           Explore top-rated IAS coaching institutes across India.
