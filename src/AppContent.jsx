@@ -9,8 +9,9 @@ import Footer from "./components/Footer";
 import MainsPrograms from "./components/MainsPrograms";
 import ContactUs from "./components/ContactUs";
 import EnrollPage from "./components/EnrollPage";
-import Subjects from "./components/Subjects";
-import Coachings from "./components/Coachings";
+import Upsc from "./components/Upsc";
+import Iitjee from "./components/Iitjee";
+import Neet from "./components/Neet";
 
 import PrivacyPolicy from './components/PrivacyPolicy';
 import RefundPolicy from './components/RefundPolicy';
@@ -103,11 +104,14 @@ function AppContent() {
             }
           />
           <Route
-            path="/coachings/*"
-            element={<Coachings />} />
+            path="/upsc/*"
+            element={<Upsc />} />
           <Route
-            path="/subjects/*"
-            element={<Subjects />} />
+            path="/iitjee/*"
+            element={<Iitjee />} />
+          <Route
+            path="/neet/*"
+            element={<Neet />} />
 
           {/* Meet Mentors */}
           <Route

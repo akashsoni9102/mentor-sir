@@ -25,6 +25,8 @@ import {
   Layers,
   GitBranch,
   UsersRound,
+  Monitor,
+  BookOpen
 } from "lucide-react";
 import MTP_brochure from "../assets/brochure/MTP_brochure.pdf";
 import PTP_Brochure from '../assets/brochure/PTPBrochure.pdf'
@@ -42,7 +44,7 @@ const HeroSection = () => {
   const gemprogram = [
     {
       name: "GS I, II, III, IV Coverage",
-      icon: Users,              // Represents broad subject coverage
+      icon: BookOpen,              // Represents broad subject coverage
       color: "from-purple-500 to-indigo-500",
     },
     {
@@ -52,12 +54,11 @@ const HeroSection = () => {
     },
     {
       name: "11 Live Zoom Tests and Handwritten Toppers Answers",
-      icon: Target,            // Tests & goal achievement
+      icon: Monitor,            // Tests & goal achievement
       color: "from-blue-500 to-cyan-500",
     },
     {
-      name: "Introduction, Body and Conclusion Mastery",
-      icon: ClipboardCheck,    // Structure & checking
+      name: "Mastering Introduction, Body, Conclusion and Value addition", icon: ClipboardCheck,    // Structure & checking
       color: "from-cyan-500 to-teal-500",
     },
     {
@@ -65,16 +66,7 @@ const HeroSection = () => {
       icon: LineChart,         // Progress tracking / growth
       color: "from-green-500 to-purple-500",
     },
-    {
-      name: "Data, Diagrams & Examples for Enrichment",
-      icon: Layers,            // Visual data & layers of examples
-      color: "from-green-500 to-purple-500",
-    },
-    {
-      name: "Structure and Sub part Training",
-      icon: GitBranch,         // Branching structure / sub-parts
-      color: "from-green-500 to-purple-500",
-    },
+
     {
       name: "Peer Group Learning",
       icon: UsersRound,        // Collaborative learning

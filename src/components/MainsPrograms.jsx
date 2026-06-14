@@ -20,7 +20,7 @@ import {
   UsersRound,
   LineChart,
   ClipboardCheck,
-  Target
+  Target, Monitor
 } from "lucide-react";
 import EnrollButton from "./EnrollButton"; // Adjust path if needed
 
@@ -28,7 +28,7 @@ const MainsPrograms = () => {
   const programs = [
     // GEM 3.0 PREOGRAM
     {
-      title: "GEM 3.0 Program",
+      title: "GEM 3.0",
       subtitle: "Guided Ecosystem for Mains - Answer Writing Program",
       description: (
         <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
@@ -36,13 +36,11 @@ const MainsPrograms = () => {
         </p>
       ),
       features: [
-        { name: "GS I, II, III, IV Coverage", icon: Users },
+        { name: "GS I, II, III, IV Coverage", icon: BookOpen },
         { name: "Daily Answer Writing and Personalized Evaluation", icon: PenTool },
-        { name: "11 Live Zoom Tests and Handwritten Toppers Answers", icon: Target },
-        { name: "Introduction, Body and Conclusion Mastery", icon: ClipboardCheck },
+        { name: "11 Live Zoom Tests and Handwritten Toppers Answers", icon: Monitor },
+        { name: "Mastering Introduction, Body, Conclusion and Value addition", icon: ClipboardCheck },
         { name: "Personalized Integral Mentorship & Progress Monitoring", icon: LineChart },
-        { name: "Data, Diagrams & Examples for Enrichment, ", icon: Layers },
-        { name: "Structure and Sub part Training, ", icon: GitBranch },
         { name: "Peer Group Learning, ", icon: UsersRound },
       ],
       duration: "3 Months",
@@ -53,11 +51,13 @@ const MainsPrograms = () => {
     },
     // FULL YEAR INTEGRAL MENTORSHIP PROGRAM
     {
-      title: "Full Year Integral Mentorship Program",
-      // subtitle: "Experience the Power of Right Mentorship",
+      title: "FYI 2.0",
+      subtitle: "Full Year Integral Mentorship",
       description: (
         <p className="text-gray-600 leading-relaxed text-base md:text-lg mt-4 mb-4 text-justify">
-          A Complete mentorship Ecosystem. One Program | All Dimensions | Boundless Growth.
+          A Complete mentorship Ecosystem. 
+          <br />
+          One Program | All Dimensions | Boundless Growth.
         </p>
       ),
       features: [
