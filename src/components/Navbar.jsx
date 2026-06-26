@@ -3,6 +3,7 @@ import { Menu, X, User, ChevronDown, ChevronRight, Search } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthModal from "./Auth/AuthModal";
 import { logout } from "../utils/auth";
+import { getDashboardPath } from "./Auth/AuthProtectedRoute";
 import ms_logo from "../assets/logo/ms_new_logo.png";
 import mentorsir_logo from "../assets/logo/mentorsir_logo.png";
 
@@ -609,6 +610,13 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
             {currentUser ? (
               <>
                 <button
+                    onClick={() => navigate(getDashboardPath(currentUser))}
+                    className="h-10 px-5 rounded-full font-semibold text-base transition-all duration-300 flex-shrink-0 flex items-center border-2 hover:scale-105"
+                    style={{ borderColor: mainColor, color: mainColor }}
+                  >
+                    Dashboard
+                  </button>
+                <button
                   onClick={() => {
                     logout();
                     setCurrentUser(null);
@@ -623,6 +631,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 </button>
                 <div className="relative">
                   <div
+                    onClick={() => navigate(getDashboardPath(currentUser))}
                     className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-md border border-white/30 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer"
                     style={{
                       background: `linear-gradient(135deg, ${mainColor}15, ${mainColor}05)`,
@@ -656,7 +665,17 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               <Search size={20} color={mainColor} />
             </button>
             {currentUser ? (
-              <button
+              <>
+                <button
+                    onClick={() => {
+                      navigate(getDashboardPath(currentUser));
+                      setIsOpen(false);
+                    }}
+                    className="h-9 px-4 rounded-full font-semibold text-sm border-2 border-purple-700 text-purple-700 transition-colors duration-300 hover:bg-purple-50"
+                  >
+                    Dashboard
+                  </button>
+                <button
                 onClick={() => {
                   logout();
                   setCurrentUser(null);
@@ -667,6 +686,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
               >
                 Logout
               </button>
+              </>
             ) : (
               <button
                 onClick={() => setShowAuth(true)}

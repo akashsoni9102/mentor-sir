@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import OfferBanner from "./components/OfferBanner";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
@@ -12,6 +12,16 @@ import EnrollPage from "./components/EnrollPage";
 import Upsc from "./components/Upsc";
 import Iitjee from "./components/Iitjee";
 import Neet from "./components/Neet";
+
+import Gs1 from "./data/upscdata/subjectsdata/Gs1";
+import Gs2 from "./data/upscdata/subjectsdata/Gs2";
+import Gs3 from "./data/upscdata/subjectsdata/Gs3";
+import Gs4 from "./data/upscdata/subjectsdata/Gs4"; 
+import Essay from "./data/upscdata/subjectsdata/Essay";
+import Csat from "./data/upscdata/subjectsdata/CSAT";
+import CurrentAffairs from "./data/upscdata/subjectsdata/CurrentAffairs";
+// import DipinSir from "./data/upscdata/subjectsdata/DipinSir";
+
 
 import PrivacyPolicy from './components/PrivacyPolicy';
 import RefundPolicy from './components/RefundPolicy';
@@ -26,6 +36,9 @@ import Leaderboard from './test/pages/Leaderboard';
 import Revision from './test/pages/Revision';
 import TestPayment from './test/pages/TestPayment';
 import ProtectedRoute from './test/components/ProtectedRoute';
+import AuthProtectedRoute from './components/Auth/AuthProtectedRoute';
+import StudentDashboardPage from './pages/StudentDashboard';
+import MentorDashboardPage from './pages/MentorDashboard';
 
 // Auth utils
 import { getUser, getToken } from "./utils/auth";
@@ -33,6 +46,12 @@ import { getUser, getToken } from "./utils/auth";
 function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const location = useLocation();
+  const isDashboardRoute =
+    location.pathname === "/student" ||
+    location.pathname.startsWith("/student/") ||
+    location.pathname === "/mentor" ||
+    location.pathname.startsWith("/mentor/");
 
   // Initialize authentication state on app start
   useEffect(() => {
@@ -77,10 +96,18 @@ function AppContent() {
 
   return (
     <>
-      <OfferBanner />
-      <Navbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
+      {!isDashboardRoute && <OfferBanner />}
+      {!isDashboardRoute && (
+        <Navbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
+      )}
 
-      <main className="pt-16 sm:pt-18 md:pt-20 lg:pt-22 transition-all duration-500 ease-out">
+      <main
+        className={
+          isDashboardRoute
+            ? ""
+            : "pt-16 sm:pt-18 md:pt-20 lg:pt-22 transition-all duration-500 ease-out"
+        }
+      >
         <Routes>
           {/* Home Page */}
           <Route
@@ -106,6 +133,14 @@ function AppContent() {
           <Route
             path="/upsc/*"
             element={<Upsc />} />
+          <Route path="/upsc/subjects/gs1" element={<Gs1 />} />
+          <Route path="/upsc/subjects/gs2" element={<Gs2 />} />
+          <Route path="/upsc/subjects/gs3" element={<Gs3 />} />
+          <Route path="/upsc/subjects/gs4" element={<Gs4 />} />
+          <Route path="/upsc/subjects/essay" element={<Essay />} />
+          <Route path="/upsc/subjects/csat" element={<Csat />} />
+          <Route path="/upsc/subjects/current-affairs" element={<CurrentAffairs />} />
+          {/* <Route path="/upsc/subjects/current-affairs/dipin-sir" element={<DipinSir />} /> */}
           <Route
             path="/iitjee/*"
             element={<Iitjee />} />
@@ -147,13 +182,21 @@ function AppContent() {
 
           <Route path="/payment" element={<EnrollPage />} />
 
-          {/* Fallback 404 */}
+          {/* Student & Mentor dashboards (auth flow) */}
           <Route
-            path="*"
+            path="/student/*"
             element={
-              <div className="text-center py-20 text-xl">
-                404 | Page Not Found
-              </div>
+              <AuthProtectedRoute requiredRole="student">
+                <StudentDashboardPage />
+              </AuthProtectedRoute>
+            }
+          />
+          <Route
+            path="/mentor/*"
+            element={
+              <AuthProtectedRoute requiredRole="mentor">
+                <MentorDashboardPage />
+              </AuthProtectedRoute>
             }
           />
 
@@ -221,10 +264,20 @@ function AppContent() {
               </ProtectedRoute>
             }
           /> */}
+
+          {/* Fallback 404 */}
+          <Route
+            path="*"
+            element={
+              <div className="text-center py-20 text-xl">
+                404 | Page Not Found
+              </div>
+            }
+          />
         </Routes>
       </main>
 
-      <Footer />
+      {!isDashboardRoute && <Footer />}
     </>
   );
 }

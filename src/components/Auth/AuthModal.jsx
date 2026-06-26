@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { X, Sparkles, Users, UserCheck } from "lucide-react";
 import StudentLoginForm from "./StudentLoginForm";
 import MentorLoginForm from "./MentorLoginForm";
@@ -7,6 +8,7 @@ import MentorRegisterForm from "./MentorRegisterForm";
 import OtpVerification from "./OtpVerification";
 
 const AuthModal = ({ onClose, setCurrentUser }) => {
+  const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);    // true=Login, false=Register
   const [role, setRole] = useState("student");
   const [showOtp, setShowOtp] = useState(false);
@@ -25,60 +27,63 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
   const handleOtpSuccess = (token, user) => {
     setCurrentUser(user);
     onClose();
-    // Redirect after modal closes
-    window.location.href = user.role === "student" ? "/student" : "/mentor";
+    navigate(user.role === "mentor" ? "/mentor" : "/student", { replace: true });
   };
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 overflow-auto">
-      <div className="relative w-full max-w-2xl perspective-1000">
-        <div className="absolute inset-0 pointer-events-none">
-          <Sparkles className="absolute top-4 right-8 w-6 h-6 text-purple-300 animate-pulse" />
-          <Sparkles className="absolute bottom-4 left-8 w-8 h-8 text-indigo-300 animate-pulse delay-700" />
-        </div>
+      {!showOtp ? (
+        <div className="relative w-full max-w-2xl perspective-1000">
+          <div className="absolute inset-0 pointer-events-none">
+            <Sparkles className="absolute top-4 right-8 w-6 h-6 text-purple-300 animate-pulse" />
+            <Sparkles className="absolute bottom-4 left-8 w-8 h-8 text-indigo-300 animate-pulse delay-700" />
+          </div>
 
-        <div
-          className={`relative w-full transition-all duration-700 ease-out transform-gpu
+          <div
+            className={`relative w-full transition-all duration-700 ease-out transform-gpu
             ${role === "student" ? "rotate-y-0" : "rotate-y-180"}`}
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {/* FRONT: Student */}
-          <div className="backface-hidden bg-white rounded-2xl shadow-2xl border border-purple-100 overflow-hidden"
-            style={{ backfaceVisibility: "hidden" }}>
-            <CardContent
-              isLogin={isLogin}
-              setIsLogin={setIsLogin}
-              role="student"
-              onFlipRole={flipRole}
-              onClose={onClose}
-              onRegisterSuccess={handleRegisterSuccess}
-              setCurrentUser={setCurrentUser}
-            />
-          </div>
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            {/* FRONT: Student */}
+            <div
+              className="backface-hidden bg-white rounded-2xl shadow-2xl border border-purple-100 overflow-hidden"
+              style={{ backfaceVisibility: "hidden" }}
+            >
+              <CardContent
+                isLogin={isLogin}
+                setIsLogin={setIsLogin}
+                role="student"
+                onFlipRole={flipRole}
+                onClose={onClose}
+                onRegisterSuccess={handleRegisterSuccess}
+                setCurrentUser={setCurrentUser}
+              />
+            </div>
 
-          {/* BACK: Mentor */}
-          <div className="absolute top-0 left-0 w-full backface-hidden bg-white rounded-2xl shadow-2xl border border-purple-100 overflow-hidden"
-            style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
-            <CardContent
-              isLogin={isLogin}
-              setIsLogin={setIsLogin}
-              role="mentor"
-              onFlipRole={flipRole}
-              onClose={onClose}
-              onRegisterSuccess={handleRegisterSuccess}
-              setCurrentUser={setCurrentUser}
-            />
+            {/* BACK: Mentor */}
+            <div
+              className="absolute top-0 left-0 w-full backface-hidden bg-white rounded-2xl shadow-2xl border border-purple-100 overflow-hidden"
+              style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+            >
+              <CardContent
+                isLogin={isLogin}
+                setIsLogin={setIsLogin}
+                role="mentor"
+                onFlipRole={flipRole}
+                onClose={onClose}
+                onRegisterSuccess={handleRegisterSuccess}
+                setCurrentUser={setCurrentUser}
+              />
+            </div>
           </div>
         </div>
-
-        {showOtp && (
-          <OtpVerification
-            email={otpEmail}
-            onVerify={handleOtpSuccess}
-            onCancel={() => setShowOtp(false)}
-          />
-        )}
-      </div>
+      ) : (
+        <OtpVerification
+          email={otpEmail}
+          onVerify={handleOtpSuccess}
+          onCancel={() => setShowOtp(false)}
+        />
+      )}
     </div>
   );
 };

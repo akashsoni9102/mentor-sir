@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 import { Mail, Lock, Loader2 } from "lucide-react";
 import authService from "./AuthService";
 import { setToken, setUser } from "../../utils/auth";
@@ -15,6 +16,7 @@ const GoogleIcon = () => (
 );
 
 const StudentLoginForm = ({ setCurrentUser, onClose }) => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,9 +31,9 @@ const StudentLoginForm = ({ setCurrentUser, onClose }) => {
         setToken(res.token);
         setUser(res.user);
         setCurrentUser(res.user);
-        Swal.fire("Welcome back!", "", "success");
         onClose();
-        window.location.href = "/student";
+        await Swal.fire("Welcome back!", "", "success");
+        navigate("/student", { replace: true });
       } else {
         throw new Error(res.message || "Login failed");
       }
