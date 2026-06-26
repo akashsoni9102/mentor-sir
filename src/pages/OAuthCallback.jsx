@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { setToken, setUser } from "../utils/auth";
+import { completeAuthSession, getDashboardPath } from "../utils/auth";
 import { Loader2 } from "lucide-react";
 import Swal from "sweetalert2";
 
@@ -37,10 +37,8 @@ const OAuthCallback = () => {
         }
 
         // Store token and user in localStorage
-        setToken(token);
-        setUser(user);
+        completeAuthSession(token, user);
 
-        // Show success message
         await Swal.fire({
           title: "Welcome! ✅",
           text: `Logged in as ${user.name}`,
@@ -50,8 +48,7 @@ const OAuthCallback = () => {
           timerProgressBar: true,
         });
 
-        // Redirect to dashboard or home
-        navigate("/", { replace: true });
+        navigate(getDashboardPath(user), { replace: true });
       } catch (error) {
         console.error("OAuth Callback Error:", error);
 

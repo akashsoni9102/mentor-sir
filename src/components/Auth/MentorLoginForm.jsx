@@ -3,7 +3,7 @@ import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import { Mail, Lock, Loader2 } from "lucide-react";
 import authService from "./AuthService";
-import { setToken, setUser } from "../../utils/auth";
+import { completeAuthSession, getDashboardPath } from "../../utils/auth";
 
 // Google SVG Icon component (reuse same)
 const GoogleIcon = () => (
@@ -28,12 +28,13 @@ const MentorLoginForm = ({ setCurrentUser, onClose }) => {
     try {
       const res = await authService.login({ email, password, role: "mentor" });
       if (res.success && res.token) {
-        setToken(res.token);
-        setUser(res.user);
-        setCurrentUser(res.user);
+        completeAuthSession(res.token, res.user);
+        setCurrentUser(res.user || JSON.parse(localStorage.getItem("user")));
         onClose();
-        await Swal.fire("Welcome back, Mentor!", "", "success");
-        navigate("/mentor", { replace: true });
+        navigate(getDashboardPath(res.user || JSON.parse(localStorage.getItem("user"))), {
+          replace: true,
+        });
+        Swal.fire("Welcome back, Mentor!", "", "success");
       } else {
         throw new Error(res.message || "Login failed");
       }

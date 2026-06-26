@@ -39,9 +39,10 @@ import ProtectedRoute from './test/components/ProtectedRoute';
 import AuthProtectedRoute from './components/Auth/AuthProtectedRoute';
 import StudentDashboardPage from './pages/StudentDashboard';
 import MentorDashboardPage from './pages/MentorDashboard';
+import OAuthCallback from './pages/OAuthCallback';
 
 // Auth utils
-import { getUser, getToken } from "./utils/auth";
+import { getAuthSession } from "./utils/auth";
 
 function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -51,13 +52,13 @@ function AppContent() {
     location.pathname === "/student" ||
     location.pathname.startsWith("/student/") ||
     location.pathname === "/mentor" ||
-    location.pathname.startsWith("/mentor/");
+    location.pathname.startsWith("/mentor/") ||
+    location.pathname === "/callback";
 
   // Initialize authentication state on app start
   useEffect(() => {
     try {
-      const token = getToken();
-      const user = getUser();
+      const { token, user } = getAuthSession();
       if (token && user) {
         setCurrentUser(user);
       } else {
@@ -199,6 +200,8 @@ function AppContent() {
               </AuthProtectedRoute>
             }
           />
+
+          <Route path="/callback" element={<OAuthCallback />} />
 
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/refund-policy" element={<RefundPolicy />} />

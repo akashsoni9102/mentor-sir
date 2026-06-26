@@ -25,9 +25,11 @@ const AuthModal = ({ onClose, setCurrentUser }) => {
   };
 
   const handleOtpSuccess = (token, user) => {
-    setCurrentUser(user);
+    completeAuthSession(token, user);
+    const sessionUser = user || JSON.parse(localStorage.getItem("user"));
+    setCurrentUser(sessionUser);
     onClose();
-    navigate(user.role === "mentor" ? "/mentor" : "/student", { replace: true });
+    navigate(getDashboardPath(sessionUser), { replace: true });
   };
 
   return (
@@ -176,7 +178,7 @@ export default AuthModal;
 // import React, { useState } from "react";
 // import { useNavigate } from "react-router-dom";
 // import { Mail, Lock, Sparkles, User, Loader2, X } from "lucide-react";
-// import { setToken, setUser } from "../../utils/auth";
+// import { completeAuthSession, getDashboardPath } from "../../utils/auth";
 // import { showLoginSuccess, showLoginError, showNetworkError } from "../../utils/sweetAlertConfig";
 // import { authService } from "./AuthService";
 // import RegisterForm from "./RegisterForm";

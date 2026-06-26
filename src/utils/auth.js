@@ -5,71 +5,88 @@ export const setToken = (token) => {
   }
 };
 
-// Simple token retrieval
-export const getToken = () => {
-  return localStorage.getItem("token");
-};
+export const getToken = () => localStorage.getItem("token");
 
-// Check if user is logged in
-export const isAuthenticated = () => {
-  return !!getToken();
-};
+export const isAuthenticated = () => !!getToken();
 
-// Simple logout function
 export const logout = () => {
-  console.log('Logout function called');
-  console.log('Before logout - Token:', !!localStorage.getItem("token"));
-  console.log('Before logout - User:', !!localStorage.getItem("user"));
-  
   localStorage.removeItem("token");
   localStorage.removeItem("user");
   sessionStorage.clear();
-  
-  console.log('After logout - Token:', !!localStorage.getItem("token"));
-  console.log('After logout - User:', !!localStorage.getItem("user"));
 };
 
-// Simple user info management
 export const setUser = (user) => {
   if (user) {
     localStorage.setItem("user", JSON.stringify(user));
   }
 };
 
-// Simple user retrieval
 export const getUser = () => {
   try {
     const user = localStorage.getItem("user");
     return user ? JSON.parse(user) : null;
-  } catch (error) {
-    console.error('Error parsing user data:', error);
+  } catch {
     localStorage.removeItem("user");
     return null;
   }
 };
 
-// Simple authentication check
-export const hasValidSession = () => {
-  return isAuthenticated() && getUser() !== null;
+/** Decode minimal user info from JWT when localStorage user is missing */
+export const getUserFromToken = (token) => {
+  try {
+    if (!token) return null;
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    if (!payload?.email && !payload?.id) return null;
+    return {
+      id: payload.id || payload.sub,
+      email: payload.email,
+      role: payload.role || "student",
+      name: payload.name || payload.email?.split("@")[0] || "User",
+    };
+  } catch {
+    return null;
+  }
 };
 
-// Initialize authentication state on app load
-export const initializeAuth = () => {
-  try {
-    const token = getToken();
-    const user = getUser();
-    
-    console.log('Initializing auth - Token:', !!token, 'User:', !!user);
-    
-    if (token && user) {
-      return { isAuthenticated: true, user };
-    }
-    
-    return { isAuthenticated: false, user: null };
-  } catch (error) {
-    console.error('Error initializing auth:', error);
-    return { isAuthenticated: false, user: null };
+/** Save token + user together (used after login / OTP / OAuth) */
+export const completeAuthSession = (token, user) => {
+  if (token) setToken(token);
+  if (user) {
+    setUser(user);
+  } else if (token) {
+    const fromToken = getUserFromToken(token);
+    if (fromToken) setUser(fromToken);
   }
+};
+
+/** Token + user for route guards (rebuilds user from JWT if needed) */
+export const getAuthSession = () => {
+  const token = getToken();
+  if (!token) return { token: null, user: null };
+
+  let user = getUser();
+  if (!user) {
+    user = getUserFromToken(token);
+    if (user) setUser(user);
+  }
+  return { token, user };
+};
+
+export const getDashboardPath = (user) => {
+  if (!user) return "/";
+  const role = user.role || "student";
+  return role === "mentor" ? "/mentor" : "/student";
+};
+
+export const hasValidSession = () => {
+  const { token, user } = getAuthSession();
+  return !!(token && user);
+};
+
+export const initializeAuth = () => {
+  const { token, user } = getAuthSession();
+  if (token && user) return { isAuthenticated: true, user };
+  return { isAuthenticated: false, user: null };
 };
 
 // Session storage helpers for temporary data

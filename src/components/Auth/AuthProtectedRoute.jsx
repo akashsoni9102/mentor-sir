@@ -1,19 +1,14 @@
 import React from "react";
 import { Navigate } from "react-router-dom";
-import { getToken, getUser } from "../../utils/auth";
+import { getAuthSession, getDashboardPath } from "../../utils/auth";
 
-export const getDashboardPath = (user) => {
-  if (!user) return "/";
-  const role = user.role || "student";
-  return role === "mentor" ? "/mentor" : "/student";
-};
+export { getDashboardPath };
 
 const AuthProtectedRoute = ({ children, requiredRole }) => {
-  const token = getToken();
-  const user = getUser();
+  const { token, user } = getAuthSession();
 
   if (!token || !user) {
-    return <Navigate to="/" replace state={{ openLogin: true }} />;
+    return <Navigate to="/" replace />;
   }
 
   const role = user.role || "student";

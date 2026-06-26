@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { Mail, Loader2 } from "lucide-react";
 import authService from "./AuthService";
-import { setToken, setUser } from "../../utils/auth";
+import { completeAuthSession } from "../../utils/auth";
 
 const OtpVerification = ({ email, onVerify, onCancel }) => {
   const [otp, setOtp] = useState("");
@@ -19,8 +19,7 @@ const OtpVerification = ({ email, onVerify, onCancel }) => {
     try {
       const res = await authService.verifyOTP({ email, otp: otp.trim() });
       if (res.token && res.user) {
-        setToken(res.token);
-        setUser(res.user);
+        completeAuthSession(res.token, res.user);
         Swal.fire("Verified!", "Account created successfully", "success");
         onVerify(res.token, res.user);
       } else {

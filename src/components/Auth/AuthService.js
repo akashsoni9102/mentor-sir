@@ -1,10 +1,11 @@
 import axios from "axios";
+import { completeAuthSession } from "../../utils/auth";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 const authAPI = axios.create({
   baseURL: `${API_URL}/auth`,
-  timeout: 10000,
+  timeout: 15000,
 });
 
 authAPI.interceptors.request.use((config) => {
@@ -14,12 +15,16 @@ authAPI.interceptors.request.use((config) => {
 });
 
 const normalizeResponse = (data) => {
-  // Adapt to different backend response shapes
+  const success =
+    data?.success === true ||
+    data?.status === "success" ||
+    !!(data?.token && data?.user);
+
   return {
-    success: data.success ?? data.status === "success" ?? !!data.user,
-    message: data.message || (data.user ? "Success" : "Unknown error"),
-    user: data.user || data.data?.user || null,
-    token: data.token || data.data?.token || null,
+    success,
+    message: data?.message || (success ? "Success" : "Unknown error"),
+    user: data?.user || data?.data?.user || null,
+    token: data?.token || data?.data?.token || null,
   };
 };
 
@@ -47,7 +52,9 @@ const authService = {
     try {
       const response = await authAPI.post("/login", credentials);
       const normalized = normalizeResponse(response.data);
-      if (normalized.token) localStorage.setItem("token", normalized.token);
+      if (normalized.success && normalized.token) {
+        completeAuthSession(normalized.token, normalized.user);
+      }
       return normalized;
     } catch (err) {
       return {
@@ -61,7 +68,9 @@ const authService = {
     try {
       const response = await authAPI.post("/verifyOtp", { email, otp });
       const normalized = normalizeResponse(response.data);
-      if (normalized.token) localStorage.setItem("token", normalized.token);
+      if (normalized.success && normalized.token) {
+        completeAuthSession(normalized.token, normalized.user);
+      }
       return normalized;
     } catch (err) {
       return {

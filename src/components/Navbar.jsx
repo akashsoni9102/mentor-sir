@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, User, ChevronDown, ChevronRight, Search } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthModal from "./Auth/AuthModal";
-import { logout } from "../utils/auth";
-import { getDashboardPath } from "./Auth/AuthProtectedRoute";
+import { logout, getDashboardPath } from "../utils/auth";
 import ms_logo from "../assets/logo/ms_new_logo.png";
 import mentorsir_logo from "../assets/logo/mentorsir_logo.png";
 
