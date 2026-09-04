@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
@@ -11,42 +11,19 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
   const [status, setStatus] = useState("verifying"); // "verifying", "success", "error", "expired", "used"
   const [errorMessage, setErrorMessage] = useState("");
 
-  // The verification token is single-use on the backend (it's marked
-  // `usedAt` on the first successful call). This effect previously had no
-  // guard against firing more than once, unlike AuthProtectedRoute.jsx's
-  // isMounted pattern for the same kind of single-shot async call. Two
-  // things can trigger a second fire here: React 18 StrictMode's
-  // intentional double-invoke of effects in development, and
-  // useSearchParams() not guaranteeing a referentially stable object
-  // across renders (it sits in the dependency array below). When that
-  // happened, the first call would succeed and mark the token used, and
-  // the second (redundant) call would hit the already-used token and
-  // fail with "invalid or expired" — whichever setStatus call landed
-  // last decided what the person actually saw, so a real, successful
-  // verification could still show as failed.
-  const hasStartedRef = useRef(false);
-
   useEffect(() => {
-    if (hasStartedRef.current) return;
-    hasStartedRef.current = true;
-
-    let isMounted = true;
-
     const handleVerification = async () => {
       try {
         const token = searchParams.get("token");
 
         if (!token) {
-          if (isMounted) {
-            setStatus("error");
-            setErrorMessage("Verification token not found in the link.");
-          }
+          setStatus("error");
+          setErrorMessage("Verification token not found in the link.");
           return;
         }
 
         // Call verify-email endpoint with the token
         const verifyResponse = await verifyEmail({ token });
-        if (!isMounted) return;
 
         if (!verifyResponse.success) {
           setStatus("error");
@@ -68,8 +45,6 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
           navigate(getDashboardPath(user), { replace: true });
         }, 1500);
       } catch (err) {
-        if (!isMounted) return;
-
         const message = extractErrorMessage(err);
 
         // Check for specific error types from backend
@@ -87,15 +62,7 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
     };
 
     handleVerification();
-
-    return () => {
-      isMounted = false;
-    };
-    // Intentionally run once: the verification token is single-use, so this
-    // must fire exactly one time regardless of how many times the effect
-    // itself re-runs (StrictMode, searchParams identity, etc.).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [searchParams, navigate, setCurrentUser, onClose]);
 
   // Loading state
   if (status === "verifying") {
