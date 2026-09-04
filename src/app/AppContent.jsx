@@ -15,7 +15,7 @@ import Gs2 from "../data/upscdata/subjectsdata/Gs2";
 import Gs3 from "../data/upscdata/subjectsdata/Gs3";
 import Gs4 from "../data/upscdata/subjectsdata/Gs4"; 
 import Essay from "../data/upscdata/subjectsdata/Essay";
-import Csat from "../data/upscdata/subjectsdata/CSAT";
+import Csat from "../data/upscdata/subjectsdata/Csat";
 import CurrentAffairs from "../data/upscdata/subjectsdata/CurrentAffairs";
 // import DipinSir from "./data/upscdata/subjectsdata/DipinSir";
 
