@@ -58,8 +58,6 @@ const SubjectData = ({
   subtitle,
   description,
   icon: Icon,
-  gradientFrom = "purple",
-  gradientTo = "indigo",
   resources = [],
   studyTips = [],
   stats = [],

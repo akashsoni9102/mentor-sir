@@ -2,7 +2,7 @@ import React from "react";
 import { LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import { logout, getUser } from "../../utils/auth";
+import { getUser, getUserDisplayName, logout } from "../../features/auth/auth.utils";
 
 const DashboardHeader = ({ title, subtitle }) => {
   const navigate = useNavigate();
@@ -42,7 +42,7 @@ const DashboardHeader = ({ title, subtitle }) => {
         <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
           <div className="text-right">
             <p className="text-sm sm:text-base font-semibold text-gray-900 truncate max-w-[160px] sm:max-w-[220px]">
-              {user?.name || "User"}
+              {getUserDisplayName(user)}
             </p>
             <p className="text-xs sm:text-sm text-gray-500 truncate max-w-[160px] sm:max-w-[220px]">
               {user?.email || ""}

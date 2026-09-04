@@ -4,7 +4,6 @@ import { Instagram, Youtube, Send } from "lucide-react";
 
 const Footer = () => {
   const mainColor = "#9929EA";
-  const hoverColor = "#B454FF";
 
   useEffect(() => {
     window.scrollTo(0, 0);

@@ -7,9 +7,7 @@ import { useNavigate } from "react-router-dom";
 const API_URL =
   import.meta.env.VITE_BACKEND_URL ||
   import.meta.env.VITE_API_URL ||
-  "http://localhost:5000" ||
-  "https://ms-backend-vercel.vercel.app" ||
-  "https://ms-backend-vercel-akashsoni9102s-projects.vercel.app/";
+  "http://127.0.0.1:5000";
 
 const API = `${API_URL}/api`;
 
