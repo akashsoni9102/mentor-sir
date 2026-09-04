@@ -4,7 +4,7 @@ import { resendVerification, extractErrorMessage } from "../services/auth.servic
 
 const COOLDOWN_SECONDS = 30;
 
-const EmailVerificationPending = ({ email, onCancel }) => {
+const EmailVerificationPending = ({ email, onCancel, onManualEntry }) => {
   const [loading, setLoading] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const [banner, setBanner] = useState(null); // { type: "success" | "error", text }
@@ -117,6 +117,15 @@ const EmailVerificationPending = ({ email, onCancel }) => {
         <p className="text-xs text-gray-500 text-center">
           Didn't receive the email? Check your spam folder or resend.
         </p>
+
+        {onManualEntry && (
+          <p className="text-xs text-gray-500 text-center">
+            Link won't open?{" "}
+            <button type="button" onClick={onManualEntry} className="text-purple-600 hover:underline font-medium">
+              Paste it here instead
+            </button>
+          </p>
+        )}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { CheckCircle, AlertCircle, Loader2, Mail } from "lucide-react";
 import { verifyEmail, resendVerification, extractErrorMessage } from "../services/auth.service";
@@ -14,9 +14,18 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
   const [email, setEmail] = useState("");
   const [resending, setResending] = useState(false);
   const [resent, setResent] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [countdown, setCountdown] = useState(3);
   const [mounted, setMounted] = useState(false);
   const [verifiedUser, setVerifiedUser] = useState(null);
+
+  // Guards against verifyEmail() firing twice for the same token — e.g.
+  // React 18 StrictMode's dev-only double-invoke of effects, or any parent
+  // re-render that remounts this component. Without this, the second call
+  // hits an already-consumed (single-use) token and can overwrite a
+  // genuinely successful verification with a false "link already used"
+  // error, since both requests race and whichever resolves last wins.
+  const verificationStartedRef = useRef(false);
 
   // Smooth entrance — toggled a tick after mount so the transition actually runs.
   useEffect(() => {
@@ -25,6 +34,9 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
   }, []);
 
   useEffect(() => {
+    if (verificationStartedRef.current) return;
+    verificationStartedRef.current = true;
+
     const handleVerification = async () => {
       const token = searchParams.get("token");
 
@@ -90,13 +102,25 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
     return () => clearTimeout(timer);
   }, [status, countdown, navigate, onClose, verifiedUser]);
 
+  // Mirrors the 30s cooldown pattern used by EmailVerificationPending /
+  // OtpVerification, instead of a one-shot "already resent" flag that
+  // permanently disabled the button after a single click — someone whose
+  // link legitimately expired (or whose first email got lost) had no way
+  // to ask for another one without reloading the page.
+  useEffect(() => {
+    if (resendCooldown <= 0) return undefined;
+    const timer = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendCooldown]);
+
   const handleResend = async (e) => {
     e?.preventDefault();
-    if (!email.trim() || resending || resent) return;
+    if (!email.trim() || resending || resendCooldown > 0) return;
     setResending(true);
     try {
       await resendVerification({ email: email.trim() });
       setResent(true);
+      setResendCooldown(30);
     } catch (err) {
       setErrorMessage(extractErrorMessage(err) || FRIENDLY_FALLBACK);
     } finally {
@@ -195,19 +219,26 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
                 placeholder="Your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={resent}
+                disabled={resendCooldown > 0}
                 autoFocus
                 className="w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-xl text-sm transition focus:ring-2 focus:ring-purple-500 disabled:bg-gray-50"
               />
             </div>
             <button
               type="submit"
-              disabled={resending || resent || !email.trim()}
+              disabled={resending || resendCooldown > 0 || !email.trim()}
               className="w-full py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 transition"
             >
               {resending && <Loader2 className="w-4 h-4 animate-spin" />}
-              {resent ? "New link sent — check your inbox" : "Send new link"}
+              {resendCooldown > 0
+                ? `Resend available in ${resendCooldown}s`
+                : resent
+                ? "Send another link"
+                : "Send new link"}
             </button>
+            {resent && resendCooldown === 0 && (
+              <p className="text-xs text-green-700 text-center">New link sent — check your inbox.</p>
+            )}
           </form>
         )}
 

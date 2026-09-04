@@ -58,10 +58,11 @@ const OtpVerification = ({ email, onVerify, setCurrentUser, onCancel }) => {
       // returns a real access token + user on success (see
       // EmailVerificationHandler.jsx).
       const result = await verifyEmail({ token: token.trim() });
-      if (result.token && result.user) {
-        completeAuthSession(result.token, result.user);
-        if (setCurrentUser) setCurrentUser(result.user);
+      if (!result.token || !result.user) {
+        throw new Error("Verification succeeded, but your session could not be created. Please try logging in.");
       }
+      completeAuthSession(result.token, result.user);
+      if (setCurrentUser) setCurrentUser(result.user);
       onVerify(result.user);
     } catch (err) {
       setError(extractErrorMessage(err));
