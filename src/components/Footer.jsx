@@ -63,7 +63,7 @@ const Footer = () => {
                 { to: "/mentors", text: "Meet Mentors" },
                 { to: "/testimonials", text: "Testimonials" },
                 { to: "/contactus", text: "Contact Us" },
-                { to: "https://ms-test-portal.vercel.app/login", text: "Test" },
+                // { to: "https://ms-test-portal.vercel.app/login", text: "Test" },
               ].map((link, idx) => (
                 <Link
                   key={idx}
