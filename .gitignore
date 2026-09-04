@@ -1,5 +1,32 @@
+# ================================
+# Dependencies
+# ================================
+node_modules/
+.pnp/
+.pnp.js
+
+
+# ================================
+# Build / Production
+# ================================
+dist/
+dist-ssr/
+build/
+coverage/
+
+
+# ================================
+# Environment / Secrets
+# ================================
+.env
+.env.*
+!.env.example
+
+
+# ================================
 # Logs
-logs
+# ================================
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,30 +34,41 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependency directories
-node_modules
 
-# Build outputs
-dist
-dist-ssr
-
-# Local environment files
-*.local
-.env
-.env.*        # includes .env.development, .env.production, etc.
-
-# Editor directories and files
+# ================================
+# Editor / IDE
+# ================================
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Optional: lockfiles (if you only use one package manager)
+
+# ================================
+# OS Files
+# ================================
+.DS_Store
+Thumbs.db
+
+
+# ================================
+# Temporary Files
+# ================================
+*.tmp
+*.temp
+*.swp
+*.swo
+
+
+# ================================
+# Optional package-manager files
+# Uncomment ONLY if you intentionally
+# don't want to commit these.
+# ================================
 # package-lock.json
 # yarn.lock
 # pnpm-lock.yaml
