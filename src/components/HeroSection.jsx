@@ -394,7 +394,7 @@ const testimonials = [
   {
     name: "Vidhi",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Vidhi",
-    text: "Brilliant app for upsc aspirants, I am motivated to maintain streaks 😉 and upgraded my upsc journey. Superkalam is helping me with this. Thank you superkalam for making my journey a bit easier. 😎😅🤗",
+    text: "Brilliant app for upsc aspirants, I am motivated to maintain streaks 😉 and upgraded my upsc journey. MentorSir is helping me with this. Thank you Mentorsir for making my journey a bit easier. 😎😅🤗",
   },
   {
     name: "Nainesh",
@@ -404,7 +404,7 @@ const testimonials = [
   {
     name: "Priya",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya",
-    text: "The personalised revision area and the way SuperKalam tracks my weak topics is game changing. I finally feel in control of my preparation.",
+    text: "The personalised revision area and the way mentorsir tracks my weak topics is game changing. I finally feel in control of my preparation.",
   },
   {
     name: "Rohan",
