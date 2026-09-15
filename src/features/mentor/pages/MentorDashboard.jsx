@@ -3,8 +3,11 @@ import {
   Award,
   CalendarDays,
   MessageSquare,
-  UserCheck,
   Users,
+  Mail,
+  ShieldCheck,
+  ArrowUpRight,
+  Sparkles,
 } from "lucide-react";
 import DashboardHeader from "../../../components/dashboard/DashboardHeader";
 import TabNav from "../../../components/dashboard/TabNav";
@@ -16,30 +19,6 @@ import CredentialsTab from "../components/CredentialsTab";
 import TimeBlocksTab from "../components/TimeBlocksTab";
 import ExperiencesTab from "../components/ExperiencesTab";
 
-const mentorCards = [
-  {
-    title: "My students",
-    description: "View and guide the students assigned to your mentorship.",
-    icon: Users,
-    color: "text-indigo-600",
-    background: "bg-indigo-100",
-  },
-  {
-    title: "Mentorship schedule",
-    description: "Your upcoming sessions and conversations will appear here.",
-    icon: CalendarDays,
-    color: "text-purple-600",
-    background: "bg-purple-100",
-  },
-  {
-    title: "Achievements",
-    description: "Build your mentor profile with credentials and highlights.",
-    icon: Award,
-    color: "text-amber-600",
-    background: "bg-amber-100",
-  },
-];
-
 const TABS = [
   { id: "overview", label: "Overview" },
   { id: "profile", label: "Profile" },
@@ -50,6 +29,8 @@ const TABS = [
   { id: "experience", label: "Experience" },
 ];
 
+const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
 export default function MentorDashboard() {
   const user = getUser();
   // getUserDisplayName() always returns at least "User" (see auth.utils.js)
@@ -57,32 +38,28 @@ export default function MentorDashboard() {
   const displayName = getUserDisplayName(user);
   const firstName =
     displayName === "User" ? "Mentor" : displayName.split(" ")[0];
+  const initials = firstName.slice(0, 2).toUpperCase();
   const [activeTab, setActiveTab] = useState("overview");
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-      <DashboardHeader
-        title="Mentor Dashboard"
-        subtitle="Your MentorSir mentor workspace"
-      />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-700 to-purple-700 p-6 sm:p-8 text-white shadow-xl">
-          <div className="relative z-10 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-200">
-              Mentor workspace
-            </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
-              Welcome, {firstName}!
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-indigo-100">
-              Manage your mentorship, stay connected with students, and grow
-              your impact.
-            </p>
-          </div>
-          <UserCheck className="absolute -right-4 -bottom-8 h-40 w-40 text-white/10 sm:h-52 sm:w-52" />
-        </section>
+  const todayIndex = (new Date().getDay() + 6) % 7; // Mon = 0
 
-        <div className="mt-8">
+  return (
+    <div className="min-h-screen bg-[#F8F7FB]">
+      <DashboardHeader
+        title="Mentor Workspace"
+        subtitle="Your students, schedule, and profile in one place"
+      />
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 className="font-serif text-2xl sm:text-[28px] text-[#1E1B3A]">
+            Welcome, {firstName}.
+          </h1>
+          <p className="text-sm text-gray-500">
+            Manage your mentorship and grow your impact.
+          </p>
+        </div>
+
+        <div className="mt-7">
           <TabNav
             tabs={TABS}
             activeTab={activeTab}
@@ -91,59 +68,133 @@ export default function MentorDashboard() {
           />
         </div>
 
-        <div className="mt-6">
+        <div className="mt-7">
           {activeTab === "overview" && (
-            <>
-              <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {mentorCards.map(
-                  ({ title, description, icon: Icon, color, background }) => (
-                    <article
-                      key={title}
-                      className="rounded-xl border border-indigo-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                    >
-                      <div
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl ${background}`}
-                      >
-                        <Icon className={`h-6 w-6 ${color}`} />
-                      </div>
-                      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-gray-500">
-                        {description}
-                      </p>
-                    </article>
-                  ),
-                )}
-              </section>
-
-              <section className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-                <article className="rounded-xl border border-indigo-100 bg-white p-6 shadow-sm">
-                  <div className="flex items-center justify-between gap-4">
+            <section className="grid gap-5 lg:grid-cols-3">
+              {/* Left column — 2/3 width */}
+              <div className="lg:col-span-2 flex flex-col gap-5">
+                <article className="rounded-2xl border border-[#E7E4F0] bg-white p-6 shadow-sm">
+                  <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="font-bold text-gray-900">
-                        Mentorship activity
-                      </h2>
-                      <p className="mt-1 text-sm text-gray-500">
-                        Your workspace activity will appear here.
+                      <h3 className="font-serif text-xl text-[#1E1B3A]">
+                        My students
+                      </h3>
+                      <p className="mt-1.5 text-sm text-gray-500">
+                        View and guide the students assigned to your mentorship.
                       </p>
                     </div>
-                    <MessageSquare className="h-6 w-6 text-indigo-600" />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFEBFB]">
+                      <Users className="h-5 w-5 text-[#4C3FBF]" />
+                    </div>
                   </div>
-                  <div className="mt-6 rounded-xl border border-dashed border-indigo-200 bg-indigo-50/50 p-5 text-sm text-gray-500">
-                    No student activity yet. Your assigned students and
-                    conversations will be shown here.
+                  <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#4C3FBF] hover:text-[#241E4E]">
+                    View students
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </article>
+
+                <article className="rounded-2xl border border-[#E7E4F0] bg-white p-6 shadow-sm">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h3 className="font-serif text-xl text-[#1E1B3A]">
+                        Mentorship activity
+                      </h3>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Conversations and updates from your students.
+                      </p>
+                    </div>
+                    <MessageSquare className="h-5 w-5 text-[#4C3FBF]" />
+                  </div>
+                  <div className="mt-5 rounded-xl border border-dashed border-[#E7E4F0] bg-[#FAFAFC] px-4 py-6 text-center">
+                    <Sparkles className="mx-auto h-5 w-5 text-gray-300" />
+                    <p className="mt-2 text-sm text-gray-500">
+                      No student activity yet — assigned students and
+                      conversations will show up here.
+                    </p>
                   </div>
                 </article>
-                <article className="rounded-xl border border-indigo-100 bg-white p-6 shadow-sm">
-                  <h2 className="font-bold text-gray-900">Account</h2>
-                  <p className="mt-3 break-all text-sm text-gray-500">
-                    {user?.email || "No email available"}
+
+                <article className="rounded-2xl border border-[#E7E4F0] bg-white p-6 shadow-sm">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="font-serif text-xl text-[#1E1B3A]">
+                        Achievements
+                      </h3>
+                      <p className="mt-1.5 text-sm text-gray-500">
+                        Build your mentor profile with credentials and
+                        highlights.
+                      </p>
+                    </div>
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50">
+                      <Award className="h-5 w-5 text-amber-600" />
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setActiveTab("credentials")}
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#4C3FBF] hover:text-[#241E4E]"
+                  >
+                    Add a credential
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </article>
+              </div>
+
+              {/* Right column — 1/3 width */}
+              <div className="flex flex-col gap-5">
+                <article className="rounded-2xl border border-[#E7E4F0] bg-white p-6 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif text-lg text-[#1E1B3A]">
+                      This week
+                    </h3>
+                    <CalendarDays className="h-4 w-4 text-gray-400" />
+                  </div>
+                  <div className="mt-4 flex justify-between">
+                    {weekDays.map((day, i) => (
+                      <div
+                        key={day}
+                        className="flex flex-col items-center gap-2"
+                      >
+                        <span className="text-xs text-gray-400">{day}</span>
+                        <span
+                          className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium ${
+                            i === todayIndex
+                              ? "bg-[#4C3FBF] text-white"
+                              : "text-gray-300"
+                          }`}
+                        >
+                          {i === todayIndex ? "•" : ""}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm text-gray-500">
+                    No sessions scheduled this week yet.
                   </p>
-                  <div className="mt-5 inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                </article>
+
+                <article className="rounded-2xl border border-[#E7E4F0] bg-white p-6 shadow-sm">
+                  <h3 className="font-serif text-lg text-[#1E1B3A]">Account</h3>
+                  <div className="mt-4 flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#241E4E] text-sm font-semibold text-white">
+                      {initials}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-[#1E1B3A]">
+                        {displayName}
+                      </p>
+                      <p className="flex items-center gap-1 truncate text-xs text-gray-500">
+                        <Mail className="h-3 w-3 shrink-0" />
+                        {user?.email || "No email available"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-5 flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 w-fit">
+                    <ShieldCheck className="h-3.5 w-3.5" />
                     Mentor account
                   </div>
                 </article>
-              </section>
-            </>
+              </div>
+            </section>
           )}
 
           {activeTab === "profile" && <ProfileTab />}
