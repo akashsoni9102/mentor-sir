@@ -83,14 +83,14 @@ function AppContent() {
 
   const routes = (
     <Routes>
-          {/* Home Page */}
+          {/* Home Page — HeroSection already renders Meet Mentors and
+              Testimonials internally, in the correct section order, so
+              they are not repeated here. */}
           <Route
             path="/"
             element={
               <div className="fade-in">
                 <HeroSection />
-                <MeetMentors />
-                <TestimonialsPage />
               </div>
             }
           />

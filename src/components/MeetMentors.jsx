@@ -19,17 +19,22 @@ const normalizeMentor = (mentor) => {
     "Mentor";
 
   const email = mentor.email || "";
-  const qualification = mentor.qualification || mentor.experience || "Verified Mentor";
-  const bio = mentor.bio || "Helping aspirants build focused, realistic growth plans.";
-  const rating = Number.isFinite(Number(mentor.averageRating)) ? Number(mentor.averageRating) : 5;
+  const qualification =
+    mentor.qualification || mentor.experience || "Verified Mentor";
+  const bio =
+    mentor.bio || "Helping aspirants build focused, realistic growth plans.";
+  const rating = Number.isFinite(Number(mentor.averageRating))
+    ? Number(mentor.averageRating)
+    : 5;
   const reviewsCount = Number(mentor.totalReviews || 0);
   const studentsMentored = Number(mentor.studentsHandled || 0);
-  const initials = name
-    .split(" ")
-    .slice(0, 2)
-    .map((part) => part[0] || "")
-    .join("")
-    .toUpperCase() || "M";
+  const initials =
+    name
+      .split(" ")
+      .slice(0, 2)
+      .map((part) => part[0] || "")
+      .join("")
+      .toUpperCase() || "M";
 
   return {
     id: mentor.id || name,
@@ -39,9 +44,13 @@ const normalizeMentor = (mentor) => {
     lines: [
       qualification,
       bio.length > 110 ? `${bio.slice(0, 107)}...` : bio,
-      studentsMentored > 0 ? `${studentsMentored}+ students mentored` : "Mentor profile approved by admin",
+      studentsMentored > 0
+        ? `${studentsMentored}+ students mentored`
+        : "Mentor profile approved by admin",
     ],
-    experience: mentor.yearsOfExperience ? `${mentor.yearsOfExperience}+ Years Experience` : "Verified Mentor",
+    experience: mentor.yearsOfExperience
+      ? `${mentor.yearsOfExperience}+ Years Experience`
+      : "Verified Mentor",
     rating: Number(rating.toFixed(1)),
     reviewsCount,
     studentsMentored: studentsMentored > 0 ? `${studentsMentored}+` : "New",
@@ -53,10 +62,13 @@ const normalizeMentor = (mentor) => {
   };
 };
 
+const PAGE_SIZE = 9;
+
 const MeetMentors = () => {
   const [mentors, setMentors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
     let isMounted = true;
@@ -65,13 +77,15 @@ const MeetMentors = () => {
       try {
         const response = await api.get("/mentors/public");
 
-        const items = Array.isArray(response?.data?.data) ? response.data.data : [];
+        const items = Array.isArray(response?.data?.data)
+          ? response.data.data
+          : [];
 
         if (isMounted) {
-          const approvedMentors = items
-            .map(normalizeMentor);
+          const approvedMentors = items.map(normalizeMentor);
 
           setMentors(approvedMentors);
+          setVisibleCount(PAGE_SIZE);
           setError("");
         }
       } catch (loadError) {
@@ -79,7 +93,9 @@ const MeetMentors = () => {
 
         if (isMounted) {
           setMentors([]);
-          setError("New mentor profiles will appear here once they are approved by the admin team.");
+          setError(
+            "New mentor profiles will appear here once they are approved by the admin team.",
+          );
         }
       } finally {
         if (isMounted) {
@@ -96,9 +112,7 @@ const MeetMentors = () => {
   }, []);
 
   return (
-    <section
-      className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-indigo-50 py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
-    >
+    <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-indigo-50 py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 right-20 animate-pulse delay-300">
           <Sparkles className="w-8 h-8 text-purple-300 opacity-30" />
@@ -114,7 +128,9 @@ const MeetMentors = () => {
         <div className="flex justify-center mb-8">
           <div className="inline-flex items-center gap-2 bg-white/60 backdrop-blur-md px-6 py-3 rounded-full border border-purple-200 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
             <Star className="w-5 h-5 text-purple-600 fill-current" />
-            <span className="text-base font-semibold text-purple-700">Expert Mentorship</span>
+            <span className="text-base font-semibold text-purple-700">
+              Expert Mentorship
+            </span>
             <Star className="w-5 h-5 text-purple-600 fill-current" />
           </div>
         </div>
@@ -144,7 +160,7 @@ const MeetMentors = () => {
 
         {!loading && mentors.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-            {mentors.map((mentor) => (
+            {mentors.slice(0, visibleCount).map((mentor) => (
               <div
                 key={mentor.id}
                 className="group relative flex flex-col bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100 hover:border-purple-300 overflow-hidden"
@@ -163,8 +179,12 @@ const MeetMentors = () => {
                 <div className="absolute top-4 right-4 z-10">
                   <div className="flex items-center gap-1.5 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-md">
                     <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                    <span className="font-bold text-sm text-gray-800">{mentor.rating}</span>
-                    <span className="text-xs text-gray-500">({mentor.reviewsCount} reviews)</span>
+                    <span className="font-bold text-sm text-gray-800">
+                      {mentor.rating}
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      ({mentor.reviewsCount} reviews)
+                    </span>
                   </div>
                 </div>
 
@@ -188,14 +208,19 @@ const MeetMentors = () => {
                   </h3>
                   <div className="flex items-center gap-1.5 mt-1.5 text-sm text-gray-500 bg-gray-50/80 px-3 py-1 rounded-full">
                     <Users className="w-4 h-4 text-purple-500" />
-                    <span className="font-medium">{mentor.studentsMentored} students mentored</span>
+                    <span className="font-medium">
+                      {mentor.studentsMentored} students mentored
+                    </span>
                   </div>
                 </div>
 
                 <div className="px-6 flex-1">
                   <div className="text-gray-600 text-sm space-y-2 border-t border-gray-100 pt-4">
                     {mentor.lines.map((line, idx) => (
-                      <div key={`${mentor.id}-${idx}`} className="flex items-start gap-2">
+                      <div
+                        key={`${mentor.id}-${idx}`}
+                        className="flex items-start gap-2"
+                      >
                         <span className="text-purple-500 mt-0.5">✦</span>
                         <span className="leading-relaxed">{line}</span>
                       </div>
@@ -216,7 +241,9 @@ const MeetMentors = () => {
                     )}
                     <span className="font-medium">{mentor.mode}</span>
                   </div>
-                  <div className="font-bold text-lg text-purple-700">{mentor.price}</div>
+                  <div className="font-bold text-lg text-purple-700">
+                    {mentor.price}
+                  </div>
                 </div>
 
                 <div className="flex justify-center my-4">
@@ -237,6 +264,17 @@ const MeetMentors = () => {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {!loading && visibleCount < mentors.length && (
+          <div className="flex justify-center mt-10">
+            <button
+              onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+              className="px-8 py-3 rounded-full font-semibold text-sm bg-white border border-purple-200 text-purple-700 shadow-md hover:shadow-xl hover:bg-purple-50 transition-all duration-300 hover:scale-[1.02] active:scale-95"
+            >
+              Load More Mentors
+            </button>
           </div>
         )}
 
@@ -262,7 +300,7 @@ const MeetMentors = () => {
 };
 
 export default MeetMentors;
-      
+
 //     ],
 //     experience: "3+ Years Experience",
 //   },
@@ -273,7 +311,7 @@ export default MeetMentors;
 //       "IIT Roorkee Alumunus",
 //       "CSE and IFoS Mains",
 //       "UPSC Strategy Mentor",
-   
+
 //     ],
 //     experience: "5+ Years Experience",
 //   },
@@ -294,7 +332,7 @@ export default MeetMentors;
 //     lines: [
 //       "Real-world policy & governance insights",
 //       "Ethics mastery via case studies",
-      
+
 //     ],
 //     experience: "Decades of Experience",
 //   },
@@ -323,9 +361,9 @@ export default MeetMentors;
 //         {/* Header */}
 //         <div className="flex justify-center mb-6">
 //           <div
-//             className="inline-flex items-center gap-2 
-//                        bg-gradient-to-r from-purple-100 to-indigo-100 
-//                        px-6 py-3 rounded-full border border-purple-200 
+//             className="inline-flex items-center gap-2
+//                        bg-gradient-to-r from-purple-100 to-indigo-100
+//                        px-6 py-3 rounded-full border border-purple-200
 //                        shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
 //           >
 //             <Star className="w-5 h-5 text-purple-600 fill-current" />
@@ -335,8 +373,8 @@ export default MeetMentors;
 //         </div>
 
 //         <h2
-//           className="text-center text-4xl sm:text-5xl md:text-6xl font-bold 
-//                      mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 
+//           className="text-center text-4xl sm:text-5xl md:text-6xl font-bold
+//                      mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
 //                      bg-clip-text text-transparent leading-tight tracking-tight"
 //         >
 //           Meet Your Mentors
@@ -387,9 +425,9 @@ export default MeetMentors;
 
 //               {/* experience badge stays at bottom */}
 //               <div className="mt-6 w-full flex justify-center">
-//                 <div className="inline-flex items-center gap-2 
-//                                 bg-gradient-to-r from-purple-100 to-indigo-100 
-//                                 px-4 py-2 rounded-full border border-purple-200 
+//                 <div className="inline-flex items-center gap-2
+//                                 bg-gradient-to-r from-purple-100 to-indigo-100
+//                                 px-4 py-2 rounded-full border border-purple-200
 //                                 shadow-sm group-hover:shadow-md transition-all duration-300">
 //                   <Sparkles className="w-4 h-4 text-purple-600" />
 //                   <span className="text-sm font-semibold text-purple-700">{mentor.experience}</span>
