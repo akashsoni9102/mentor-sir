@@ -7,7 +7,12 @@ import StudentRegisterForm from "./StudentRegisterForm";
 import MentorRegisterForm from "./MentorRegisterForm";
 import EmailVerificationPending from "./EmailVerificationPending";
 
-const AuthModal = ({ onClose, setCurrentUser, initialRole = "student", initialIsLogin = true }) => {
+const AuthModal = ({
+  onClose,
+  setCurrentUser,
+  initialRole = "student",
+  initialIsLogin = true,
+}) => {
   const [isLogin, setIsLogin] = useState(initialIsLogin);
   const [role, setRole] = useState(initialRole);
   const [showOtp, setShowOtp] = useState(false);
@@ -58,7 +63,10 @@ const AuthModal = ({ onClose, setCurrentUser, initialRole = "student", initialIs
             {/* BACK: Mentor */}
             <div
               className="absolute top-0 left-0 w-full backface-hidden bg-white rounded-2xl shadow-2xl border border-purple-100 overflow-hidden"
-              style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+              style={{
+                backfaceVisibility: "hidden",
+                transform: "rotateY(180deg)",
+              }}
             >
               <CardContent
                 isLogin={isLogin}
@@ -108,7 +116,9 @@ const CardContent = ({
             ) : (
               <UserCheck className="w-4 h-4 text-purple-600" />
             )}
-            <span className="font-semibold text-purple-700 capitalize">{role}</span>
+            <span className="font-semibold text-purple-700 capitalize">
+              {role}
+            </span>
           </div>
           <button
             onClick={onFlipRole}
@@ -145,9 +155,15 @@ const CardContent = ({
 
         {isLogin ? (
           role === "student" ? (
-            <StudentLoginForm setCurrentUser={setCurrentUser} onClose={onClose} />
+            <StudentLoginForm
+              setCurrentUser={setCurrentUser}
+              onClose={onClose}
+            />
           ) : (
-            <MentorLoginForm setCurrentUser={setCurrentUser} onClose={onClose} />
+            <MentorLoginForm
+              setCurrentUser={setCurrentUser}
+              onClose={onClose}
+            />
           )
         ) : role === "student" ? (
           <StudentRegisterForm onSuccess={onRegisterSuccess} />
@@ -160,9 +176,6 @@ const CardContent = ({
 };
 
 export default AuthModal;
-
-
-
 
 // import React, { useState } from "react";
 // import { X, Sparkles, Users, UserCheck } from "lucide-react";
@@ -327,12 +340,6 @@ export default AuthModal;
 
 // export default AuthModal;
 
-
-
-
-
-
-
 // // import React, { useState } from "react";
 // // import { useNavigate } from "react-router-dom";
 // // import { Mail, Lock, Sparkles, User, Loader2, X } from "lucide-react";
@@ -433,11 +440,11 @@ export default AuthModal;
 // //                       transition-all duration-500
 // //                       border border-gray-100 hover:border-purple-200
 // //                       backdrop-blur-sm">
-          
+
 // //           {/* Card shine effect */}
-// //           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
+// //           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
 // //                          -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-          
+
 // //           {/* Close Button */}
 // //           <button
 // //             onClick={onClose}
@@ -456,11 +463,11 @@ export default AuthModal;
 
 // //           {/* Section Badge */}
 // //           <div className="flex justify-center mb-6">
-// //             <div className="inline-flex items-center gap-2 
-// //                            bg-gradient-to-r from-purple-100 to-indigo-100 
+// //             <div className="inline-flex items-center gap-2
+// //                            bg-gradient-to-r from-purple-100 to-indigo-100
 // //                            px-4 sm:px-6 md:px-8
 // //                            py-2 sm:py-3
-// //                            rounded-full border border-purple-200 
+// //                            rounded-full border border-purple-200
 // //                            shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
 // //               {otpMode ? (
 // //                 <>
@@ -491,9 +498,9 @@ export default AuthModal;
 // //           </div>
 
 // //           {/* Main Heading */}
-// //           <h2 className="text-center 
+// //           <h2 className="text-center
 // //                         text-2xl sm:text-3xl md:text-4xl lg:text-5xl
-// //                         font-bold 
+// //                         font-bold
 // //                         mb-8 sm:mb-10 md:mb-12
 // //                         bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600 bg-clip-text text-transparent
 // //                         leading-tight tracking-tight">
@@ -528,7 +535,7 @@ export default AuthModal;
 // //                     value={formData.email}
 // //                     onChange={handleChange}
 // //                     required
-// //                     className="w-full 
+// //                     className="w-full
 // //                              pl-12 pr-4 py-3
 // //                              text-base
 // //                              border border-gray-300 hover:border-purple-300 focus:border-purple-500
@@ -551,7 +558,7 @@ export default AuthModal;
 // //                     value={formData.password}
 // //                     onChange={handleChange}
 // //                     required
-// //                     className="w-full 
+// //                     className="w-full
 // //                              pl-12 pr-4 py-3
 // //                              text-base
 // //                              border border-gray-300 hover:border-purple-300 focus:border-purple-500
@@ -575,7 +582,7 @@ export default AuthModal;
 // //                     placeholder="Enter 6-digit OTP"
 // //                     value={otp}
 // //                     onChange={(e) => setOtp(e.target.value.trim())}
-// //                     className="w-full 
+// //                     className="w-full
 // //                              pl-4 pr-4 py-3
 // //                              text-base text-center tracking-widest
 // //                              border border-gray-300 hover:border-purple-300 focus:border-purple-500
@@ -604,9 +611,9 @@ export default AuthModal;
 // //                         hover:from-purple-700 hover:via-purple-800 hover:to-indigo-700
 // //                         border-2 border-purple-500 hover:border-purple-400"
 // //             >
-// //               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
+// //               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
 // //                              -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-              
+
 // //               <span className="relative flex items-center justify-center gap-3">
 // //                 {otpMode ? (
 // //                   <>
@@ -629,19 +636,19 @@ export default AuthModal;
 // //           <div className="text-center mt-8 space-y-4">
 // //             <p className="text-gray-600 text-base font-medium">
 // //               {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-// //               <button 
-// //                 onClick={() => setIsLogin(!isLogin)} 
+// //               <button
+// //                 onClick={() => setIsLogin(!isLogin)}
 // //                 className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent hover:underline transition-all duration-300"
 // //               >
 // //                 {isLogin ? "Register Now" : "Login Here"}
 // //               </button>
 // //             </p>
-            
+
 // //             {otpMode && (
-// //               <div className="inline-flex items-center gap-2 
-// //                              bg-gradient-to-r from-blue-100 to-indigo-100 
+// //               <div className="inline-flex items-center gap-2
+// //                              bg-gradient-to-r from-blue-100 to-indigo-100
 // //                              px-4 py-2
-// //                              rounded-full border border-blue-200 
+// //                              rounded-full border border-blue-200
 // //                              shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
 // //                 <span className="text-sm font-semibold text-blue-700">
 // //                   Check your email for the OTP code

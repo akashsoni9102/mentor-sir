@@ -67,16 +67,18 @@ export default function ProfileTab() {
     setSaving(true);
     setError("");
     try {
-      // phone/profilePhotoUrl have regex()/url() validation on the backend —
-      // an empty string fails that. Unlike the student schema, the mentor
-      // schema doesn't allow null here either, so a blank field must be
-      // omitted entirely (undefined) rather than cleared.
       await api.patch("/mentors/me/profile", {
         ...form,
+        lastName: form.lastName || undefined,
+        phone: form.phone || undefined,
+        bio: form.bio || undefined,
+        organization: form.organization || undefined,
+        designation: form.designation || undefined,
+        qualification: form.qualification || undefined,
+        profilePhotoUrl: form.profilePhotoUrl || undefined,
+        languages: form.languages.length ? form.languages : undefined,
         yearsOfExperience:
           form.yearsOfExperience === "" ? undefined : form.yearsOfExperience,
-        phone: form.phone || undefined,
-        profilePhotoUrl: form.profilePhotoUrl || undefined,
       });
       setSaved(true);
     } catch (err) {

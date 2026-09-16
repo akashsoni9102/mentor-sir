@@ -67,16 +67,7 @@ export default function ProfileTab() {
     setSaving(true);
     setError("");
     try {
-      await api.patch("/students/me/profile", {
-        ...form,
-        lastName: form.lastName || undefined,
-        phone: form.phone || undefined,
-        profilePhotoUrl: form.profilePhotoUrl || undefined,
-        bio: form.bio || undefined,
-        country: form.country || undefined,
-        state: form.state || undefined,
-        city: form.city || undefined,
-      });
+      await api.patch("/students/me/profile", form);
       setSaved(true);
     } catch (err) {
       setError(

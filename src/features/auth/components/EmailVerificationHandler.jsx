@@ -33,7 +33,9 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
 
         const user = verifyResponse.user;
         if (!verifyResponse.token || !user) {
-          throw new Error("Verification succeeded, but your session could not be created.");
+          throw new Error(
+            "Verification succeeded, but your session could not be created.",
+          );
         }
 
         completeAuthSession(verifyResponse.token, user);
@@ -53,10 +55,14 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
           setErrorMessage("This verification link has already been used.");
         } else if (message.includes("expired")) {
           setStatus("expired");
-          setErrorMessage("This verification link has expired. Please request a new one.");
+          setErrorMessage(
+            "This verification link has expired. Please request a new one.",
+          );
         } else {
           setStatus("error");
-          setErrorMessage(message || "Email verification failed. Please try again.");
+          setErrorMessage(
+            message || "Email verification failed. Please try again.",
+          );
         }
       }
     };
@@ -92,8 +98,12 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
                 <CheckCircle className="w-6 h-6" />
               </div>
             </div>
-            <h3 className="text-2xl font-bold">Email Verification Successful!</h3>
-            <p className="text-green-100 text-sm mt-2">Redirecting to your dashboard...</p>
+            <h3 className="text-2xl font-bold">
+              Email Verification Successful!
+            </h3>
+            <p className="text-green-100 text-sm mt-2">
+              Redirecting to your dashboard...
+            </p>
           </div>
         </div>
       </div>
@@ -115,7 +125,9 @@ const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-red-100 overflow-hidden">
-        <div className={`bg-gradient-to-r ${bgGradient} px-6 py-12 text-white text-center`}>
+        <div
+          className={`bg-gradient-to-r ${bgGradient} px-6 py-12 text-white text-center`}
+        >
           <div className="flex justify-center mb-4">
             <div className="p-3 bg-white/20 rounded-full">
               <AlertCircle className="w-6 h-6" />
