@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Award,
   CalendarDays,
@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 import DashboardHeader from "../../../components/dashboard/DashboardHeader";
 import TabNav from "../../../components/dashboard/TabNav";
+import api from "../../../services/api/client";
 import { getUser, getUserDisplayName } from "../../auth/auth.utils";
-import ProfileTab from "../components/ProfileTab";
+import MentorProfileTab from "../components/MentorProfileTab";
 import ExpertiseTab from "../components/ExpertiseTab";
 import AvailabilityTab from "../components/AvailabilityTab";
 import CredentialsTab from "../components/CredentialsTab";
@@ -41,7 +42,31 @@ export default function MentorDashboard() {
   const initials = firstName.slice(0, 2).toUpperCase();
   const [activeTab, setActiveTab] = useState("overview");
 
+  // The localStorage user object is set at login/verification time and
+  // doesn't carry profilePhotoUrl (that lives on MentorProfile, updated
+  // separately via the Profile tab) — so it's fetched here directly
+  // rather than trusting whatever was cached at auth time.
+  const [profilePhotoUrl, setProfilePhotoUrl] = useState("");
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    (async () => {
+      try {
+        const res = await api.get("/mentors/me/profile");
+        const url = res?.data?.data?.profilePhotoUrl;
+        if (isMounted && url) setProfilePhotoUrl(url);
+      } catch {
+        // Account card just falls back to initials.
+      }
+    })();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const todayIndex = (new Date().getDay() + 6) % 7; // Mon = 0
+  const showPhoto = profilePhotoUrl && !photoFailed;
 
   return (
     <div className="min-h-screen bg-[#F8F7FB]">
@@ -175,8 +200,17 @@ export default function MentorDashboard() {
                 <article className="rounded-2xl border border-[#E7E4F0] bg-white p-6 shadow-sm">
                   <h3 className="font-serif text-lg text-[#1E1B3A]">Account</h3>
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#241E4E] text-sm font-semibold text-white">
-                      {initials}
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#241E4E] text-sm font-semibold text-white">
+                      {showPhoto ? (
+                        <img
+                          src={profilePhotoUrl}
+                          alt={displayName}
+                          className="h-full w-full object-cover"
+                          onError={() => setPhotoFailed(true)}
+                        />
+                      ) : (
+                        initials
+                      )}
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-[#1E1B3A]">
@@ -197,7 +231,7 @@ export default function MentorDashboard() {
             </section>
           )}
 
-          {activeTab === "profile" && <ProfileTab />}
+          {activeTab === "profile" && <MentorProfileTab />}
           {activeTab === "expertise" && <ExpertiseTab />}
           {activeTab === "availability" && <AvailabilityTab />}
           {activeTab === "credentials" && <CredentialsTab />}

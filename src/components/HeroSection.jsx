@@ -180,14 +180,8 @@ function CardSkeleton({ withImage = false }) {
 }
 
 // ---- AnimatedCounter component ----
-const AnimatedCounter = ({
-  target,
-  label,
-  suffix,
-  icon: Icon,
-  caption,
-  accent,
-}) => {
+
+const AnimatedCounter = ({ target, label, suffix, index = 0 }) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef();
@@ -195,9 +189,7 @@ const AnimatedCounter = ({
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        if (entry.isIntersecting) setIsVisible(true);
       },
       { threshold: 0.3 },
     );
@@ -207,8 +199,7 @@ const AnimatedCounter = ({
 
   useEffect(() => {
     if (!isVisible) return;
-
-    const duration = 1400; // ms
+    const duration = 1400;
     const stepTime = 16;
     const totalSteps = duration / stepTime;
     const increment = target / totalSteps;
@@ -226,78 +217,43 @@ const AnimatedCounter = ({
   }, [isVisible, target]);
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      className={`group relative overflow-hidden ${cardSurface} ${cardHover} p-6 text-center sm:p-7`}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: index * 0.1 }}
+      className="group flex flex-col items-center text-center"
       tabIndex="0"
       aria-label={`${count}${suffix} ${label}`}
     >
-      <div
-        className={`mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${accent} text-white shadow-sm transition-transform duration-300 group-hover:scale-105`}
-      >
-        <Icon className="h-5 w-5" />
-      </div>
-      <div className="mt-5 text-4xl font-bold tracking-tight text-slate-900 md:text-[2.75rem]">
+      <div className="text-4xl font-bold tracking-tight text-black sm:text-5xl">
         {count}
         {suffix}
       </div>
-      <div className="mt-1.5 font-semibold text-slate-800">{label}</div>
-      <div className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-slate-400">
-        {caption}
-      </div>
-    </div>
+      <div className="mt-1.5 text-sm font-medium text-slate-700">{label}</div>
+    </motion.div>
   );
 };
-
 function ImpactSection() {
+  const stats = [
+    { target: 2500, suffix: "+", label: "Students" },
+    { target: 2000, suffix: "+", label: "Sessions Completed" },
+    { target: 500, suffix: "+", label: "Mentors" },
+  ];
+
   return (
     <section
-      className="relative bg-slate-50 px-4 py-16 sm:px-6 sm:py-20 lg:py-24"
+      className="bg-slate-50 px-4 py-16 sm:px-6 sm:py-20"
       aria-labelledby="impact-title"
     >
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-10 sm:mb-14"
-        >
-          <SectionHeading eyebrow="Our impact" title="Numbers that speak" />
-        </motion.div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          <AnimatedCounter
-            target={50000}
-            label="Users"
-            suffix="+"
-            caption="Growing community"
-            icon={Users}
-            accent="from-indigo-600 to-violet-600"
-          />
-          <AnimatedCounter
-            target={25000}
-            label="Sessions Completed"
-            suffix="+"
-            caption="Guidance delivered"
-            icon={CheckCircle2}
-            accent="from-indigo-600 to-blue-600"
-          />
-          <AnimatedCounter
-            target={95}
-            label="Success Rate"
-            suffix="%"
-            caption="Progress that matters"
-            icon={TrendingUp}
-            accent="from-blue-600 to-cyan-600"
-          />
-          <AnimatedCounter
-            target={500}
-            label="Mentors"
-            suffix="+"
-            caption="Experts helping you"
-            icon={GraduationCap}
-            accent="from-cyan-600 to-teal-600"
-          />
+      <div className="mx-auto max-w-4xl">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6 sm:divide-x sm:divide-slate-300">
+          {stats.map((stat, i) => (
+            <div key={stat.label} className="sm:px-6">
+              <AnimatedCounter index={i} {...stat} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

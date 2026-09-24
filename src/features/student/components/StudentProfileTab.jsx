@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Loader2, Save, CheckCircle2 } from "lucide-react";
+import { Loader2, Save, CheckCircle2, Camera, User } from "lucide-react";
 import api from "../../../services/api/client";
 import FormField from "../../../components/dashboard/FormField";
 
@@ -16,10 +16,13 @@ const emptyForm = {
   languages: [],
 };
 
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5MB — keep in sync with backend middleware/upload.js
+
 export default function ProfileTab() {
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
 
@@ -60,6 +63,39 @@ export default function ProfileTab() {
   const update = (key) => (value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     setSaved(false);
+  };
+
+  const handlePhotoChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // allow re-selecting the same file later
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file.");
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setError("Image must be under 5MB.");
+      return;
+    }
+
+    setUploadingPhoto(true);
+    setError("");
+    try {
+      const body = new FormData();
+      body.append("photo", file);
+      // Let the browser/axios set the multipart Content-Type + boundary —
+      // setting it manually here would strip the boundary and break parsing.
+      const res = await api.post("/uploads/profile-photo", body);
+      update("profilePhotoUrl")(res?.data?.data?.url || "");
+    } catch (err) {
+      setError(
+        err?.response?.data?.error?.message ||
+          "Could not upload photo. Please try again.",
+      );
+    } finally {
+      setUploadingPhoto(false);
+    }
   };
 
   const handleSave = async (e) => {
@@ -103,6 +139,40 @@ export default function ProfileTab() {
         </div>
       )}
 
+      <div className="mt-6 flex items-center gap-4">
+        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-purple-100 bg-purple-50">
+          {form.profilePhotoUrl ? (
+            <img
+              src={form.profilePhotoUrl}
+              alt="Profile"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-purple-300">
+              <User className="h-7 w-7" />
+            </div>
+          )}
+        </div>
+        <div>
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+            {uploadingPhoto ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Camera className="h-4 w-4" />
+            )}
+            {uploadingPhoto ? "Uploading..." : "Change photo"}
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handlePhotoChange}
+              disabled={uploadingPhoto}
+            />
+          </label>
+          <p className="mt-1 text-xs text-gray-400">PNG or JPG, up to 5MB.</p>
+        </div>
+      </div>
+
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <FormField
           label="First name"
@@ -120,11 +190,6 @@ export default function ProfileTab() {
           value={form.phone}
           onChange={update("phone")}
           placeholder="+91XXXXXXXXXX"
-        />
-        <FormField
-          label="Profile photo URL"
-          value={form.profilePhotoUrl}
-          onChange={update("profilePhotoUrl")}
         />
         <FormField
           label="Country"
