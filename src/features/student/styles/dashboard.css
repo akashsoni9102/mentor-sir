@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/*
+ * Styles for the student and mentor dashboards.
+ * Everything is scoped to .ms-dashboard (the wrapper rendered by AppProvider), so nothing here
+ * changes the rest of your website. The wrapper also gets a "dark" or "light" class, which is
+ * what Tailwind's dark: utilities react to (see the setup note about darkMode: 'class').
+ */
+
+.ms-dashboard {
+  /* Light theme */
+  --bg-main: #f5f3ff; /* soft lavender-white canvas */
+  --bg-card: rgba(255, 255, 255, 0.86); /* frosted white glass */
+  --bg-card-nested: #f3f0ff; /* inner tiles, a tint darker than the card */
+  --border-glass: rgba(130, 87, 245, 0.16); /* lavender hairline */
+  --border-glass-hover: rgba(130, 87, 245, 0.4);
+  --border-nested: rgba(14, 22, 48, 0.07);
+  --text-primary: #0b1230; /* navy, same hue as the dark bg */
+  --text-secondary: #4a5578;
+  --text-muted: #6b7599;
+  --input-bg: #ffffff;
+  --input-border: rgba(91, 53, 213, 0.24);
+  --shadow-glass: 0 12px 32px -14px rgba(54, 34, 140, 0.22), 0 1px 2px rgba(14, 22, 48, 0.06);
+
+  /* Full-screen app layer: sits on top of the site's navbar, offer banner and footer,
+     so they are not visible while the dashboard is open. The layer itself never scrolls:
+     DashboardShell is a column (full-width top bar, then sidebar + main) and the sidebar and
+     main content each scroll independently inside it. */
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  overscroll-behavior: contain;
+
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-dashboard.dark {
+  --bg-main: #070b19;
+  --bg-card: rgba(14, 22, 48, 0.76);
+  --bg-card-nested: rgba(10, 16, 36, 0.72);
+  --border-glass: rgba(199, 184, 255, 0.14);
+  --border-glass-hover: rgba(199, 184, 255, 0.3);
+  --border-nested: rgba(255, 255, 255, 0.07);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --input-bg: rgba(10, 16, 36, 0.78);
+  --input-border: rgba(199, 184, 255, 0.18);
+  --shadow-glass: 0 20px 45px -10px rgba(0, 0, 0, 0.55), 0 0 25px -5px rgba(130, 87, 245, 0.12);
+}
+
+.ms-dashboard * {
+  font-family: inherit;
+}
+
+.ms-dashboard h1,
+.ms-dashboard h2,
+.ms-dashboard h3,
+.ms-dashboard h4 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.ms-dashboard .font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shell chrome: full-width top bar and full-height sidebar (single-edge borders, same glass look) */
+.ms-dashboard .ms-topbar,
+.ms-dashboard .ms-sidebar {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 0 solid var(--border-glass);
+}
+
+.ms-dashboard .ms-topbar {
+  border-bottom-width: 1px;
+  box-shadow: var(--shadow-glass);
+}
+
+.ms-dashboard .ms-sidebar {
+  border-right-width: 1px;
+}
+
+/* Translucent glass panels */
+.ms-dashboard .glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.ms-dashboard .glass-panel:hover {
+  border-color: var(--border-glass-hover);
+}
+
+.ms-dashboard .glass-card-nested {
+  background: var(--bg-card-nested);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-nested);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-dashboard .glass-card-nested:hover {
+  border-color: rgba(130, 87, 245, 0.35);
+  transform: translateY(-1px);
+}
+
+.ms-dashboard .glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ms-dashboard .glass-input:focus {
+  outline: none;
+  border-color: #8257f5;
+  box-shadow: 0 0 0 3px rgba(130, 87, 245, 0.22);
+}
+
+.ms-dashboard .glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-dashboard .glass-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.ms-dashboard .glass-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+.ms-dashboard .ambient-glow-purple {
+  background: radial-gradient(circle, rgba(130, 87, 245, 0.28) 0%, rgba(130, 87, 245, 0) 70%);
+}
+
+.ms-dashboard .ambient-glow-sky {
+  background: radial-gradient(circle, rgba(69, 184, 255, 0.22) 0%, rgba(69, 184, 255, 0) 70%);
+}
+
+/* Scrollbars inside the dashboard only */
+.ms-dashboard ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ms-dashboard ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ms-dashboard ::-webkit-scrollbar-thumb {
+  background: rgba(130, 87, 245, 0.22);
+  border-radius: 9999px;
+}
+
+.ms-dashboard ::-webkit-scrollbar-thumb:hover {
+  background: rgba(130, 87, 245, 0.45);
+}
+
+/*
+ * Light theme text alignment.
+ * The views color text with Tailwind slate utilities (text-slate-900, text-slate-600, ...).
+ * In light mode these are mapped onto the theme's text variables so every label, heading and
+ * caption uses the same navy / secondary / muted scale. Dark mode is not affected.
+ */
+.ms-dashboard:not(.dark) .text-slate-900,
+.ms-dashboard:not(.dark) .text-slate-800 {
+  color: var(--text-primary);
+}
+
+.ms-dashboard:not(.dark) .text-slate-700,
+.ms-dashboard:not(.dark) .text-slate-600 {
+  color: var(--text-secondary);
+}
+
+.ms-dashboard:not(.dark) .text-slate-500,
+.ms-dashboard:not(.dark) .text-slate-400 {
+  color: var(--text-muted);
+}
+
+.ms-dashboard:not(.dark) .placeholder-slate-400::placeholder,
+.ms-dashboard:not(.dark) .placeholder-slate-500::placeholder,
+.ms-dashboard:not(.dark) .glass-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}

@@ -13,25 +13,26 @@ import Neet from "../components/Neet";
 import Gs1 from "../data/upscdata/subjectsdata/Gs1";
 import Gs2 from "../data/upscdata/subjectsdata/Gs2";
 import Gs3 from "../data/upscdata/subjectsdata/Gs3";
-import Gs4 from "../data/upscdata/subjectsdata/Gs4"; 
+import Gs4 from "../data/upscdata/subjectsdata/Gs4";
 import Essay from "../data/upscdata/subjectsdata/Essay";
 import Csat from "../data/upscdata/subjectsdata/Csat";
 import CurrentAffairs from "../data/upscdata/subjectsdata/CurrentAffairs";
 
-
-
-import PrivacyPolicy from '../components/PrivacyPolicy';
-import RefundPolicy from '../components/RefundPolicy';
+import PrivacyPolicy from "../components/PrivacyPolicy";
+import RefundPolicy from "../components/RefundPolicy";
 import TermsAndConditions from "../components/TermsAndConditions";
 import Coachings from "../components/Coachings";
 import Subjects from "../components/Subjects";
 
-
-import AuthProtectedRoute from '../features/auth/components/AuthProtectedRoute';
-import EmailVerificationHandler from '../features/auth/components/EmailVerificationHandler';
-import StudentDashboardPage from '../features/student/pages/StudentDashboard';
-import MentorDashboardPage from '../features/mentor/pages/MentorDashboard';
-import { ForgotPasswordForm, ResetPasswordForm, ChangePasswordForm } from '../features/auth/components/PasswordForms';
+import AuthProtectedRoute from "../features/auth/components/AuthProtectedRoute";
+import EmailVerificationHandler from "../features/auth/components/EmailVerificationHandler";
+import StudentDashboardPage from "../features/student/pages/StudentDashboard";
+import MentorDashboardPage from "../features/mentor/pages/MentorDashboard";
+import {
+  ForgotPasswordForm,
+  ResetPasswordForm,
+  ChangePasswordForm,
+} from "../features/auth/components/PasswordForms";
 import MainLayout from "../layouts/MainLayout";
 
 // Auth utils
@@ -83,137 +84,134 @@ function AppContent() {
 
   const routes = (
     <Routes>
-          {/* Home Page — HeroSection already renders Meet Mentors and
+      {/* Home Page — HeroSection already renders Meet Mentors and
               Testimonials internally, in the correct section order, so
               they are not repeated here. */}
-          <Route
-            path="/"
-            element={
-              <div className="fade-in">
-                <HeroSection />
-              </div>
-            }
-          />
+      <Route
+        path="/"
+        element={
+          <div className="fade-in">
+            <HeroSection />
+          </div>
+        }
+      />
 
-          {/* Mains Programs */}
-          <Route
-            path="/mains-programs"
-            element={
-              <div className="fade-in">
-                <MainsPrograms />
-              </div>
-            }
-          />
-          <Route
-            path="/upsc/*"
-            element={<Upsc />} />
-          <Route path="/upsc/subjects/gs1" element={<Gs1 />} />
-          <Route path="/upsc/subjects/gs2" element={<Gs2 />} />
-          <Route path="/upsc/subjects/gs3" element={<Gs3 />} />
-          <Route path="/upsc/subjects/gs4" element={<Gs4 />} />
-          <Route path="/upsc/subjects/essay" element={<Essay />} />
-          <Route path="/upsc/subjects/csat" element={<Csat />} />
-          <Route path="/upsc/subjects/current-affairs" element={<CurrentAffairs />} />
-          {/* <Route path="/upsc/subjects/current-affairs/dipin-sir" element={<DipinSir />} /> */}
-          <Route
-            path="/iitjee/*"
-            element={<Iitjee />} />
-          <Route
-            path="/neet/*"
-            element={<Neet />} />
+      {/* Mains Programs */}
+      <Route
+        path="/mains-programs"
+        element={
+          <div className="fade-in">
+            <MainsPrograms />
+          </div>
+        }
+      />
+      <Route path="/upsc/*" element={<Upsc />} />
+      <Route path="/upsc/subjects/gs1" element={<Gs1 />} />
+      <Route path="/upsc/subjects/gs2" element={<Gs2 />} />
+      <Route path="/upsc/subjects/gs3" element={<Gs3 />} />
+      <Route path="/upsc/subjects/gs4" element={<Gs4 />} />
+      <Route path="/upsc/subjects/essay" element={<Essay />} />
+      <Route path="/upsc/subjects/csat" element={<Csat />} />
+      <Route
+        path="/upsc/subjects/current-affairs"
+        element={<CurrentAffairs />}
+      />
+      {/* <Route path="/upsc/subjects/current-affairs/dipin-sir" element={<DipinSir />} /> */}
+      <Route path="/iitjee/*" element={<Iitjee />} />
+      <Route path="/neet/*" element={<Neet />} />
 
-          {/* Meet Mentors */}
-          <Route
-            path="/mentors"
-            element={
-              <div className="fade-in">
-                <MeetMentors />
-              </div>
-            }
-          />
+      {/* Meet Mentors */}
+      <Route
+        path="/mentors"
+        element={
+          <div className="fade-in">
+            <MeetMentors />
+          </div>
+        }
+      />
 
-          {/* Testimonials */}
-          <Route
-            path="/testimonials"
-            element={
-              <div className="fade-in">
-                <TestimonialsPage />
-              </div>
-            }
-          />
+      {/* Testimonials */}
+      <Route
+        path="/testimonials"
+        element={
+          <div className="fade-in">
+            <TestimonialsPage />
+          </div>
+        }
+      />
 
-          {/* Coachings & Subjects (linked from Footer) */}
-          <Route
-            path="/coachings"
-            element={
-              <div className="fade-in">
-                <Coachings />
-              </div>
-            }
-          />
-          <Route
-            path="/subjects"
-            element={
-              <div className="fade-in">
-                <Subjects />
-              </div>
-            }
-          />
+      {/* Coachings & Subjects (linked from Footer) */}
+      <Route
+        path="/coachings"
+        element={
+          <div className="fade-in">
+            <Coachings />
+          </div>
+        }
+      />
+      <Route
+        path="/subjects"
+        element={
+          <div className="fade-in">
+            <Subjects />
+          </div>
+        }
+      />
 
-          {/* Contact Us */}
-          <Route
-            path="/contactus"
-            element={
-              <div className="fade-in">
-                <ContactUs />
-              </div>
-            }
-          />
+      {/* Contact Us */}
+      <Route
+        path="/contactus"
+        element={
+          <div className="fade-in">
+            <ContactUs />
+          </div>
+        }
+      />
 
-          {/* Payment Page */}
+      {/* Payment Page */}
 
-          <Route path="/payment" element={<EnrollPage />} />
+      <Route path="/payment" element={<EnrollPage />} />
 
-          {/* Student & Mentor dashboards (auth flow) */}
-          <Route
-            path="/student/*"
-            element={
-              <AuthProtectedRoute requiredRole="student">
-                <StudentDashboardPage />
-              </AuthProtectedRoute>
-            }
-          />
-          <Route
-            path="/mentor/*"
-            element={
-              <AuthProtectedRoute requiredRole="mentor">
-                <MentorDashboardPage />
-              </AuthProtectedRoute>
-            }
-          />
+      {/* Student & Mentor dashboards (auth flow) */}
+      <Route
+        path="/student/*"
+        element={
+          <AuthProtectedRoute requiredRole="student">
+            <StudentDashboardPage />
+          </AuthProtectedRoute>
+        }
+      />
+      <Route
+        path="/mentor/*"
+        element={
+          <AuthProtectedRoute requiredRole="mentor">
+            <MentorDashboardPage />
+          </AuthProtectedRoute>
+        }
+      />
 
-          {/* Email Verification Handler */}
-          <Route path="/verify-email" element={<EmailVerificationHandler setCurrentUser={setCurrentUser} />} />
+      {/* Email Verification Handler */}
+      <Route
+        path="/verify-email"
+        element={<EmailVerificationHandler setCurrentUser={setCurrentUser} />}
+      />
 
-          <Route path="/forgot-password" element={<ForgotPasswordForm />} />
-          <Route path="/reset-password" element={<ResetPasswordForm />} />
-          <Route
-            path="/change-password"
-            element={
-              <AuthProtectedRoute>
-                <ChangePasswordForm />
-              </AuthProtectedRoute>
-            }
-          />
+      <Route path="/forgot-password" element={<ForgotPasswordForm />} />
+      <Route path="/reset-password" element={<ResetPasswordForm />} />
+      <Route
+        path="/change-password"
+        element={
+          <AuthProtectedRoute>
+            <ChangePasswordForm />
+          </AuthProtectedRoute>
+        }
+      />
 
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/refund-policy" element={<RefundPolicy />} />
-          <Route
-            path="/terms-and-conditions"
-            element={<TermsAndConditions />}
-          />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/refund-policy" element={<RefundPolicy />} />
+      <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
 
-          {/* routes of test project::
+      {/* routes of test project::
           <Route
             path="/student/*"
             element={
@@ -263,19 +261,21 @@ function AppContent() {
             }
           /> */}
 
-          {/* Fallback 404 */}
-          <Route
-            path="*"
-            element={
-              <div className="text-center py-20 text-xl">
-                404 | Page Not Found
-              </div>
-            }
-          />
+      {/* Fallback 404 */}
+      <Route
+        path="*"
+        element={
+          <div className="text-center py-20 text-xl">404 | Page Not Found</div>
+        }
+      />
     </Routes>
   );
 
-  return <MainLayout currentUser={currentUser} setCurrentUser={setCurrentUser}>{routes}</MainLayout>;
+  return (
+    <MainLayout currentUser={currentUser} setCurrentUser={setCurrentUser}>
+      {routes}
+    </MainLayout>
+  );
 }
 
 export default AppContent;
