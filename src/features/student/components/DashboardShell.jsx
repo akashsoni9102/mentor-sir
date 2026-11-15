@@ -15,6 +15,7 @@ import {
   Settings,
   CalendarClock,
   GraduationCap,
+  LifeBuoy,
   LogOut,
   Menu,
   User,
@@ -39,6 +40,7 @@ export const NAV = {
     { id: "journal", label: "Daily Journal", icon: BookHeart },
     { id: "analytics", label: "Progress Analytics", icon: BarChart3 },
     { id: "mentorship", label: "Mentorship", icon: Users2 },
+    { id: "support", label: "Support & Help", icon: LifeBuoy },
     { id: "profile", label: "Profile & Settings", icon: Settings },
   ],
   mentor: [
@@ -50,6 +52,7 @@ export const NAV = {
       label: "Availability & Slots",
       icon: CalendarCheck,
     },
+    { id: "mentor_support", label: "Support & Help", icon: LifeBuoy },
   ],
 };
 

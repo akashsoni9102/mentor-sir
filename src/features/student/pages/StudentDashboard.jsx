@@ -10,6 +10,7 @@ import { JournalView } from "../views/JournalView";
 import { AnalyticsView } from "../views/AnalyticsView";
 import { MentorshipView } from "../views/MentorshipView";
 import { ProfileSettingsView } from "../views/ProfileSettingsView";
+import { SupportView } from "../views/SupportView";
 import "../styles/dashboard.css";
 
 const VIEWS = {
@@ -20,6 +21,7 @@ const VIEWS = {
   journal: JournalView,
   analytics: AnalyticsView,
   mentorship: MentorshipView,
+  support: SupportView,
   profile: ProfileSettingsView,
 };
 
