@@ -59,8 +59,8 @@ const Footer = () => {
             <div className="space-y-2 sm:space-y-3">
               {[
                 { to: "/mains-programs", text: "Our Programs" },
-                // { to: "/coachings", text: "Coachings" },
-                // { to: "/subjects", text: "Subjects" },
+                { to: "/coachings", text: "Coachings" },
+                { to: "/subjects", text: "Subjects" },
                 { to: "/mentors", text: "Meet Mentors" },
                 { to: "/testimonials", text: "Testimonials" },
                 { to: "/contactus", text: "Contact Us" },
