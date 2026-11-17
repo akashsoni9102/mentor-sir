@@ -1,118 +1,700 @@
-import React, { useEffect, useState } from "react";
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   Sparkles,
   Star,
   Calendar,
-  Phone,
-  Video,
-  Clock,
+  Eye,
+  ArrowRight,
   Users,
-  TrendingUp,
   Loader2,
+  BadgeCheck,
+  Briefcase,
+  GraduationCap,
+  Languages,
+  ChevronRight,
+  ChevronDown,
+  Landmark,
+  Globe,
+  BarChart3,
+  Leaf,
+  Scale,
+  Newspaper,
+  Pencil,
+  Calculator,
+  BookOpen,
 } from "lucide-react";
 import api from "../services/api/client";
 
-const normalizeMentor = (mentor) => {
-  const name =
-    mentor.name ||
-    [mentor.firstName, mentor.lastName].filter(Boolean).join(" ") ||
-    "Mentor";
+const PAGE_SIZE = 9;
+const VISIBLE_TAGS = 3;
 
-  const email = mentor.email || "";
-  const qualification =
-    mentor.qualification || mentor.experience || "Verified Mentor";
-  const bio =
-    mentor.bio || "Helping aspirants build focused, realistic growth plans.";
-  const rating = Number.isFinite(Number(mentor.averageRating))
-    ? Number(mentor.averageRating)
-    : 5;
-  const reviewsCount = Number(mentor.totalReviews || 0);
-  const studentsMentored = Number(mentor.studentsHandled || 0);
-  const initials =
-    name
-      .split(" ")
-      .slice(0, 2)
-      .map((part) => part[0] || "")
-      .join("")
-      .toUpperCase() || "M";
+/* -------------------------------------------------------------------------- */
+/*  Data helpers (no hardcoded mentor data: everything comes from the API)     */
+/* -------------------------------------------------------------------------- */
+
+const rupees = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
+
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+
+/** Accepts "Polity" or { label | name | title } and returns a clean label. */
+const toLabel = (v) =>
+  typeof v === "string" ? v.trim() : text(v?.label ?? v?.name ?? v?.title);
+
+/** Unique, non-empty labels from an array of strings/objects (or a comma string). */
+const toLabels = (value) => {
+  const arr = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(",")
+      : [];
+  const seen = new Set();
+  return arr.map(toLabel).filter((l) => {
+    const k = l.toLowerCase();
+    if (!l || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+};
+
+const firstNonEmpty = (...lists) => lists.find((l) => l.length > 0) || [];
+
+const compactCount = (n) =>
+  n >= 1000 ? `${Math.floor(n / 100) / 10}k+` : `${n}+`;
+
+const minutesLabel = (m) => `${m} min${m === 1 ? "" : "s"}`;
+
+const normalizeMentor = (m) => {
+  const first = text(m.firstName ?? m.user?.firstName);
+  const last = text(m.lastName ?? m.surname ?? m.user?.lastName);
+  let name = text(m.name);
+  // if the API's `name` lacks the surname, add it so both names always show
+  if (last && !name.toLowerCase().includes(last.toLowerCase())) {
+    name = [name || first, last].filter(Boolean).join(" ");
+  }
+  if (!name) name = first || "Mentor";
+
+  // accept both naming styles used across the app
+  const ratingRaw = Number(m.rating ?? m.averageRating);
+  const reviewsCount = Number(m.reviewCount ?? m.totalReviews ?? 0);
+  const hasRating =
+    Number.isFinite(ratingRaw) && ratingRaw > 0 && reviewsCount > 0;
+
+  const years = Number(m.experienceYears ?? m.yearsOfExperience ?? 0);
+  const students = Number(m.studentsHandled || 0);
+
+  const designation = text(m.designation);
+  const qualification = text(m.qualification);
+  const organization = text(m.organization);
+  const headline = [designation || qualification, organization]
+    .filter(Boolean)
+    .join(" · ");
+  const bio = text(m.bio);
+
+  // price: only show what the API actually gives us
+  const options = Array.isArray(m.durations)
+    ? m.durations
+        .map((d) => ({
+          price: Number(d?.price),
+          minutes: Number(d?.durationMinutes ?? d?.minutes ?? d?.duration),
+        }))
+        .filter((d) => d.price > 0)
+    : [];
+  const cheapest = options.length
+    ? options.reduce((a, b) => (b.price < a.price ? b : a))
+    : null;
+  const fromPrice = cheapest
+    ? cheapest.price
+    : Number(m.startingPrice) > 0
+      ? Number(m.startingPrice)
+      : null;
+  const fromMinutes =
+    cheapest && Number.isFinite(cheapest.minutes) && cheapest.minutes > 0
+      ? cheapest.minutes
+      : null;
+
+  // expertise: the mentor's own selected categories (same sources as the profile pages)
+  const categories = firstNonEmpty(
+    toLabels(m.categories),
+    toLabels(m.subjects),
+    toLabels(m.expertise),
+    toLabels(m.specializations),
+  );
+
+  const languages = toLabels(m.languages);
+
+  // credential: a verified credential first, otherwise the qualification
+  // (only when it is not already used as the headline)
+  const firstCredential = Array.isArray(m.credentials)
+    ? m.credentials.find((c) => text(c?.title))
+    : null;
+  const credential = firstCredential
+    ? {
+        title: text(firstCredential.title),
+        caption: text(firstCredential.institution) || "Verified credential",
+        extra: Math.max(
+          0,
+          m.credentials.filter((c) => text(c?.title)).length - 1,
+        ),
+      }
+    : qualification && designation
+      ? { title: qualification, caption: "Qualification", extra: 0 }
+      : null;
+
+  const lines = [
+    headline,
+    bio.length > 110 ? `${bio.slice(0, 107)}...` : bio,
+    students > 0 ? `${students}+ students mentored` : "",
+  ].filter(Boolean);
 
   return {
-    id: mentor.id || name,
+    id: m.userId || m.id || name,
+    userId: m.userId ?? null,
     name,
-    email,
-    photo: mentor.photo || mentor.profilePhotoUrl || null,
-    lines: [
-      qualification,
-      bio.length > 110 ? `${bio.slice(0, 107)}...` : bio,
-      studentsMentored > 0
-        ? `${studentsMentored}+ students mentored`
-        : "Mentor profile approved by admin",
-    ],
-    experience: mentor.yearsOfExperience
-      ? `${mentor.yearsOfExperience}+ Years Experience`
-      : "Verified Mentor",
-    rating: Number(rating.toFixed(1)),
+    photo: m.photo || m.profilePhotoUrl || null,
+    verified: m.verified !== false,
+    headline,
+    bio,
+    lines: lines.length ? lines : ["Mentor profile approved by admin"],
+    experience: years > 0 ? `${years}+ Years Experience` : "Verified Mentor",
+    years: years > 0 ? years : 0,
+    hasRating,
+    rating: hasRating ? Number(ratingRaw.toFixed(1)) : null,
     reviewsCount,
-    studentsMentored: studentsMentored > 0 ? `${studentsMentored}+` : "New",
-    topRated: rating >= 4.8 || reviewsCount >= 50,
-    duration: "60 min",
-    mode: "Video Call",
-    price: "₹999 / session",
-    initials,
+    students,
+    fromPrice,
+    fromMinutes,
+    priceOptionCount: options.length,
+    categories,
+    languages,
+    credential,
+    initials:
+      name
+        .split(" ")
+        .slice(0, 2)
+        .map((p) => p[0] || "")
+        .join("")
+        .toUpperCase() || "M",
+    raw: m,
   };
 };
 
-const PAGE_SIZE = 9;
+/* -------------------------------------------------------------------------- */
+/*  Card building blocks                                                       */
+/* -------------------------------------------------------------------------- */
 
-const MeetMentors = () => {
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2";
+
+/** Decorative icon per expertise (matched on the label, generic fallback). */
+const TAG_ICONS = [
+  [/polity|governance|constitution|\blaw\b/i, Landmark],
+  [/history|culture|\bart\b/i, Globe],
+  [/geograph/i, Globe],
+  [/econom|financ|budget/i, BarChart3],
+  [/environment|ecolog|biodiversity/i, Leaf],
+  [/ethic/i, Scale],
+  [/current|news|affairs/i, Newspaper],
+  [/essay|writing/i, Pencil],
+  [/csat|aptitude|quant|math/i, Calculator],
+];
+const iconForTag = (label) =>
+  (TAG_ICONS.find(([re]) => re.test(label)) || [null, BookOpen])[1];
+
+const MentorPhoto = ({ mentor }) => {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="shrink-0 rounded-[1.6rem] bg-gradient-to-br from-violet-200 via-violet-100 to-indigo-200 p-1.5 shadow-lg shadow-violet-300/40 ring-1 ring-white/70">
+      <div className="h-24 w-24 overflow-hidden rounded-[1.2rem] bg-violet-50 sm:h-36 sm:w-36 xl:h-28 xl:w-28">
+        {mentor.photo && !failed ? (
+          <img
+            src={mentor.photo}
+            alt={mentor.name}
+            width={144}
+            height={144}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 ease-out motion-reduce:transition-none group-hover:scale-105"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet-500 to-indigo-600 text-3xl font-bold text-white"
+          >
+            {mentor.initials}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/** Top row of the identity column: students (left) and rating (top-right corner). */
+const TopMeta = ({ mentor }) => (
+  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+    {mentor.students > 0 && (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-2.5 py-1 text-xs ring-1 ring-violet-100">
+        <Users className="h-3.5 w-3.5 text-violet-600" aria-hidden="true" />
+        <span className="font-bold text-[#14123a]">
+          {compactCount(mentor.students)}
+        </span>
+        <span className="text-slate-500">Students</span>
+      </span>
+    )}
+
+    {mentor.hasRating ? (
+      <span
+        className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs ring-1 ring-amber-200/70"
+        aria-label={`Rated ${mentor.rating} out of 5 from ${mentor.reviewsCount} ${mentor.reviewsCount === 1 ? "review" : "reviews"}`}
+      >
+        <Star
+          className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+          aria-hidden="true"
+        />
+        <span className="text-sm font-bold text-[#14123a]">
+          {mentor.rating}
+        </span>
+        <span className="text-slate-500">
+          ({mentor.reviewsCount}
+          <span className="hidden sm:inline">
+            {" "}
+            {mentor.reviewsCount === 1 ? "review" : "reviews"}
+          </span>
+          )
+        </span>
+      </span>
+    ) : (
+      <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-500 ring-1 ring-slate-200">
+        <Star className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+        No ratings yet
+      </span>
+    )}
+  </div>
+);
+
+const ExpertiseTags = ({ categories }) => {
+  const [expanded, setExpanded] = useState(false);
+  if (!categories.length) return null;
+
+  const shown = expanded ? categories : categories.slice(0, VISIBLE_TAGS);
+  const hidden = categories.length - VISIBLE_TAGS;
+
+  return (
+    <ul
+      className="flex flex-wrap gap-1.5 sm:gap-2"
+      aria-label="Areas of expertise"
+    >
+      {shown.map((label) => {
+        const Icon = iconForTag(label);
+        return (
+          <li
+            key={label}
+            title={label}
+            className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1.5 text-[13px] font-semibold text-slate-800 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm ring-1 ring-violet-100 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-violet-100 hover:shadow-sm motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <Icon
+              className="h-4 w-4 shrink-0 text-violet-600"
+              aria-hidden="true"
+            />
+            <span className="truncate">{label}</span>
+          </li>
+        );
+      })}
+      {hidden > 0 && (
+        <li>
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className={`inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-indigo-700 sm:px-3.5 sm:py-2 sm:text-sm ring-1 ring-violet-200 transition-all duration-200 hover:bg-violet-50 hover:ring-violet-300 ${focusRing}`}
+          >
+            {expanded ? "Show less" : `+${hidden} more`}
+            <ChevronRight
+              className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${expanded ? "rotate-90" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
+        </li>
+      )}
+    </ul>
+  );
+};
+
+/** 2-line description (3 on small screens' narrow cards) with a smooth "Read more". */
+const Bio = ({ id, bio }) => {
+  const ref = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+  const [fullHeight, setFullHeight] = useState(0);
+
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 24;
+    setFullHeight(el.scrollHeight);
+    setOverflowing(el.scrollHeight > lineHeight * 3 + 1);
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [bio, measure]);
+
+  if (!bio) return null;
+
+  const collapsed = !open && overflowing;
+
+  return (
+    <div>
+      <div className="relative">
+        <p
+          ref={ref}
+          id={`bio-${id}`}
+          style={{
+            fontSize: 15,
+            lineHeight: 1.6,
+            maxHeight: open && fullHeight ? `${fullHeight}px` : "4.8em",
+          }}
+          className="overflow-hidden whitespace-pre-line break-words text-slate-600 transition-[max-height] duration-300 ease-in-out motion-reduce:transition-none"
+        >
+          {bio}
+        </p>
+        {collapsed && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent"
+          />
+        )}
+      </div>
+      {overflowing && (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={`bio-${id}`}
+          className={`mt-1.5 inline-flex items-center gap-1 rounded text-sm font-semibold text-indigo-700 hover:text-indigo-900 ${focusRing}`}
+        >
+          {open ? "Show less" : "Read more"}
+          <ChevronDown
+            className={`h-4 w-4 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+        </button>
+      )}
+    </div>
+  );
+};
+
+const InfoBlock = ({ icon: Icon, value, caption }) => (
+  <div className="flex min-w-0 flex-col items-center gap-2 px-2 text-center sm:flex-row sm:gap-3 sm:px-4 sm:text-left lg:flex-col lg:gap-2 lg:px-2 lg:text-center">
+    <span
+      aria-hidden="true"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-indigo-100 text-violet-700 shadow-sm shadow-violet-300/40 ring-1 ring-white transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none"
+    >
+      <Icon className="h-5 w-5" strokeWidth={1.9} />
+    </span>
+    <div className="w-full min-w-0 sm:w-auto sm:flex-1 lg:w-full lg:flex-none">
+      <p
+        title={value}
+        className="line-clamp-2 break-words text-[13px] font-bold leading-snug text-[#14123a] sm:text-[15px] lg:text-[13px]"
+      >
+        {value}
+      </p>
+      {caption && (
+        <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">{caption}</p>
+      )}
+    </div>
+  </div>
+);
+
+const Experience = ({ mentor }) => {
+  const blocks = [];
+
+  if (mentor.years > 0) {
+    blocks.push({
+      key: "years",
+      icon: Briefcase,
+      value: `${mentor.years}+ Years`,
+      caption: "of Experience",
+    });
+  }
+  if (mentor.credential) {
+    blocks.push({
+      key: "credential",
+      icon: GraduationCap,
+      value: mentor.credential.title,
+      caption:
+        mentor.credential.extra > 0
+          ? `${mentor.credential.caption} · +${mentor.credential.extra} more`
+          : mentor.credential.caption,
+    });
+  }
+  if (mentor.languages.length) {
+    blocks.push({
+      key: "languages",
+      icon: Languages,
+      value:
+        mentor.languages.length === 2
+          ? mentor.languages.join(" & ")
+          : mentor.languages.join(", "),
+      caption: "Languages",
+    });
+  }
+
+  if (!blocks.length) return null;
+
+  const cols =
+    blocks.length === 3
+      ? "grid-cols-3"
+      : blocks.length === 2
+        ? "grid-cols-2"
+        : "grid-cols-1";
+
+  // always a single horizontal row, separated by soft vertical dividers
+  return (
+    <div
+      className={`grid ${cols} divide-x divide-violet-200/60 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50/70 via-white to-indigo-50/70 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]`}
+    >
+      {blocks.map(({ key, ...block }) => (
+        <InfoBlock key={key} {...block} />
+      ))}
+    </div>
+  );
+};
+
+const Pricing = ({ mentor }) => {
+  const { fromPrice, fromMinutes, priceOptionCount } = mentor;
+  if (fromPrice == null) return null;
+  const showFrom = priceOptionCount !== 1;
+
+  return (
+    <div className="min-w-0">
+      {showFrom && (
+        <p className="text-xs font-medium text-slate-500">Starting at</p>
+      )}
+      <p className="flex flex-wrap items-baseline gap-x-1.5">
+        <span className="bg-gradient-to-r from-[#14123a] to-indigo-800 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent">
+          {rupees(fromPrice)}
+        </span>
+        {fromMinutes && (
+          <span className="text-base font-medium text-slate-500">
+            / {minutesLabel(fromMinutes)}
+          </span>
+        )}
+      </p>
+    </div>
+  );
+};
+
+const MentorCard = memo(({ mentor, onBook, onViewProfile, index = 0 }) => {
+  const [booking, setBooking] = useState(false);
+  const alive = useRef(true);
+  useEffect(
+    () => () => {
+      alive.current = false;
+    },
+    [],
+  );
+
+  const handleBook = async () => {
+    if (booking || !onBook) return;
+    const result = onBook(mentor);
+    // show the loading state only when the parent's handler is async
+    if (result && typeof result.then === "function") {
+      setBooking(true);
+      try {
+        await result;
+      } finally {
+        if (alive.current) setBooking(false);
+      }
+    }
+  };
+
+  const safeId = String(mentor.id).replace(/\s+/g, "-");
+  const titleId = `mentor-${safeId}-name`;
+
+  return (
+    <article
+      aria-labelledby={titleId}
+      style={{ animationDelay: `${(index % 6) * 70}ms` }}
+      className="mm-card-in group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(76,29,149,0.06),0_12px_32px_-16px_rgba(76,29,149,0.18)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_2px_6px_rgba(76,29,149,0.08),0_24px_48px_-18px_rgba(76,29,149,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-to-br from-violet-200/60 to-indigo-200/30 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
+      />
+      <div className="relative flex flex-1 flex-col gap-4 px-1 pt-1 sm:px-2">
+        {/* Top: photo + identity */}
+        <div className="flex items-start gap-3.5 sm:gap-5">
+          <MentorPhoto mentor={mentor} />
+          <div className="min-w-0 flex-1 space-y-2.5">
+            <TopMeta mentor={mentor} />
+            <div className="flex items-start gap-2">
+              <h3
+                id={titleId}
+                title={mentor.name}
+                className="min-w-0 break-words text-xl font-extrabold leading-tight tracking-tight text-[#14123a] sm:text-3xl xl:text-2xl"
+              >
+                {mentor.name}
+              </h3>
+              {mentor.verified && (
+                <span
+                  role="img"
+                  aria-label="Verified mentor"
+                  title="Verified mentor"
+                  className="mt-0.5 shrink-0"
+                >
+                  <BadgeCheck
+                    className="h-6 w-6 fill-blue-500 text-white sm:h-7 sm:w-7 xl:h-6 xl:w-6"
+                    aria-hidden="true"
+                  />
+                </span>
+              )}
+            </div>
+            {mentor.headline && (
+              <p
+                title={mentor.headline}
+                className="line-clamp-2 break-words text-sm font-medium leading-snug text-slate-600 sm:text-lg xl:text-base"
+              >
+                {mentor.headline}
+              </p>
+            )}
+            <ExpertiseTags categories={mentor.categories} />
+          </div>
+        </div>
+
+        <Bio id={safeId} bio={mentor.bio} />
+
+        {/* Middle: experience, credentials, languages */}
+        <div className="mt-auto">
+          <Experience mentor={mentor} />
+        </div>
+      </div>
+
+      {/* Bottom: pricing + actions */}
+      <div className="relative mt-4 flex flex-col gap-4 border-t border-slate-200/80 px-1 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-2 lg:flex-col lg:items-stretch lg:justify-start">
+        {mentor.fromPrice != null && (
+          <div className="relative">
+            <Pricing mentor={mentor} />
+          </div>
+        )}
+
+        <div
+          className={`relative flex w-full flex-row gap-2.5 lg:w-full ${mentor.fromPrice == null ? "" : "sm:w-auto sm:shrink-0"}`}
+        >
+          <button
+            type="button"
+            onClick={handleBook}
+            disabled={!onBook || booking}
+            aria-busy={booking}
+            className={`group/cta relative inline-flex min-h-[50px] min-w-0 flex-[1.35_1_0%] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-900 to-[#14123a] px-3 text-[15px] font-bold tracking-wide text-white sm:px-5 sm:text-base shadow-lg shadow-slate-900/25 transition-all duration-200 hover:from-indigo-800 hover:to-indigo-950 hover:shadow-xl hover:shadow-slate-900/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none motion-reduce:transition-none ${focusRing}`}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover/cta:translate-x-full motion-reduce:hidden"
+            />
+            <span className="relative z-10 inline-flex items-center gap-1.5 text-center leading-tight sm:gap-2">
+              {booking ? (
+                <Loader2
+                  className="h-4 w-4 animate-spin sm:h-5 sm:w-5"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Calendar
+                  className="hidden h-4 w-4 min-[380px]:block sm:h-5 sm:w-5"
+                  aria-hidden="true"
+                />
+              )}
+              Book a Session
+              {!booking && (
+                <ArrowRight
+                  className="hidden h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1 motion-reduce:transition-none sm:block"
+                  aria-hidden="true"
+                />
+              )}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onViewProfile?.(mentor)}
+            disabled={!onViewProfile}
+            className={`inline-flex min-h-[50px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-indigo-800 bg-white px-3 text-center text-[15px] font-bold leading-tight tracking-wide text-indigo-900 sm:gap-2 sm:px-5 sm:text-base transition-all duration-200 hover:bg-slate-50 hover:shadow-md hover:shadow-slate-300/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white motion-reduce:transition-none ${focusRing}`}
+          >
+            <Eye
+              className="hidden h-4 w-4 min-[380px]:block sm:h-5 sm:w-5"
+              aria-hidden="true"
+            />
+            View Profile
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+});
+MentorCard.displayName = "MentorCard";
+
+/* -------------------------------------------------------------------------- */
+/*  Section                                                                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Props
+ *   onBook(mentor)         existing booking handler (unchanged)
+ *   onViewProfile(mentor)  opens the mentor's public profile (same mentor object as onBook)
+ */
+const MeetMentors = ({ onBook, onViewProfile }) => {
   const [mentors, setMentors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
-    let isMounted = true;
+    const controller = new AbortController();
 
-    const loadMentors = async () => {
+    (async () => {
       try {
-        const response = await api.get("/mentors/public");
-
-        const items = Array.isArray(response?.data?.data)
-          ? response.data.data
-          : [];
-
-        if (isMounted) {
-          const approvedMentors = items.map(normalizeMentor);
-
-          setMentors(approvedMentors);
-          setVisibleCount(PAGE_SIZE);
-          setError("");
-        }
-      } catch (loadError) {
-        console.error("Failed to load approved mentors:", loadError);
-
-        if (isMounted) {
-          setMentors([]);
-          setError(
-            "New mentor profiles will appear here once they are approved by the admin team.",
-          );
-        }
+        const res = await api.get("/mentors/public", {
+          signal: controller.signal,
+        });
+        const items = Array.isArray(res?.data?.data) ? res.data.data : [];
+        setMentors(items.map(normalizeMentor));
+        setVisibleCount(PAGE_SIZE);
+        setError("");
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        console.error("Failed to load approved mentors:", err);
+        setMentors([]);
+        setError(
+          "New mentor profiles will appear here once they are approved by the admin team.",
+        );
       } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+        if (!controller.signal.aborted) setLoading(false);
       }
-    };
+    })();
 
-    loadMentors();
-
-    return () => {
-      isMounted = false;
-    };
+    return () => controller.abort();
   }, []);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-indigo-50 py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+      <style>{`
+        @keyframes mm-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        .mm-card-in { animation: mm-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @media (prefers-reduced-motion: reduce) { .mm-card-in { animation: none; } }
+      `}</style>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 right-20 animate-pulse delay-300">
           <Sparkles className="w-8 h-8 text-purple-300 opacity-30" />
@@ -120,8 +702,8 @@ const MeetMentors = () => {
         <div className="absolute bottom-20 left-16 animate-pulse delay-700">
           <Sparkles className="w-9 h-9 text-indigo-300 opacity-40" />
         </div>
-        <div className="absolute top-10 left-10 w-80 h-80 bg-gradient-to-br from-purple-200 to-indigo-200 rounded-full opacity-10 blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-indigo-100 to-purple-100 rounded-full opacity-20 blur-3xl"></div>
+        <div className="absolute top-10 left-10 w-80 h-80 bg-gradient-to-br from-purple-200 to-indigo-200 rounded-full opacity-10 blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-indigo-100 to-purple-100 rounded-full opacity-20 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -159,110 +741,15 @@ const MeetMentors = () => {
         )}
 
         {!loading && mentors.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-            {mentors.slice(0, visibleCount).map((mentor) => (
-              <div
+          <div className="mx-auto grid max-w-2xl grid-cols-1 items-stretch gap-6 lg:max-w-none lg:grid-cols-2 lg:gap-8 xl:grid-cols-3">
+            {mentors.slice(0, visibleCount).map((mentor, i) => (
+              <MentorCard
                 key={mentor.id}
-                className="group relative flex flex-col bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100 hover:border-purple-300 overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-
-                {mentor.topRated && (
-                  <div className="absolute top-4 left-4 z-10">
-                    <div className="flex items-center gap-1 bg-gradient-to-r from-amber-100 to-orange-100 text-amber-800 text-xs px-2 py-1 rounded-full border border-amber-200 shadow-sm">
-                      <TrendingUp className="w-3 h-3" />
-                      <span className="font-medium">Top Rated</span>
-                    </div>
-                  </div>
-                )}
-
-                <div className="absolute top-4 right-4 z-10">
-                  <div className="flex items-center gap-1.5 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-md">
-                    <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                    <span className="font-bold text-sm text-gray-800">
-                      {mentor.rating}
-                    </span>
-                    <span className="text-xs text-gray-500">
-                      ({mentor.reviewsCount} reviews)
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-center pt-10 pb-5 px-4">
-                  <div className="relative">
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-400 blur-md opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    {mentor.photo ? (
-                      <img
-                        src={mentor.photo}
-                        alt={mentor.name}
-                        className="relative w-28 h-28 rounded-full object-cover border-3 border-white shadow-lg ring-2 ring-purple-200 group-hover:ring-purple-400 transition-all"
-                      />
-                    ) : (
-                      <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-3 border-white bg-gradient-to-br from-purple-500 to-indigo-500 text-2xl font-bold text-white shadow-lg ring-2 ring-purple-200 group-hover:ring-purple-400 transition-all">
-                        {mentor.initials}
-                      </div>
-                    )}
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-center text-gray-800 group-hover:text-purple-700 transition-colors">
-                    {mentor.name}
-                  </h3>
-                  <div className="flex items-center gap-1.5 mt-1.5 text-sm text-gray-500 bg-gray-50/80 px-3 py-1 rounded-full">
-                    <Users className="w-4 h-4 text-purple-500" />
-                    <span className="font-medium">
-                      {mentor.studentsMentored} students mentored
-                    </span>
-                  </div>
-                </div>
-
-                <div className="px-6 flex-1">
-                  <div className="text-gray-600 text-sm space-y-2 border-t border-gray-100 pt-4">
-                    {mentor.lines.map((line, idx) => (
-                      <div
-                        key={`${mentor.id}-${idx}`}
-                        className="flex items-start gap-2"
-                      >
-                        <span className="text-purple-500 mt-0.5">✦</span>
-                        <span className="leading-relaxed">{line}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 mx-4 p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl flex flex-wrap justify-between items-center text-sm gap-2 shadow-inner">
-                  <div className="flex items-center gap-1.5 text-gray-700">
-                    <Clock className="w-4 h-4 text-purple-500" />
-                    <span className="font-medium">{mentor.duration}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-gray-700">
-                    {mentor.mode.includes("Video") ? (
-                      <Video className="w-4 h-4 text-purple-500" />
-                    ) : (
-                      <Phone className="w-4 h-4 text-purple-500" />
-                    )}
-                    <span className="font-medium">{mentor.mode}</span>
-                  </div>
-                  <div className="font-bold text-lg text-purple-700">
-                    {mentor.price}
-                  </div>
-                </div>
-
-                <div className="flex justify-center my-4">
-                  <div className="inline-flex items-center gap-1.5 bg-white shadow-sm px-4 py-1.5 rounded-full border border-purple-100 text-purple-700 text-xs font-semibold">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{mentor.experience}</span>
-                  </div>
-                </div>
-
-                <div className="p-5 pt-0 pb-6">
-                  <button
-                    className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 group-hover:shadow-purple-200/50"
-                    onClick={() => alert(`Booking session with ${mentor.name}`)}
-                  >
-                    <Calendar className="w-4 h-4" />
-                    Book a 1:1 Call
-                  </button>
-                </div>
-              </div>
+                index={i}
+                mentor={mentor}
+                onBook={onBook}
+                onViewProfile={onViewProfile}
+              />
             ))}
           </div>
         )}
@@ -270,8 +757,9 @@ const MeetMentors = () => {
         {!loading && visibleCount < mentors.length && (
           <div className="flex justify-center mt-10">
             <button
-              onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-              className="px-8 py-3 rounded-full font-semibold text-sm bg-white border border-purple-200 text-purple-700 shadow-md hover:shadow-xl hover:bg-purple-50 transition-all duration-300 hover:scale-[1.02] active:scale-95"
+              type="button"
+              onClick={() => setVisibleCount((p) => p + PAGE_SIZE)}
+              className="px-8 py-3 rounded-full font-semibold text-sm bg-white border border-purple-200 text-purple-700 shadow-md hover:shadow-xl hover:bg-purple-50 transition-all duration-300 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
             >
               Load More Mentors
             </button>
@@ -288,9 +776,9 @@ const MeetMentors = () => {
               mentors who will guide you to success
             </p>
             <div className="flex justify-center gap-3 mt-4">
-              <div className="w-2 h-2 rounded-full bg-purple-400"></div>
-              <div className="w-2 h-2 rounded-full bg-indigo-400"></div>
-              <div className="w-2 h-2 rounded-full bg-purple-400"></div>
+              <div className="w-2 h-2 rounded-full bg-purple-400" />
+              <div className="w-2 h-2 rounded-full bg-indigo-400" />
+              <div className="w-2 h-2 rounded-full bg-purple-400" />
             </div>
           </div>
         </div>
@@ -300,156 +788,3 @@ const MeetMentors = () => {
 };
 
 export default MeetMentors;
-
-//     ],
-//     experience: "3+ Years Experience",
-//   },
-//   {
-//     name: "Mr. Rohit Patel",
-//     photo: mentor3,
-//     lines: [
-//       "IIT Roorkee Alumunus",
-//       "CSE and IFoS Mains",
-//       "UPSC Strategy Mentor",
-
-//     ],
-//     experience: "5+ Years Experience",
-//   },
-//    {
-//     name: "Mr. Wazid Hussain",
-//     photo: mentor4,
-//     lines: [
-//       "IIT Roorkee Alumunus",
-//       "HPSC Mains",
-//       "Mentorship & Evaluation experience at Top UPSC coachings institutes",
-//       "Fitness trainer for Army personnel &  Cricket coach",
-//     ],
-//     experience: "2+ Years Experience",
-//   },
-//   {
-//     name: "Selected candidates and retired bureaucrats",
-//     photo: mentor5,
-//     lines: [
-//       "Real-world policy & governance insights",
-//       "Ethics mastery via case studies",
-
-//     ],
-//     experience: "Decades of Experience",
-//   },
-// ];
-
-// const MeetMentors = () => {
-//   return (
-//     <section
-//       className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-indigo-50
-//                  py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28
-//                  px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
-//     >
-//       {/* Decorative Background */}
-//       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-//         <div className="absolute top-16 right-20 animate-pulse delay-300">
-//           <Sparkles className="w-8 h-8 text-purple-300 opacity-40" />
-//         </div>
-//         <div className="absolute bottom-20 left-16 animate-pulse delay-700">
-//           <Sparkles className="w-9 h-9 text-indigo-300 opacity-50" />
-//         </div>
-//         <div className="absolute top-10 left-10 w-80 h-80 bg-gradient-to-br from-purple-200 to-indigo-200 rounded-full opacity-10 blur-2xl animate-pulse"></div>
-//       </div>
-
-//       {/* Content */}
-//       <div className="relative z-10 max-w-7xl mx-auto">
-//         {/* Header */}
-//         <div className="flex justify-center mb-6">
-//           <div
-//             className="inline-flex items-center gap-2
-//                        bg-gradient-to-r from-purple-100 to-indigo-100
-//                        px-6 py-3 rounded-full border border-purple-200
-//                        shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
-//           >
-//             <Star className="w-5 h-5 text-purple-600 fill-current" />
-//             <span className="text-base font-semibold text-purple-700">Expert Mentorship</span>
-//             <Star className="w-5 h-5 text-purple-600 fill-current" />
-//           </div>
-//         </div>
-
-//         <h2
-//           className="text-center text-4xl sm:text-5xl md:text-6xl font-bold
-//                      mb-16 bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-600
-//                      bg-clip-text text-transparent leading-tight tracking-tight"
-//         >
-//           Meet Your Mentors
-//         </h2>
-
-//         {/* Cards */}
-//         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
-//           {mentors.map((mentor, idx) => (
-//             <div
-//               key={idx}
-//               className="group relative flex flex-col justify-between items-center
-//                          bg-white rounded-3xl shadow-lg hover:shadow-2xl
-//                          p-8 md:p-10 text-center transition-all duration-500
-//                          hover:scale-105 hover:-translate-y-2 border border-gray-100 hover:border-purple-200
-//                          backdrop-blur-sm cursor-pointer min-h-[520px]"
-//             >
-//               {/* top-right icon */}
-//               <div className="absolute top-5 right-5 opacity-20 group-hover:opacity-40 transition-opacity duration-300">
-//                 <Award className="w-8 h-8 text-purple-400" />
-//               </div>
-
-//               {/* Fixed-height image area -> keeps name aligned across cards */}
-//               <div className="w-full flex items-center justify-center mb-4 h-40 md:h-44">
-//                 <img
-//                   src={mentor.photo}
-//                   alt={mentor.name}
-//                   className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover
-//                              border-2 border-purple-400 shadow-lg ring-2 ring-purple-100"
-//                 />
-//               </div>
-
-//               {/* content block (name + lines) */}
-//               <div className="w-full flex-1 flex flex-col justify-start items-stretch">
-//                 <h3 className="text-center font-bold text-2xl mb-4
-//                                bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
-//                   {mentor.name}
-//                 </h3>
-
-//                 <div className="text-gray-700 text-sm sm:text-base md:text-lg leading-relaxed text-left space-y-2 max-w-xs mx-auto">
-//                   {mentor.lines.map((line, i) => (
-//                     <p key={i} className="pl-5 relative">
-//                       <span className="absolute left-0 text-purple-600">–</span>
-//                       {line}
-//                     </p>
-//                   ))}
-//                 </div>
-//               </div>
-
-//               {/* experience badge stays at bottom */}
-//               <div className="mt-6 w-full flex justify-center">
-//                 <div className="inline-flex items-center gap-2
-//                                 bg-gradient-to-r from-purple-100 to-indigo-100
-//                                 px-4 py-2 rounded-full border border-purple-200
-//                                 shadow-sm group-hover:shadow-md transition-all duration-300">
-//                   <Sparkles className="w-4 h-4 text-purple-600" />
-//                   <span className="text-sm font-semibold text-purple-700">{mentor.experience}</span>
-//                 </div>
-//               </div>
-//             </div>
-//           ))}
-//         </div>
-
-//         {/* Footer */}
-//         <div className="text-center mt-16">
-//           <p className="text-gray-600 text-lg sm:text-xl md:text-2xl font-medium leading-relaxed max-w-2xl mx-auto">
-//             Learn from{" "}
-//             <span className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
-//               EXPERIENCED
-//             </span>{" "}
-//             mentors who will guide you to success
-//           </p>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default MeetMentors;

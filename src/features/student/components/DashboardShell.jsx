@@ -52,6 +52,7 @@ export const NAV = {
       label: "Availability & Slots",
       icon: CalendarCheck,
     },
+    { id: "mentor_profile", label: "Profile & Settings", icon: Settings },
     { id: "mentor_support", label: "Support & Help", icon: LifeBuoy },
   ],
 };
@@ -190,7 +191,8 @@ function ProfileMenu({ items, onSignOut }) {
   const { user, setActiveTab } = useApp();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
-  const hasProfile = items.some((i) => i.id === "profile");
+  const profileTab = items.find((i) => i.id === "profile" || i.id === "mentor_profile")?.id;
+  const hasProfile = Boolean(profileTab);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -211,7 +213,7 @@ function ProfileMenu({ items, onSignOut }) {
   }, [open]);
 
   const goProfile = () => {
-    setActiveTab("profile");
+    setActiveTab(profileTab);
     setOpen(false);
   };
 

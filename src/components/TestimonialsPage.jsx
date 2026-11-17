@@ -21,11 +21,12 @@ function Eyebrow({ children }) {
   );
 }
 
-function IconButton({ children, ...props }) {
+function IconButton({ children, className = "", ...props }) {
   return (
     <button
-      className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-indigo-600 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 active:scale-95 ${focusRing}`}
+      type="button"
       {...props}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-indigo-600 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 active:scale-95 ${focusRing} ${className}`}
     >
       {children}
     </button>
@@ -34,18 +35,12 @@ function IconButton({ children, ...props }) {
 
 // Backend contract (matches the admin portal's testimonials CRUD):
 // GET /cms/public/testimonials?page=1&limit=50
-// -> { success: true, data: [ { id, authorName, authorImg } ] }
+// -> { success: true, data: [ { id, authorName, authorImage } ] }
+// (authorImg / photoUrl are accepted too, in case the API uses either name.)
 const normalizeTestimonial = (item) => ({
   id: item.id,
   name: item.authorName || "",
-  select: {
-    id: true,
-    authorName: true,
-    authorTitle: true,
-    authorImage: true,
-    content: true,
-    rating: true,
-  },
+  photoUrl: item.authorImage || item.authorImg || item.photoUrl || "",
 });
 
 const TestimonialsPage = () => {
@@ -106,8 +101,20 @@ const TestimonialsPage = () => {
     Math.ceil(testimonials.length / cardsPerView),
   );
 
+  // Going from 1 to 3 per view shrinks totalSlides; start over instead of
+  // sliding to an index that no longer exists (blank slider).
+  useEffect(() => {
+    setCurrentIndex(0);
+  }, [cardsPerView]);
+
   useEffect(() => {
     if (testimonials.length === 0) return undefined;
+    if (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % totalSlides);
     }, 30000);
@@ -220,6 +227,7 @@ const TestimonialsPage = () => {
                 {Array.from({ length: totalSlides }).map((_, index) => (
                   <button
                     key={index}
+                    type="button"
                     onClick={() => setCurrentIndex(index)}
                     aria-label={`Go to slide ${index + 1}`}
                     aria-current={index === currentIndex ? "true" : undefined}

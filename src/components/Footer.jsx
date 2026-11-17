@@ -46,7 +46,8 @@ const Footer = () => {
               </h3>
             </Link>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-xs mx-auto md:mx-0">
-              Empowering UPSC aspirants with expert guidance and proven strategies for success.
+              Empowering UPSC aspirants with expert guidance and proven
+              strategies for success.
             </p>
           </div>
 
@@ -58,8 +59,8 @@ const Footer = () => {
             <div className="space-y-2 sm:space-y-3">
               {[
                 { to: "/mains-programs", text: "Our Programs" },
-                { to: "/coachings", text: "Coachings" },
-                { to: "/subjects", text: "Subjects" },
+                // { to: "/coachings", text: "Coachings" },
+                // { to: "/subjects", text: "Subjects" },
                 { to: "/mentors", text: "Meet Mentors" },
                 { to: "/testimonials", text: "Testimonials" },
                 { to: "/contactus", text: "Contact Us" },
@@ -68,7 +69,9 @@ const Footer = () => {
                 <Link
                   key={idx}
                   to={link.to}
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  onClick={() =>
+                    window.scrollTo({ top: 0, behavior: "smooth" })
+                  }
                   className="block text-gray-300 hover:text-purple-400 
                              text-sm sm:text-base font-medium
                              transition-all duration-300 hover:translate-x-1
