@@ -77,6 +77,10 @@ const timeAgo = (iso) => {
       });
 };
 
+// Only offer a "Retry" button when trying again can actually help
+// (network down / timeout / server error) — not for validation or conflict errors.
+const isRetryable = (err) => !err?.response || err.response.status >= 500;
+
 const apiMessage = (err) =>
   err?.response?.data?.error?.message ||
   err?.response?.data?.message ||
@@ -135,7 +139,8 @@ export const AppProvider = ({
   activeTab = "dashboard",
   onNavigate,
 }) => {
-  const authUser = getUser();
+  // H-03: Use lazy initializer so authUser reads current storage at mount, not module load time
+  const authUser = useState(() => getUser())[0];
 
   const [theme, setTheme] = useState(() =>
     read(THEME_KEY, "light") === "dark" ? "dark" : "light",
@@ -336,20 +341,32 @@ export const AppProvider = ({
     [],
   );
 
+  // type: success | error | warning | info | session_starting | task_reminder | streak
+  // options: persistent (stays until dismissed), silent (no chime),
+  //          action { label, onClick | tab }  (use it for Retry / View / Join)
   const addToast = useCallback(
     (toastData) => {
       const id = stamp("toast");
       const toast = { ...toastData, id, timestamp: "Just now" };
-      if (soundEnabled) {
+      if (soundEnabled && !toast.silent) {
         playNotificationChime(
           toast.type === "session_starting"
             ? "session"
             : toast.type === "ai_reply"
               ? "ai"
-              : "default",
+              : toast.type === "error"
+                ? "error"
+                : "default",
         );
       }
-      setToasts((list) => [toast, ...list.slice(0, 4)]); // at most 5 on screen
+      // An identical toast (same title + message) replaces the old one instead of
+      // stacking, e.g. repeated failures while the connection is down.
+      setToasts((list) => [
+        toast,
+        ...list
+          .filter((t) => !(t.title === toast.title && (t.message || "") === (toast.message || "")))
+          .slice(0, 4), // at most 5 on screen
+      ]);
       return id;
     },
     [soundEnabled],
@@ -481,10 +498,9 @@ export const AppProvider = ({
   const setUser = useCallback(
     (updater) => {
       const next = typeof updater === "function" ? updater(user) : updater;
-      // eslint-disable-next-line no-unused-vars
-      const {
-        id,
-        email,
+            const {
+        id: _id,
+        email: _email,
         role: _role,
         currentStreak: _cs,
         bestStreak: _bs,
@@ -551,12 +567,13 @@ export const AppProvider = ({
   // Every mutation talks to the API. Updates are applied optimistically and
   // rolled back (with a toast) if the server rejects them.
   const fail = useCallback(
-    (err, what) =>
+    (err, what, retry) =>
       addToast({
         title: `Could not ${what}`,
         message: apiMessage(err),
         type: "error",
-        duration: 5000,
+        duration: retry && isRetryable(err) ? 8000 : 5000,
+        action: retry && isRetryable(err) ? { label: "Retry", onClick: retry } : undefined,
       }),
     [addToast],
   );
@@ -851,7 +868,10 @@ export const AppProvider = ({
           title: `Could not ${what}`,
           message: apiMessage(err),
           type: "error",
-          duration: 5000,
+          duration: isRetryable(err) ? 8000 : 5000,
+          action: isRetryable(err)
+            ? { label: "Retry", onClick: () => runBooking(fn, what, success) }
+            : undefined,
         });
         loadBookings(); // the booking may have changed under us
         return false;
@@ -961,8 +981,14 @@ export const AppProvider = ({
 
   // --- paid session actions ------------------------------------------------
   const errToast = useCallback(
-    (err, what) =>
-      addToast({ title: `Could not ${what}`, message: apiMessage(err), type: "error", duration: 6000 }),
+    (err, what, retry) =>
+      addToast({
+        title: `Could not ${what}`,
+        message: apiMessage(err),
+        type: "error",
+        duration: retry && isRetryable(err) ? 8000 : 6000,
+        action: retry && isRetryable(err) ? { label: "Retry", onClick: retry } : undefined,
+      }),
     [addToast],
   );
 
@@ -1009,7 +1035,13 @@ export const AppProvider = ({
       });
       if (result.status === "dismissed") return "dismissed";
       if (result.status === "failed") {
-        addToast({ title: "Payment failed", message: result.error, type: "error", duration: 6000 });
+        // Persistent: the student must not miss a payment problem.
+        addToast({
+          title: "Payment failed",
+          message: result.error || "Your payment could not be completed. You can try again.",
+          type: "error",
+          persistent: true,
+        });
         return "failed";
       }
       try {
@@ -1019,19 +1051,26 @@ export const AppProvider = ({
           razorpayOrderId: result.response.razorpay_order_id,
           razorpaySignature: result.response.razorpay_signature,
         });
-      } catch (err) {
+      } catch {
         // The webhook may still confirm it; reload and tell the student what to expect.
         addToast({
+          // This is "wait a moment", not a failure, so it is a warning (it was red "error").
           title: "Confirming your payment",
           message: "We could not confirm it instantly. Your session will appear here shortly; if money was deducted it is refunded automatically if the booking fails.",
-          type: "error",
-          duration: 8000,
+          type: "warning",
+          persistent: true,
         });
         loadSessions();
         return "failed";
       }
       await loadSessions();
-      addToast({ title: "Session confirmed", message: "Your payment was received.", type: "success", duration: 4000 });
+      addToast({
+        title: "Session confirmed",
+        message: "Your payment was received.",
+        type: "success",
+        duration: 5000,
+        action: { label: "View session", tab: "mentorship" },
+      });
       return "paid";
     },
     [user.name, user.email, user.phone, addToast, errToast, loadSessions],
@@ -1046,7 +1085,7 @@ export const AppProvider = ({
         if (success) addToast({ title: success, message: "", type: "success", duration: 2500 });
         return true;
       } catch (err) {
-        errToast(err, what);
+        errToast(err, what, () => runSession(fn, what, success));
         loadSessions();
         return false;
       }
@@ -1140,9 +1179,9 @@ export const AppProvider = ({
   const triggerSessionAlert = useCallback(
     (info) => {
       const booking =
-        bookings.find(
+        sessions.find(
           (b) => b.status === "confirmed" || b.status === "accepted",
-        ) || bookings[0];
+        ) || sessions[0] || bookings[0];
       const mentorName =
         info?.mentorName || booking?.mentorName || "Faculty Mentor";
       const slot = info?.timeSlot || booking?.timeSlot || "14:00 - 14:45";
@@ -1160,7 +1199,7 @@ export const AppProvider = ({
         title: "Study Session Starting Soon!",
         message: `Your 1-on-1 session with ${mentorName} on "${topic}" starts in 10 minutes.`,
         type: "session_starting",
-        duration: 8000,
+        persistent: true, // time-critical: stays until the student joins or dismisses it
         metadata: {
           mentorName,
           mentorAvatar,

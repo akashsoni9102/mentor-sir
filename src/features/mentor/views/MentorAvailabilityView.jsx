@@ -3,6 +3,8 @@ import { Clock, Trash2, CheckCircle2, Video, IndianRupee, Loader2, AlertTriangle
 import { sessionsApi, googleApi } from '../../../services/api/bookings';
 import { useApp } from '../../student/context/AppContext';
 import { motion } from 'motion/react';
+import { notify } from '../../../shared/notify';
+import { FieldError, FormAlert } from '../../../shared/FieldError';
 const DURATIONS = [30, 45, 60, 90];
 const apiErr = (err, fallback) => err?.response?.data?.error?.message || fallback;
 
@@ -21,7 +23,8 @@ const GoogleCard = () => {
       addToast({
         title: result === 'connected' ? 'Google account connected' : 'Google was not connected',
         message: result === 'connected' ? 'Meet links will be created for your paid sessions.' : result === 'denied' ? 'You declined access.' : 'Something went wrong. Please try again.',
-        type: result === 'connected' ? 'success' : 'error',
+        // Declining is the user's own choice, so it is a warning, not a red error.
+        type: result === 'connected' ? 'success' : result === 'denied' ? 'warning' : 'error',
         duration: 5000
       });
       window.history.replaceState({}, '', window.location.pathname);
@@ -33,17 +36,29 @@ const GoogleCard = () => {
     setBusy(true);
     try {
       const url = await googleApi.connectUrl();
-      if (url) window.location.assign(url);
+      if (url) {
+        window.location.assign(url);
+      } else {
+        setBusy(false);
+        addToast({ title: 'Connection failed', message: 'No authorization URL returned.', type: 'error' });
+      }
     } catch (err) {
       addToast({ title: 'Could not start Google sign-in', message: apiErr(err, 'Please try again.'), type: 'error', duration: 5000 });
       setBusy(false);
     }
   };
   const disconnect = async () => {
-    if (!window.confirm('Disconnect Google? Students will not be able to book you until you reconnect.')) return;
+    const confirmed = await notify.confirm({
+      title: 'Disconnect Google?',
+      text: 'Students will not be able to book you until you reconnect.',
+      confirmText: 'Yes, disconnect',
+      danger: true
+    });
+    if (!confirmed) return;
     setBusy(true);
     try {
       await googleApi.disconnect();
+      addToast({ title: 'Google disconnected', message: 'Meet integration disabled.', type: 'success', duration: 4000 });
       await load();
     } catch (err) {
       addToast({ title: 'Could not disconnect', message: apiErr(err, 'Please try again.'), type: 'error', duration: 5000 });
@@ -88,6 +103,9 @@ const PricingCard = () => {
   const { addToast } = useApp();
   const [rows, setRows] = useState(null);
   const [saving, setSaving] = useState(false);
+  // `formError`: nothing switched on. `rowErrors`: a switched-on length with no price.
+  const [formError, setFormError] = useState('');
+  const [rowErrors, setRowErrors] = useState({});
 
   useEffect(() => {
     sessionsApi
@@ -103,22 +121,30 @@ const PricingCard = () => {
       .catch(() => setRows(DURATIONS.map(d => ({ durationMinutes: d, price: '', isActive: false }))));
   }, []);
 
-  const update = (d, patch) => setRows(list => list.map(r => (r.durationMinutes === d ? { ...r, ...patch } : r)));
+  const update = (d, patch) => {
+    setRows(list => list.map(r => (r.durationMinutes === d ? { ...r, ...patch } : r)));
+    setRowErrors(prev => (prev[d] ? { ...prev, [d]: undefined } : prev));
+    setFormError('');
+  };
 
   const save = async e => {
     e.preventDefault();
     const active = rows.filter(r => r.isActive);
+    setFormError('');
+    setRowErrors({});
     if (active.length === 0) {
-      addToast({ title: 'Offer at least one length', message: 'Switch on a session length and set its price.', type: 'error', duration: 4000 });
+      setFormError('Switch on at least one session length and set its price.');
       return;
     }
-    if (active.some(r => !(Number(r.price) > 0))) {
-      addToast({ title: 'Price missing', message: 'Enter a price above ₹0 for every length you offer.', type: 'error', duration: 4000 });
+    const missing = active.filter(r => !(Number(r.price) > 0));
+    if (missing.length) {
+      setRowErrors(Object.fromEntries(missing.map(r => [r.durationMinutes, 'Enter a price above ₹0.'])));
+      document.getElementById(`price-${missing[0].durationMinutes}`)?.focus();
       return;
     }
     setSaving(true);
     try {
-      await sessionsApi.saveMyPricing(active.map(r => ({ durationMinutes: r.durationMinutes, price: Number(r.price), isActive: true })));
+      await sessionsApi.saveMyPricing(rows.map(r => ({ durationMinutes: r.durationMinutes, price: Number(r.price) || 0, isActive: !!r.isActive })));
       addToast({ title: 'Prices saved', message: 'Students will see your updated prices.', type: 'success', duration: 3000 });
     } catch (err) {
       addToast({ title: 'Could not save prices', message: apiErr(err, 'Please try again.'), type: 'error', duration: 5000 });
@@ -139,14 +165,18 @@ const PricingCard = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {rows.map(r => (
-            <div key={r.durationMinutes} className={`p-3.5 rounded-2xl border flex items-center gap-3 ${r.isActive ? 'border-purple-400 bg-purple-50/70 dark:bg-purple-950/30' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40'}`}>
+            <div key={r.durationMinutes}>
+            <div className={`p-3.5 rounded-2xl border flex items-center gap-3 ${rowErrors[r.durationMinutes] ? 'border-rose-400' : r.isActive ? 'border-purple-400 bg-purple-50/70 dark:bg-purple-950/30' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40'}`}>
               <input type="checkbox" checked={r.isActive} onChange={e => update(r.durationMinutes, { isActive: e.target.checked })} className="w-4 h-4 accent-purple-600" aria-label={`Offer ${r.durationMinutes} minutes`} />
               <span className="text-xs font-bold text-slate-900 dark:text-white w-16">{r.durationMinutes} min</span>
               <span className="text-xs font-bold text-purple-600 dark:text-purple-400">₹</span>
               <input
+                id={`price-${r.durationMinutes}`}
                 type="number"
                 min="1"
                 step="1"
+                aria-invalid={rowErrors[r.durationMinutes] ? true : undefined}
+                aria-describedby={rowErrors[r.durationMinutes] ? `price-${r.durationMinutes}-error` : undefined}
                 disabled={!r.isActive}
                 value={r.price}
                 onChange={e => update(r.durationMinutes, { price: e.target.value })}
@@ -154,9 +184,12 @@ const PricingCard = () => {
                 className="w-full bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-purple-500 disabled:opacity-50 font-bold"
               />
             </div>
+            <FieldError id={`price-${r.durationMinutes}-error`} message={rowErrors[r.durationMinutes]} />
+            </div>
           ))}
         </div>
       )}
+      <FormAlert message={formError} />
       <div className="flex justify-end">
         <button type="submit" disabled={saving || !rows} className="disabled:opacity-60 px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md shadow-purple-600/30">
           {saving ? 'Saving…' : 'Save Prices'}
@@ -168,22 +201,31 @@ const PricingCard = () => {
 
 const AvailabilityForm = () => {
   const { myAvailability, saveMentorAvailability, addToast } = useApp();
-  const [days, setDays] = useState(myAvailability.availableDays);
-  const [slots, setSlots] = useState(myAvailability.availableSlots);
+  const [days, setDays] = useState(myAvailability.availableDays || []);
+  const [slots, setSlots] = useState(myAvailability.availableSlots || []);
   const [newSlot, setNewSlot] = useState('');
-  const [hourlyRate] = useState(myAvailability.hourlyRate);
+  const [slotError, setSlotError] = useState('');
+  const [hourlyRate, _setHourlyRate] = useState(myAvailability.hourlyRate ?? '');
   const [savedSuccess, setSavedSuccess] = useState(false);
   const allDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const toggleDay = d => {
     setDays(prev => (prev.includes(d) ? prev.filter(item => item !== d) : [...prev, d]));
   };
   const handleAddSlot = () => {
-    if (!newSlot.trim() || slots.includes(newSlot.trim())) return;
-    if (!/^\d{2}:\d{2}\s*-\s*\d{2}:\d{2}$/.test(newSlot.trim())) {
-      addToast({ title: 'Invalid time window', message: 'Use the format HH:MM - HH:MM, e.g. 18:30 - 19:15.', type: 'error', duration: 4000 });
+    const trimmed = newSlot.trim();
+    if (!trimmed) return;
+    // M-15: Provide explicit feedback on duplicate slot
+    if (slots.includes(trimmed)) {
+      setSlotError('This time window is already in your schedule.');
       return;
     }
-    setSlots(prev => [...prev, newSlot.trim()]);
+    // M-07: Strict regex — validate real hours (00-23) and minutes (00-59)
+    if (!/^([01]\d|2[0-3]):[0-5]\d\s*-\s*([01]\d|2[0-3]):[0-5]\d$/.test(trimmed)) {
+      setSlotError('Use the format HH:MM - HH:MM, e.g. 18:30 - 19:15.');
+      return;
+    }
+    setSlotError('');
+    setSlots(prev => [...prev, trimmed]);
     setNewSlot('');
   };
   const handleRemoveSlot = s => {
@@ -280,8 +322,21 @@ const AvailabilityForm = () => {
             <input
               type="text"
               placeholder="e.g. 18:30 - 19:15"
+              id="new-slot"
               value={newSlot}
-              onChange={e => setNewSlot(e.target.value)}
+              onChange={e => {
+                setNewSlot(e.target.value);
+                if (slotError) setSlotError('');
+              }}
+              onKeyDown={e => {
+                // Enter adds the slot instead of submitting the whole form.
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleAddSlot();
+                }
+              }}
+              aria-invalid={slotError ? true : undefined}
+              aria-describedby={slotError ? 'new-slot-error' : undefined}
               className="flex-1 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-purple-500"
             />
             <button
@@ -292,6 +347,7 @@ const AvailabilityForm = () => {
               + Add Slot
             </button>
           </div>
+          <FieldError id="new-slot-error" message={slotError} />
         </div>
 
         <div className="flex items-center justify-between pt-4 border-t border-slate-200/80 dark:border-purple-500/15">

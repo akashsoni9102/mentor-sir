@@ -2,21 +2,26 @@ import React, { useState, useRef } from 'react';
 import { Shield, RotateCcw, CheckCircle2, HardDrive, Camera, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { motion } from 'motion/react';
+import { notify } from '../../../shared/notify';
+import { FieldError } from '../../../shared/FieldError';
 export const ProfileSettingsView = () => {
-  const { user, setUser, resetAllDataToDefault, addNotification, addToast, uploadPhoto } = useApp();
+  const { user, setUser, resetAllDataToDefault, addNotification, uploadPhoto } = useApp();
   const fileInputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
+  const [photoError, setPhotoError] = useState('');
   const MAX_PHOTO_BYTES = 4 * 1024 * 1024; // stays under the hosting body limit
   const handlePhotoChosen = async e => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    // File problems show right under the photo (inline), not as a toast.
+    setPhotoError('');
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      addToast({ title: 'Unsupported file', message: 'Please choose a JPG, PNG or WebP image.', type: 'error', duration: 4000 });
+      setPhotoError('Please choose a JPG, PNG or WebP image.');
       return;
     }
     if (file.size > MAX_PHOTO_BYTES) {
-      addToast({ title: 'Image too large', message: 'Please choose an image under 4 MB.', type: 'error', duration: 4000 });
+      setPhotoError('Please choose an image under 4 MB.');
       return;
     }
     setUploading(true);
@@ -110,6 +115,7 @@ export const ProfileSettingsView = () => {
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={handlePhotoChosen}
+              aria-describedby={photoError ? 'photo-error' : undefined}
               className="hidden"
             />
           </div>
@@ -119,6 +125,7 @@ export const ProfileSettingsView = () => {
             <span className="text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-500/15 px-2.5 py-0.5 rounded-full mt-1.5 inline-block border border-purple-200 dark:border-purple-500/25">
               Role: Aspirant
             </span>
+            <FieldError id="photo-error" message={photoError} />
           </div>
         </div>
 
@@ -223,10 +230,14 @@ export const ProfileSettingsView = () => {
         <div className="flex items-center justify-between pt-4 border-t border-slate-200/80 dark:border-purple-500/15">
           <button
             type="button"
-            onClick={() => {
-              if (window.confirm('Reset your planner, journal and syllabus progress on this device? This cannot be undone.')) {
-                resetAllDataToDefault();
-              }
+            onClick={async () => {
+              const ok = await notify.confirm({
+                title: 'Reset your planner data?',
+                text: 'Your planner, journal and syllabus progress will be deleted. This cannot be undone.',
+                confirmText: 'Yes, reset it',
+                danger: true
+              });
+              if (ok) resetAllDataToDefault();
             }}
             className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 flex items-center gap-1 transition-colors"
           >

@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { RotateCcw, Search, Plus } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { SyllabusProgressTracker } from '../components/SyllabusProgressTracker';
 export const SyllabusView = () => {
-  const { syllabus, updateTopicStatus, updateTopicNotes, addCustomTopic, resources, overallSyllabusProgress } =
+  const { syllabus, updateTopicStatus, updateTopicNotes, addCustomTopic, resources, _overallSyllabusProgress } =
     useApp();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,7 +35,7 @@ export const SyllabusView = () => {
       searchQuery &&
       !t.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
       !t.subject.toLowerCase().includes(searchQuery.toLowerCase()) &&
-      !t.subtopics.some(s => s.toLowerCase().includes(searchQuery.toLowerCase()))
+      !(t.subtopics ?? []).some(s => s.toLowerCase().includes(searchQuery.toLowerCase()))
     ) {
       return false;
     }
@@ -175,9 +175,9 @@ export const SyllabusView = () => {
 
                 {/* Subtopics bullet checklist */}
                 <div className="space-y-1.5 mb-3 bg-slate-50 dark:bg-slate-900/40 p-3 rounded-xl border border-slate-200 dark:border-slate-800/80">
-                  {topic.subtopics.map((sub, idx) => (
+                  {(topic.subtopics ?? []).map((sub, idx) => (
                     <div key={idx} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                      <span className="text-purple-600 dark:text-purple-400 text-xs mt-0.5">•</span>
+                      <span className="text-purple-600 dark:text-purple-400 text-xs mt-0.5">â€¢</span>
                       <span className="leading-tight">{sub}</span>
                     </div>
                   ))}
@@ -379,3 +379,4 @@ export const SyllabusView = () => {
     </div>
   );
 };
+

@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BadgeCheck, Camera, Eye, EyeOff, Loader2, Lock, Mail, Globe2, Trash2, Pencil, Plus, X, AlertTriangle } from 'lucide-react';
 import { motion } from 'motion/react';
+import { notify } from '../../../shared/notify';
+import { FieldError } from '../../../shared/FieldError';
 import { useApp } from '../../student/context/AppContext';
 import { mentorProfileApi, offeringsApi, apiErrorMessage } from '../../../services/api/mentorProfile';
 import { getUser, completeAuthSession } from '../../auth/auth.utils';
@@ -304,8 +306,8 @@ const OfferingsCard = () => {
                   {o.status !== 'ARCHIVED' && <button type="button" disabled={busy} onClick={() => setEditor(o)} className={btnGhost}><Pencil className="w-3.5 h-3.5" /> Edit</button>}
                   {(o.status === 'DRAFT' || o.status === 'PAUSED') && <button type="button" disabled={busy} onClick={() => act(o, offeringsApi.publish, 'Published')} className={btnPrimary}>Publish</button>}
                   {o.status === 'PUBLISHED' && <button type="button" disabled={busy} onClick={() => act(o, offeringsApi.pause, 'Paused')} className={btnGhost}>Pause</button>}
-                  {(o.status === 'PUBLISHED' || o.status === 'PAUSED') && <button type="button" disabled={busy} onClick={() => window.confirm('Archive this offering? This cannot be undone.') && act(o, offeringsApi.archive, 'Archived')} className={btnGhost}>Archive</button>}
-                  {o.status === 'DRAFT' && <button type="button" disabled={busy} onClick={() => window.confirm('Delete this draft?') && act(o, offeringsApi.remove, 'Deleted')} className="px-3 py-2.5 text-xs font-bold text-rose-600 dark:text-rose-400" aria-label="Delete draft"><Trash2 className="w-4 h-4" /></button>}
+                  {(o.status === 'PUBLISHED' || o.status === 'PAUSED') && <button type="button" disabled={busy} onClick={async () => (await notify.confirm({ title: 'Archive this offering?', text: 'This cannot be undone.', confirmText: 'Yes, archive', danger: true })) && act(o, offeringsApi.archive, 'Archived')} className={btnGhost}>Archive</button>}
+                  {o.status === 'DRAFT' && <button type="button" disabled={busy} onClick={async () => (await notify.confirm({ title: 'Delete this draft?', text: 'This cannot be undone.', confirmText: 'Yes, delete', danger: true })) && act(o, offeringsApi.remove, 'Deleted')} className="px-3 py-2.5 text-xs font-bold text-rose-600 dark:text-rose-400" aria-label="Delete draft"><Trash2 className="w-4 h-4" /></button>}
                 </div>
               </li>
             );
@@ -331,6 +333,7 @@ export const MentorProfileSettingsView = () => {
   const [savingCats, setSavingCats] = useState(false);
   const [photo, setPhoto] = useState('');
   const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoError, setPhotoError] = useState('');
   const [preview, setPreview] = useState({ open: false, loading: false, data: null, error: '' });
   const fileRef = useRef(null);
 
@@ -401,9 +404,11 @@ export const MentorProfileSettingsView = () => {
     const patch = {};
     if (form.firstName !== base.firstName) patch.firstName = form.firstName.trim();
     if (form.lastName !== base.lastName) patch.lastName = form.lastName.trim();
-    if (form.phone !== base.phone && form.phone.trim()) patch.phone = form.phone.trim();
+    // H-11 FIX: Allow clearing phone (send null explicitly when emptied)
+if (form.phone !== base.phone) patch.phone = form.phone.trim() || null;
     ['bio', 'designation', 'organization', 'qualification'].forEach(k => { if (form[k] !== base[k]) patch[k] = form[k].trim(); });
-    if (form.yearsOfExperience !== base.yearsOfExperience && form.yearsOfExperience !== '') patch.yearsOfExperience = Number(form.yearsOfExperience);
+    // H-11 FIX: Allow clearing experience (send null explicitly when emptied)
+if (form.yearsOfExperience !== base.yearsOfExperience) patch.yearsOfExperience = form.yearsOfExperience === '' ? null : Number(form.yearsOfExperience);
     if (form.languages !== base.languages) patch.languages = form.languages.split(',').map(x => x.trim()).filter(Boolean).slice(0, 20);
     if (!Object.keys(patch).length) return;
     setSaving(true);
@@ -435,8 +440,10 @@ export const MentorProfileSettingsView = () => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return addToast({ title: 'Unsupported file', message: 'Please choose a JPG, PNG or WebP image.', type: 'error', duration: 4000 });
-    if (file.size > MAX_PHOTO_BYTES) return addToast({ title: 'Image too large', message: 'Please choose an image under 4 MB.', type: 'error', duration: 4000 });
+    // File problems show right under the photo controls (inline), not as a toast.
+    setPhotoError('');
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return setPhotoError('Please choose a JPG, PNG or WebP image.');
+    if (file.size > MAX_PHOTO_BYTES) return setPhotoError('Please choose an image under 4 MB.');
     const local = URL.createObjectURL(file); // instant preview while it uploads
     setPhoto(local);
     setPhotoBusy(true);
@@ -448,7 +455,8 @@ export const MentorProfileSettingsView = () => {
   };
 
   const removePhoto = async () => {
-    if (!window.confirm('Remove your profile photo?')) return;
+    const ok = await notify.confirm({ title: 'Remove your profile photo?', text: 'A generated avatar will be shown instead.', confirmText: 'Yes, remove it', danger: true });
+    if (!ok) return;
     setPhotoBusy(true);
     try {
       await mentorProfileApi.removePhoto();
@@ -506,7 +514,8 @@ export const MentorProfileSettingsView = () => {
               {photo && <button type="button" disabled={photoBusy} onClick={removePhoto} className="px-3 py-2.5 text-xs font-bold text-rose-600 dark:text-rose-400">Remove</button>}
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">JPG, PNG or WebP, under 4 MB. Your photo is public.</p>
-            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={onPhoto} className="hidden" />
+            <FieldError id="mentor-photo-error" message={photoError} />
+            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={onPhoto} aria-describedby={photoError ? 'mentor-photo-error' : undefined} className="hidden" />
           </div>
         </div>
 
@@ -544,7 +553,7 @@ export const MentorProfileSettingsView = () => {
         <div className="sticky bottom-2 z-20 glass-panel rounded-2xl p-3 border border-purple-300 dark:border-purple-500/40 shadow-xl flex items-center justify-between gap-3 flex-wrap">
           <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">You have unsaved changes{catsDirty ? ' (areas of mentorship are saved separately)' : ''}.</p>
           <div className="flex gap-2">
-            {dirty && <button type="button" onClick={() => { setForm(toForm(settings)); setErrors({}); }} className={btnGhost}><X className="w-4 h-4" /> Discard</button>}
+            {dirty && <button type="button" onClick={() => { setForm(toForm(settings)); if (typeof savedCats !== "undefined") setCats(savedCats); setErrors({}); }} className={btnGhost}><X className="w-4 h-4" /> Discard</button>}
             {dirty && <button type="submit" disabled={saving} className={btnPrimary}>{saving && <Loader2 className="w-4 h-4 animate-spin" />} Save changes</button>}
           </div>
         </div>

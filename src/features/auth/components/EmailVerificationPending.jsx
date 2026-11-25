@@ -1,20 +1,33 @@
-import React, { useState } from "react";
-import Swal from "sweetalert2";
+import React, { useEffect, useState } from "react";
 import { Mail, Loader2, ArrowRight } from "lucide-react";
 import { resendVerification, extractErrorMessage } from "../services/auth.service";
+import { notify } from "../../../shared/notify";
+import { FormAlert } from "../../../shared/FieldError";
+
+const RESEND_COOLDOWN_SECONDS = 30;
 
 const EmailVerificationPending = ({ email, onCancel }) => {
   const [loading, setLoading] = useState(false);
-  const [resent, setResent] = useState(false);
+  const [error, setError] = useState("");
+  // After a resend the button waits 30s instead of being locked forever, so a
+  // lost email can be requested again without reloading the page.
+  const [cooldown, setCooldown] = useState(0);
+
+  useEffect(() => {
+    if (cooldown <= 0) return undefined;
+    const timer = setTimeout(() => setCooldown((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
 
   const handleResend = async () => {
+    setError("");
     setLoading(true);
     try {
       await resendVerification({ email });
-      setResent(true);
-      Swal.fire("Email Sent", "Verification email sent. Please check your email.", "success");
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+      notify.success("Verification email sent", `Check ${email} (and your spam folder).`);
     } catch (err) {
-      Swal.fire("Error", extractErrorMessage(err), "error");
+      setError(extractErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -42,6 +55,8 @@ const EmailVerificationPending = ({ email, onCancel }) => {
           </p>
         </div>
 
+        <FormAlert message={error} />
+
         <div className="space-y-3">
           <button
             type="button"
@@ -53,11 +68,11 @@ const EmailVerificationPending = ({ email, onCancel }) => {
           <button
             type="button"
             onClick={handleResend}
-            disabled={loading || resent}
+            disabled={loading || cooldown > 0}
             className="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-xl hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 transition"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-            {resent ? "Verification email resent" : "Resend verification email"}
+            {cooldown > 0 ? `Resend available in ${cooldown}s` : "Resend verification email"}
           </button>
         </div>
 

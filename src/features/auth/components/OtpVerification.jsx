@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import Swal from "sweetalert2";
+import { notify } from "../../../shared/notify";
+import { FormAlert } from "../../../shared/FieldError";
 import { Mail, Loader2 } from "lucide-react";
 import { verifyEmail, resendVerification, extractErrorMessage } from "../services/auth.service";
 import { completeAuthSession } from "../auth.utils";
@@ -13,7 +14,7 @@ const OtpVerification = ({ email, onVerify, setCurrentUser, onCancel }) => {
   const handleVerify = async (e) => {
     e?.preventDefault();
     if (!token.trim() || token.trim().length < 32) {
-      Swal.fire("Invalid token", "Paste the verification token from your email.", "warning");
+      setError("That token looks too short. Paste the full verification token from your email.");
       return;
     }
 
@@ -44,6 +45,7 @@ const OtpVerification = ({ email, onVerify, setCurrentUser, onCancel }) => {
     try {
       await resendVerification({ email });
       setResent(true);
+      notify.success("Verification email sent", `Check ${email} (and your spam folder).`);
     } catch (err) {
       setError(extractErrorMessage(err));
     }
@@ -59,7 +61,7 @@ const OtpVerification = ({ email, onVerify, setCurrentUser, onCancel }) => {
         <p className="text-purple-100 text-sm mt-1">OTP sent to {email}</p>
       </div>
 
-      <form onSubmit={handleVerify} className="p-6 space-y-4">
+      <form onSubmit={handleVerify} className="p-6 space-y-4" noValidate>
         <div>
           <label htmlFor="verification-token" className="block text-sm font-medium text-gray-700 mb-2">
             Verification token
@@ -69,7 +71,12 @@ const OtpVerification = ({ email, onVerify, setCurrentUser, onCancel }) => {
             type="text"
             placeholder="Paste the token from your verification email"
             value={token}
-            onChange={(e) => setToken(e.target.value)}
+            onChange={(e) => {
+              setToken(e.target.value);
+              if (error) setError("");
+            }}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "verification-token-error" : undefined}
             className="w-full p-4 border-2 border-purple-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none"
             autoFocus
             required
@@ -94,7 +101,7 @@ const OtpVerification = ({ email, onVerify, setCurrentUser, onCancel }) => {
             Cancel
           </button>
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        <div id="verification-token-error"><FormAlert message={error} /></div>
         <button type="button" onClick={handleResend} className="text-sm text-purple-600 hover:underline">
           {resent ? "Verification email resent" : "Resend verification email"}
         </button>

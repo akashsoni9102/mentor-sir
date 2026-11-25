@@ -78,10 +78,10 @@ export const JournalView = () => {
     }
     toggleTaskStatus(taskId);
   };
-  const handleManualSave = () => {
+  const handleManualSave = async () => {
     setSaveStatus('saving');
-    setTimeout(() => {
-      saveJournal({
+    try {
+      await saveJournal({
         date: selectedDate,
         studyReflection: reflection,
         accomplishments: accomplishments.split('\n').filter(s => s.trim().length > 0),
@@ -95,7 +95,10 @@ export const JournalView = () => {
       });
       setSaveStatus('saved');
       triggerMilestoneCelebrationConfetti();
-    }, 350);
+    } catch (err) {
+      setSaveStatus('error');
+      console.error('Journal save failed:', err);
+    }
   };
   return (
     <div className="space-y-6 pb-20 md:pb-8">
@@ -308,11 +311,11 @@ export const JournalView = () => {
                           {task.subject}
                         </span>
                         {task.timeBlock && (
-                          <span className="text-[9px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded font-medium">
+                          <span className="text-[9px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-medium">
                             {task.timeBlock}
                           </span>
                         )}
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">
+                        <span className="text-[9px] px-1.5 py-0.5 rounded font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">
                           {task.estimatedMinutes}m
                         </span>
                       </div>

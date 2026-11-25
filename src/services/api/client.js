@@ -1,4 +1,4 @@
-import axios from "axios";
+﻿import axios from "axios";
 import env from "../../config/env";
 
 const api = axios.create({
@@ -51,3 +51,4 @@ api.interceptors.response.use(
 );
 
 export default api;
+

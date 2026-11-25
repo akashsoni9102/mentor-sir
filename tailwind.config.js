@@ -18,6 +18,17 @@ export default {
       '4xl': '2560px',   // 4X large devices (4K displays)
     },
     extend: {
+      fontFamily: {
+        sans: [
+          'Plus Jakarta Sans',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+      },
       spacing: {
         '18': '4.5rem',   // Custom spacing for logo sizes
         '22': '5.5rem',

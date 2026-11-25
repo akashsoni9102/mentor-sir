@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Users, CheckCircle2, Flame, BookOpen, Lock } from 'lucide-react';
 import { useApp } from '../../student/context/AppContext';
 import { motion } from 'motion/react';
+import { FieldError } from '../../../shared/FieldError';
 import { toLocalISODate } from '../../student/utils/dateUtils';
 import { mentorApi } from '../../../services/api/planner';
 export const MyStudentsView = () => {
-  const { user, addNotification, addToast } = useApp();
+  const { user: _user, addNotification, addToast } = useApp();
   const [mentees, setMentees] = useState([]);
   const [summaries, setSummaries] = useState({});
   const [loading, setLoading] = useState(true);
@@ -15,6 +16,7 @@ export const MyStudentsView = () => {
   const [feedbackNote, setFeedbackNote] = useState('');
   const [newFollowUpTask, setNewFollowUpTask] = useState('');
   const [followUpList, setFollowUpList] = useState([]);
+  const [followUpError, setFollowUpError] = useState('');
   const [feedbackSaved, setFeedbackSaved] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -80,19 +82,22 @@ export const MyStudentsView = () => {
     if (!newFollowUpTask.trim()) return;
     setFollowUpList(prev => [...prev, newFollowUpTask.trim()]);
     setNewFollowUpTask('');
+    setFollowUpError('');
   };
   const handleSaveMentorFeedback = async e => {
     e.preventDefault();
     if (!currentMentee) return;
     if (followUpList.length === 0) {
-      addToast({
-        title: 'Add at least one follow-up task',
-        message: 'Your observation is attached to each task you prescribe.',
-        type: 'error',
-        duration: 4000
-      });
+      // Inline, next to the field. If something is typed but not added yet, say so.
+      setFollowUpError(
+        newFollowUpTask.trim()
+          ? 'You typed a task but haven\u2019t added it yet. Press \u201C+ Add\u201D first.'
+          : 'Add at least one follow-up task. Your observation is attached to each task you prescribe.'
+      );
+      document.getElementById('follow-up-input')?.focus();
       return;
     }
+    setFollowUpError('');
     setSending(true);
     // Prescribe the tasks into the student's planner (saved in the database).
     const results = await Promise.allSettled(
@@ -121,8 +126,9 @@ export const MyStudentsView = () => {
       addToast({
         title: 'Follow-ups added to ' + currentMentee.name + "'s planner",
         message: sent + ' task' + (sent === 1 ? '' : 's') + ' prescribed' + (failed ? ', ' + failed + ' failed — try again.' : '.'),
-        type: failed ? 'error' : 'success',
-        duration: 4000
+        // Some tasks went through, so a partial failure is a warning, not a red error.
+        type: failed ? 'warning' : 'success',
+        duration: failed ? 7000 : 4000
       });
       addNotification({
         title: 'Mentor Feedback Dispatched',
@@ -401,10 +407,23 @@ export const MyStudentsView = () => {
 
                 <div className="flex gap-2">
                   <input
+                    id="follow-up-input"
                     type="text"
                     placeholder="Add actionable commitment (e.g. Write 1 GS3 15-marker on MSP under 11 mins)..."
                     value={newFollowUpTask}
-                    onChange={e => setNewFollowUpTask(e.target.value)}
+                    onChange={e => {
+                      setNewFollowUpTask(e.target.value);
+                      if (followUpError) setFollowUpError('');
+                    }}
+                    onKeyDown={e => {
+                      // Enter adds the task instead of submitting the whole form.
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddFollowUp();
+                      }
+                    }}
+                    aria-invalid={followUpError ? true : undefined}
+                    aria-describedby={followUpError ? 'follow-up-error' : undefined}
                     className="flex-1 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-purple-500"
                   />
                   <button
@@ -415,6 +434,7 @@ export const MyStudentsView = () => {
                     + Add
                   </button>
                 </div>
+                <FieldError id="follow-up-error" message={followUpError} />
               </div>
 
               <div className="flex items-center justify-between pt-2">

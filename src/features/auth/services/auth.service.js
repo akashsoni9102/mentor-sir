@@ -1,10 +1,10 @@
-import api from "../../../services/api/client";
+﻿import api from "../../../services/api/client";
 import { clearAuthSession } from "../auth.utils";
 import { normalizeRole, roleLabel } from "../auth.constants";
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Error helpers
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Backend error shape: { success: false, error: { code: "...", message: "..." } }
 
 export function extractErrorMessage(error) {
@@ -20,9 +20,9 @@ export function extractErrorCode(error) {
   return error.response?.data?.error?.code || null;
 }
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Response normalization
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Backend success shape: { success: true, data: { ... } }
 // This normalizer isolates UI components from that exact shape.
 
@@ -48,9 +48,9 @@ export function normalizeAuthResponse(payload) {
   };
 }
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Registration
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Fields match the backend's Zod schemas exactly.
 
 export async function registerStudent({ firstName, lastName, email, phone, password, acceptTerms }) {
@@ -78,9 +78,9 @@ export async function registerMentor({ firstName, lastName, email, phone, passwo
   return normalizeAuthResponse(res.data);
 }
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Login
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // The backend exposes a single POST /auth/login for every role. The role
 // always comes from PostgreSQL, never from the client.
 
@@ -111,7 +111,7 @@ export async function loginUser({ email, password, loginAs, totpCode }) {
         headers: { Authorization: `Bearer ${response.token}` },
       });
       // GET /auth/me returns { success, data: { user: {...}, permissions: [...] } }
-      // — the actual user is nested under `data.user`, not `data` itself.
+      // â€” the actual user is nested under `data.user`, not `data` itself.
       const me = meResponse.data?.data?.user;
       if (me) {
         const role = typeof me.role === "string" ? me.role : me.role?.name ?? null;
@@ -125,9 +125,9 @@ export async function loginUser({ email, password, loginAs, totpCode }) {
   return response;
 }
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Email verification
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // The backend's verify-email endpoint takes exactly one field: a long
 // opaque token (POST /auth/verify-email, body: { token }).
 
@@ -141,7 +141,7 @@ export async function verifyEmail({ token }) {
   };
 
   // The backend's verifyEmail service returns a lean user
-  // ({id, email, role, status} — no profile/name), unlike /auth/login
+  // ({id, email, role, status} â€” no profile/name), unlike /auth/login
   // which this file already enriches via an extra /auth/me call below.
   // Without the same enrichment here, a person landed on their dashboard
   // immediately after verifying and saw "Hello, User!" instead of their
@@ -153,7 +153,7 @@ export async function verifyEmail({ token }) {
         headers: { Authorization: `Bearer ${result.token}` },
       });
       // GET /auth/me returns { success, data: { user: {...}, permissions: [...] } }
-      // — the actual user is nested under `data.user`, not `data` itself.
+      // â€” the actual user is nested under `data.user`, not `data` itself.
       const me = meResponse.data?.data?.user;
       if (me) {
         const role = typeof me.role === "string" ? me.role : me.role?.name ?? null;
@@ -173,9 +173,9 @@ export async function resendVerification({ email }) {
   return normalizeAuthResponse(res.data);
 }
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Session
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function getCurrentUser(accessToken) {
   const config = accessToken
@@ -183,9 +183,9 @@ export async function getCurrentUser(accessToken) {
     : undefined;
   const res = await api.get("/auth/me", config);
   // GET /auth/me returns { success, data: { user: {...}, permissions: [...] } }
-  // — the actual user is nested under `data.user`, not `data` itself.
+  // â€” the actual user is nested under `data.user`, not `data` itself.
   // (Previously this read `res.data?.data`, which is the wrapper object
-  // { user, permissions } rather than the user — so `user.role` was always
+  // { user, permissions } rather than the user â€” so `user.role` was always
   // undefined, `role` always resolved to null, and every mentor/student got
   // silently redirected away from their dashboard by AuthProtectedRoute.)
   const user = res.data?.data?.user ?? null;
@@ -198,13 +198,15 @@ export async function logoutUser() {
   try {
     await api.post("/auth/logout");
   } finally {
-    // Always clear local state even if the network call fails
+    // Always clear local auth state even if the network call fails,
+    // so tokens never persist after the user explicitly signs out.
+    clearAuthSession();
   }
 }
 
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Forgot / Reset password (for future use)
-// ─────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function forgotPassword({ email }) {
   const res = await api.post("/auth/forgot-password", { email });
@@ -230,7 +232,7 @@ export const signup = async (payload) => {
     email: payload.email,
     phone: payload.phone || payload.mobile,
     password: payload.password,
-    acceptTerms: payload.acceptTerms ?? true,
+    acceptTerms: payload.acceptTerms,
   });
 };
 

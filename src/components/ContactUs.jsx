@@ -1,76 +1,68 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
-import Swal from "sweetalert2";
+import api from "../services/api/client";
 import { Sparkles, Star, Send, Mail, User, MessageCircle, Loader2 } from "lucide-react";
+import { notify, errorMessage } from "../shared/notify";
+import { FieldError, FormAlert, fieldA11y } from "../shared/FieldError";
 
-const API_URL =
-  import.meta.env.VITE_BACKEND_URL ||
-  import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:5000";
 
-const API = `${API_URL}/api`;
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
-
   const mainColor = "#9929EA";
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  // Field problems show under the field; a failed send shows above the button.
+  const [errors, setErrors] = useState({});
+  const [sendError, setSendError] = useState("");
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (sendError) setSendError("");
+  };
+
+  const validate = () => {
+    const next = {};
+    if (!formData.name.trim()) next.name = "Please enter your name.";
+    if (!formData.email.trim()) next.email = "Please enter your email.";
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) next.email = "Please enter a valid email address.";
+    if (!formData.message.trim()) next.message = "Please write a message.";
+    return next;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      Swal.fire({
-        title: "Validation Error ❌",
-        text: "Please fill in all fields before sending.",
-        icon: "warning",
-        confirmButtonColor: mainColor,
-      });
-      setLoading(false);
+    setSendError("");
+    const next = validate();
+    setErrors(next);
+    const firstInvalid = Object.keys(next)[0];
+    if (firstInvalid) {
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
     }
 
+    setLoading(true);
     try {
-      const response = await axios.post(`${API}/send-message`, formData);
-
-      Swal.fire({
-        title: "Message Sent ✅",
-        text: response.data.msg || response.data.message || "Your message has been sent successfully! We'll get back to you soon.",
-        icon: "success",
-        confirmButtonColor: mainColor,
-        background: 'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)',
-        customClass: {
-          popup: 'animate__animated animate__bounceIn shadow-2xl border-2 border-green-200',
-          title: 'text-green-800 font-bold text-xl',
-          content: 'text-green-700 font-medium'
-        }
-      });
-
+      const response = await api.post("/send-message", formData);
+      // The form clears itself, so a quick toast is enough (no modal to dismiss).
+      notify.success(
+        "Message sent",
+        response.data.msg || response.data.message || "We'll get back to you soon.",
+        { timer: 5000 },
+      );
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
       console.error("Failed to send message:", err);
-
-      Swal.fire({
-        title: "Message Failed ❌",
-        text: err.response?.data?.msg || err.response?.data?.message || err.response?.data?.error || "Failed to send message. Please try again later or contact us directly.",
-        icon: "error",
-        confirmButtonColor: mainColor,
-        background: 'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
-        customClass: {
-          popup: 'animate__animated animate__shakeX shadow-2xl border-2 border-red-200',
-          title: 'text-red-800 font-bold text-xl',
-          content: 'text-red-700 font-medium'
-        },
-        footer: '<p class="text-sm text-gray-600">You can also call us at <strong>+91 9131470459</strong></p>'
-      });
+      // Inline, and the typed message stays in the form so nothing is lost.
+      setSendError(
+        `${errorMessage(err, "Failed to send your message. Please try again.")} You can also call us at +91 9131470459.`,
+      );
     } finally {
       setLoading(false);
     }
@@ -140,7 +132,7 @@ const ContactUs = () => {
             Have Query? Send Message
           </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
             
             {/* Name Input */}
             <div className="relative group">
@@ -149,11 +141,12 @@ const ContactUs = () => {
               </div>
               <input
                 type="text"
+                id="contact-name"
                 name="name"
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={handleChange}
-                required
+                {...fieldA11y("contact-name", errors.name)}
                 className="w-full 
                          pl-12 pr-4 py-3
                          text-base
@@ -161,9 +154,11 @@ const ContactUs = () => {
                          rounded-xl
                          focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-20
                          transition-all duration-300 hover:shadow-md focus:shadow-lg
-                         bg-white hover:bg-purple-50/30 focus:bg-white"
+                         bg-white hover:bg-purple-50/30 focus:bg-white aria-[invalid=true]:border-rose-400"
               />
             </div>
+
+            <FieldError id="contact-name-error" message={errors.name} className="!mt-1.5" />
 
             {/* Email Input */}
             <div className="relative group">
@@ -172,11 +167,12 @@ const ContactUs = () => {
               </div>
               <input
                 type="email"
+                id="contact-email"
                 name="email"
                 placeholder="Your Email"
                 value={formData.email}
                 onChange={handleChange}
-                required
+                {...fieldA11y("contact-email", errors.email)}
                 className="w-full 
                          pl-12 pr-4 py-3
                          text-base
@@ -184,9 +180,11 @@ const ContactUs = () => {
                          rounded-xl
                          focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-20
                          transition-all duration-300 hover:shadow-md focus:shadow-lg
-                         bg-white hover:bg-purple-50/30 focus:bg-white"
+                         bg-white hover:bg-purple-50/30 focus:bg-white aria-[invalid=true]:border-rose-400"
               />
             </div>
+
+            <FieldError id="contact-email-error" message={errors.email} className="!mt-1.5" />
 
             {/* Message Textarea */}
             <div className="relative group">
@@ -194,11 +192,12 @@ const ContactUs = () => {
                 <MessageCircle className="w-5 h-5 text-purple-400 group-focus-within:text-purple-600 transition-colors" />
               </div>
               <textarea
+                id="contact-message"
                 name="message"
                 placeholder="Your Message"
                 value={formData.message}
                 onChange={handleChange}
-                required
+                {...fieldA11y("contact-message", errors.message)}
                 rows="5"
                 className="w-full 
                          pl-12 pr-4 py-3
@@ -207,10 +206,14 @@ const ContactUs = () => {
                          rounded-xl
                          focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-20
                          transition-all duration-300 hover:shadow-md focus:shadow-lg
-                         bg-white hover:bg-purple-50/30 focus:bg-white
+                         bg-white hover:bg-purple-50/30 focus:bg-white aria-[invalid=true]:border-rose-400
                          resize-none min-h-[120px]"
               />
             </div>
+
+            <FieldError id="contact-message-error" message={errors.message} className="!mt-1.5" />
+
+            <FormAlert message={sendError} />
 
             {/* Submit Button */}
             <button
@@ -248,7 +251,7 @@ const ContactUs = () => {
               <span className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
                 as soon as possible
               </span>{" "}
-              📩
+              ðŸ“©
             </p>
             
             {/* Call Us Section */}
@@ -256,7 +259,7 @@ const ContactUs = () => {
   <div className="space-y-2 text-sm text-center">
 
     <div className="flex items-center justify-center gap-2">
-      <span className="font-medium text-gray-600">📞 Phone:</span>
+      <span className="font-medium text-gray-600">ðŸ“ž Phone:</span>
       <a
         href="tel:+918826629459"
         className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
@@ -266,7 +269,7 @@ const ContactUs = () => {
     </div>
 
     <div className="flex items-center justify-center gap-2">
-      <span className="font-medium text-gray-600">✉️ Email:</span>
+      <span className="font-medium text-gray-600">âœ‰ï¸ Email:</span>
       <a
         href="mailto:contact.mentorsir@gmail.com"
         className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
@@ -291,18 +294,15 @@ export default ContactUs;
 
 
 // import React, { useState, useEffect } from "react";
-// import axios from "axios";
-// import Swal from "sweetalert2";
-// import { Sparkles, Star, Send, Mail, User, MessageCircle, Loader2 } from "lucide-react";
+// import api from "../services/api/client";
+// // import { Sparkles, Star, Send, Mail, User, MessageCircle, Loader2 } from "lucide-react";
 
-// const API_URL = import.meta.env.VITE_API_URL;
 
 // const ContactUs = () => {
 //   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 //   const [loading, setLoading] = useState(false);
-
 //   const mainColor = "#9929EA";
-
+// 
 //   useEffect(() => {
 //     window.scrollTo(0, 0);
 //   }, []);
@@ -316,7 +316,7 @@ export default ContactUs;
 
 //     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
 //       Swal.fire({
-//         title: "Validation Error ❌",
+//         title: "Validation Error âŒ",
 //         text: "Please fill in all fields before sending.",
 //         icon: "warning",
 //         confirmButtonColor: mainColor,
@@ -329,13 +329,13 @@ export default ContactUs;
 //       const response = await axios.post(`${API_URL}/send-message`, formData);
 
 //       Swal.fire({
-//         title: "Message Sent ✅",
+//         title: "Message Sent âœ…",
 //         text: response.data.msg || response.data.message || "Your message has been sent successfully! We'll get back to you soon.",
 //         icon: "success",
 //         confirmButtonColor: mainColor,
 //         background: 'linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%)',
 //         customClass: {
-//           popup: 'animate__animated animate__bounceIn shadow-2xl border-2 border-green-200',
+//           popup: 'shadow-2xl border-2 border-green-200',
 //           title: 'text-green-800 font-bold text-xl',
 //           content: 'text-green-700 font-medium'
 //         }
@@ -346,13 +346,13 @@ export default ContactUs;
 //       console.error("Failed to send message:", err);
 
 //       Swal.fire({
-//         title: "Message Failed ❌",
+//         title: "Message Failed âŒ",
 //         text: err.response?.data?.msg || err.response?.data?.message || err.response?.data?.error || "Failed to send message. Please try again later or contact us directly.",
 //         icon: "error",
 //         confirmButtonColor: mainColor,
 //         background: 'linear-gradient(145deg, #ffffff 0%, #fef2f2 100%)',
 //         customClass: {
-//           popup: 'animate__animated animate__shakeX shadow-2xl border-2 border-red-200',
+//           popup: 'shadow-2xl border-2 border-red-200',
 //           title: 'text-red-800 font-bold text-xl',
 //           content: 'text-red-700 font-medium'
 //         },
@@ -535,7 +535,7 @@ export default ContactUs;
 //               <span className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
 //                 as soon as possible
 //               </span>{" "}
-//               📩
+//               ðŸ“©
 //             </p>
             
 //             {/* Call Us Section */}
@@ -543,7 +543,7 @@ export default ContactUs;
 //   <div className="space-y-2 text-sm text-center">
 
 //     <div className="flex items-center justify-center gap-2">
-//       <span className="font-medium text-gray-600">📞 Phone:</span>
+//       <span className="font-medium text-gray-600">ðŸ“ž Phone:</span>
 //       <a
 //         href="tel:+918826629459"
 //         className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
@@ -553,7 +553,7 @@ export default ContactUs;
 //     </div>
 
 //     <div className="flex items-center justify-center gap-2">
-//       <span className="font-medium text-gray-600">✉️ Email:</span>
+//       <span className="font-medium text-gray-600">âœ‰ï¸ Email:</span>
 //       <a
 //         href="mailto:contact.mentorsir@gmail.com"
 //         className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
@@ -575,3 +575,4 @@ export default ContactUs;
 // };
 
 // export default ContactUs;
+

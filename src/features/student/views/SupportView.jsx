@@ -9,13 +9,14 @@ import {
   ChevronDown,
   Loader2,
   MessageSquare,
-  Headphones,
-} from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+  Headphones } from "lucide-react";
+import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from "../context/AppContext";
 import { studentSupportApi as api } from "../../../services/api/support";
 import { AuthImage } from "../components/AuthImage";
 import { prepareImage } from "../utils/compressImage";
+import { notify } from "../../../shared/notify";
+import { FieldError, fieldA11y, invalidRing } from "../../../shared/FieldError";
 
 // One screen for both dashboards. The student endpoints (/support/tickets...) are really
 // "my tickets" endpoints, so mentors use them too; the role only changes copy and FAQ.
@@ -28,8 +29,7 @@ const STATUS = {
   in_progress: { label: "In progress", cls: "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300" },
   waiting_on_user: { label: "Waiting on you", cls: "bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300" },
   resolved: { label: "Resolved", cls: "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300" },
-  closed: { label: "Closed", cls: "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" },
-};
+  closed: { label: "Closed", cls: "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" } };
 const FILTERS = [{ id: "", label: "All" }, ...Object.entries(STATUS).map(([id, s]) => ({ id, label: s.label }))];
 
 const CATEGORIES = [
@@ -58,8 +58,7 @@ const FAQ = {
     ["How do I cancel a session?", "Open Session Requests and use Cancel & refund on the session. The student sees your reason and is refunded in full."],
     ["Where do I add session notes?", "After you mark a session completed, use Add session notes on it. You choose whether the student can see them."],
     ["My Google connection expired", "Open Availability & Slots and press Reconnect Google. Students cannot book you until it is reconnected."],
-  ],
-};
+  ] };
 
 const apiErr = (err, fallback) => err?.response?.data?.error?.message || err?.message || fallback;
 const fmt = (d) =>
@@ -230,12 +229,21 @@ const NewTicket = ({ role, onCancel, onCreated }) => {
   const picker = useImagePicker(toastErr);
   const [form, setForm] = useState({ subject: "", category: "technical", priority: "medium", body: "" });
   const [saving, setSaving] = useState(false);
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  // Field problems show under the field (not as toasts).
+  const [errors, setErrors] = useState({});
+  const set = (k) => (e) => {
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+    setErrors((prev) => (prev[k] ? { ...prev, [k]: undefined } : prev));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
-    if (form.subject.trim().length < 3) return addToast({ title: "Subject too short", message: "Use at least 3 characters.", type: "error", duration: 4000 });
-    if (form.body.trim().length < 10) return addToast({ title: "Add more detail", message: "Describe the problem in at least 10 characters.", type: "error", duration: 4000 });
+    const next = {};
+    if (form.subject.trim().length < 3) next.subject = "Use at least 3 characters for the subject.";
+    if (form.body.trim().length < 10) next.body = "Describe the problem in at least 10 characters.";
+    setErrors(next);
+    if (next.subject) return document.getElementById("ticket-subject")?.focus();
+    if (next.body) return document.getElementById("ticket-body")?.focus();
     setSaving(true);
     try {
       const t = await api.createTicket(form, picker.files);
@@ -258,7 +266,16 @@ const NewTicket = ({ role, onCancel, onCreated }) => {
       </div>
       <div>
         <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
-        <input value={form.subject} onChange={set("subject")} maxLength={150} placeholder="e.g. Payment deducted but session not confirmed" className={inputCls} />
+        <input
+          id="ticket-subject"
+          value={form.subject}
+          onChange={set("subject")}
+          maxLength={150}
+          placeholder="e.g. Payment deducted but session not confirmed"
+          {...fieldA11y("ticket-subject", errors.subject)}
+          className={`${inputCls} ${invalidRing(errors.subject)}`}
+        />
+        <FieldError id="ticket-subject-error" message={errors.subject} />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -281,14 +298,22 @@ const NewTicket = ({ role, onCancel, onCreated }) => {
       <div>
         <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">What happened?</label>
         <textarea
+          id="ticket-body"
           rows={6}
           value={form.body}
           maxLength={5000}
           onChange={set("body")}
           onPaste={onPasteImages(picker)}
           placeholder="Tell us what you were doing, what you expected and what happened instead."
-          className={inputCls}
+          {...fieldA11y("ticket-body", errors.body)}
+          className={`${inputCls} ${invalidRing(errors.body)}`}
         />
+        <FieldError id="ticket-body-error" message={errors.body} />
+        {!errors.body && form.body.trim().length > 0 && form.body.trim().length < 10 && (
+          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            {form.body.trim().length}/10 characters minimum
+          </p>
+        )}
       </div>
       <AttachBar picker={picker} disabled={saving} />
       <div className="flex justify-end">
@@ -436,7 +461,12 @@ const Thread = ({ id, onBack, onChanged }) => {
   };
 
   const close = async () => {
-    if (!window.confirm("Close this ticket? You will need to open a new one if the problem comes back.")) return;
+    const ok = await notify.confirm({
+      title: "Close this ticket?",
+      text: "You will need to open a new one if the problem comes back.",
+      confirmText: "Yes, close it",
+    });
+    if (!ok) return;
     setClosing(true);
     try {
       await api.closeTicket(id);

@@ -1,14 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Calendar as CalendarIcon,
-  TrendingUp,
-  Clock,
-  Sparkles,
-  BarChart3,
-  CheckCircle2
-} from 'lucide-react';
+import { BarChart3, BookOpen, Calendar as CalendarIcon, CheckCircle2, ChevronLeft, ChevronRight, Clock, Sparkles, Target, TrendingUp, Zap } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { toLocalISODate, addDays, parseLocalDate, localDateOfTimestamp } from '../utils/dateUtils';
@@ -18,16 +9,18 @@ export const WeeklyCalendarStrip = () => {
   const [showGraph, setShowGraph] = useState(true);
   const [hoveredDayIndex, setHoveredDayIndex] = useState(null);
   const currentDateObj = parseLocalDate(selectedDate);
-  const startOfWeek = new Date(currentDateObj);
-  // Get Monday of current selected week
-  const dayIndex = startOfWeek.getDay();
-  const diffToMonday = dayIndex === 0 ? -6 : 1 - dayIndex;
-  startOfWeek.setDate(startOfWeek.getDate() + diffToMonday);
+  const startOfWeek = useMemo(() => {
+    const d = new Date(currentDateObj);
+    const dayIndex = d.getDay();
+    const diffToMonday = dayIndex === 0 ? -6 : 1 - dayIndex;
+    d.setDate(d.getDate() + diffToMonday);
+    return d;
+  }, [currentDateObj]);
   const todayStr = toLocalISODate();
   const days = useMemo(() => {
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(startOfWeek);
-      d.setDate(startOfWeek.getDate() + i);
+      d.setDate(d.getDate() + i);
       const dateStr = toLocalISODate(d);
       const dayName = d.toLocaleDateString('en-US', { weekday: 'short' });
       const dayFullName = d.toLocaleDateString('en-US', { weekday: 'long' });
@@ -398,7 +391,7 @@ export const WeeklyCalendarStrip = () => {
                   {activeFocusDay.studyHours} hrs logged
                 </span>
                 <span
-                  className={`px-1.5 py-0.2 rounded-md font-bold text-[9px] sm:text-[10px] ${
+                  className={`px-1.5 py-0.5 rounded-md font-bold text-[9px] sm:text-[10px] ${
                     activeFocusDay.studyHours >= DAILY_TARGET_HOURS
                       ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
                       : 'bg-purple-100 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300'
@@ -419,10 +412,10 @@ export const WeeklyCalendarStrip = () => {
                 )}
                 <span className="text-purple-600 dark:text-purple-400 font-medium hidden xs:inline">
                   {activeFocusDay.studyHours >= 9
-                    ? '⚡ High Pace'
+                    ? <><Zap size={12} className="inline mr-0.5" />High Pace</>
                     : activeFocusDay.studyHours >= 8
-                      ? '🎯 Target Met'
-                      : '📖 Consistent'}
+                      ? <><Target size={12} className="inline mr-0.5" />Target Met</>
+                      : <><BookOpen size={12} className="inline mr-0.5" />Consistent</>}
                 </span>
               </div>
             </div>

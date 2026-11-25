@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import Swal from "sweetalert2";
+import { notify } from "../../../shared/notify";
+import { FormAlert } from "../../../shared/FieldError";
 import { Eye, EyeOff } from "lucide-react";
 import {
   changePassword,
@@ -39,15 +40,19 @@ export function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
     setLoading(true);
     setMessage("");
+    setIsError(false);
     try {
       const result = await forgotPassword({ email });
       setMessage(result.message || "If an account exists, a reset link has been sent.");
     } catch (error) {
+      // Failures were shown in the same purple text as success — now red + announced.
+      setIsError(true);
       setMessage(extractErrorMessage(error));
     } finally {
       setLoading(false);
@@ -58,7 +63,7 @@ export function ForgotPasswordForm() {
     <AuthPanel title="Forgot password">
       <form onSubmit={handleSubmit} className="space-y-4">
         <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" className={fieldClass} required />
-        {message && <p className="text-sm text-purple-700">{message}</p>}
+        <FormAlert message={message} tone={isError ? "error" : "success"} />
         <button disabled={loading} className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 disabled:opacity-60">
           {loading ? "Sending..." : "Send reset link"}
         </button>
@@ -89,7 +94,7 @@ export function ResetPasswordForm() {
     setError("");
     try {
       await resetPassword({ token: searchParams.get("token") || "", password });
-      await Swal.fire("Password reset", "Please log in with your new password.", "success");
+      await notify.modal.success("Password reset", "Please log in with your new password.", { confirmButtonText: "Go to login" });
       navigate("/", { replace: true });
     } catch (errorResponse) {
       setError(extractErrorMessage(errorResponse));
@@ -103,7 +108,7 @@ export function ResetPasswordForm() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <PasswordField name="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="New password" />
         <PasswordField name="confirmPassword" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Confirm new password" />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        <FormAlert message={error} />
         <button disabled={loading} className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 disabled:opacity-60">
           {loading ? "Resetting..." : "Reset password"}
         </button>
@@ -135,7 +140,7 @@ export function ChangePasswordForm() {
     try {
       await changePassword({ currentPassword, newPassword });
       clearAuthSession();
-      await Swal.fire("Password changed", "Please log in again.", "success");
+      await notify.modal.success("Password changed", "Please log in again.", { confirmButtonText: "Go to login" });
       navigate("/", { replace: true });
     } catch (errorResponse) {
       setError(extractErrorMessage(errorResponse));
@@ -150,7 +155,7 @@ export function ChangePasswordForm() {
         <PasswordField name="currentPassword" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} placeholder="Current password" />
         <PasswordField name="newPassword" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder="New password" />
         <PasswordField name="confirmPassword" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Confirm new password" />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        <FormAlert message={error} />
         <button disabled={loading} className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 disabled:opacity-60">
           {loading ? "Changing..." : "Change password"}
         </button>

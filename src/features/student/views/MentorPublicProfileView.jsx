@@ -45,7 +45,7 @@ export const PublicProfileBody = ({ profile, options, onBook, preview = false })
   const [showAll, setShowAll] = useState(false);
   const name = fullName(profile);
   const headline = profile.designation || profile.qualification || '';
-  const cats = profile.categories || [];
+  const cats = useMemo(() => profile.categories || [], [profile.categories]);
   const shown = showAll ? cats : cats.slice(0, 6);
   const grouped = useMemo(() => {
     const m = new Map();
@@ -286,8 +286,7 @@ export const MentorPublicProfileView = () => {
         experienceYears: profile.experienceYears,
         rating: profile.rating,
         reviewCount: profile.reviewCount,
-        subjects: (profile.categories || []).map(c => c.label),
-      }),
+        subjects: (profile.categories || []).map(c => c.label) }),
     );
     setActiveTab('mentorship');
   };

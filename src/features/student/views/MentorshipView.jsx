@@ -1,4 +1,4 @@
-// import React, { useEffect, useMemo, useState } from "react";
+﻿// import React, { useEffect, useMemo, useState } from "react";
 // import {
 //   Calendar,
 //   Clock,
@@ -96,7 +96,7 @@
 //             </div>
 //             {(headline || organization) && (
 //               <p className="text-xs sm:text-sm text-purple-700 dark:text-purple-300 font-semibold mt-0.5">
-//                 {[headline, organization].filter(Boolean).join(" · ")}
+//                 {[headline, organization].filter(Boolean).join(" Â· ")}
 //               </p>
 //             )}
 //           </div>
@@ -382,7 +382,7 @@
 //                 {b.topic}
 //               </p>
 //               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-//                 {whenLabel(b)} · {b.durationMinutes} min · {rupees(b.price)}
+//                 {whenLabel(b)} Â· {b.durationMinutes} min Â· {rupees(b.price)}
 //               </p>
 //             </div>
 //           </div>
@@ -601,7 +601,7 @@
 //             {optionsLoading ? (
 //               <p className="text-xs text-slate-500 flex items-center gap-2">
 //                 <Loader2 className="w-4 h-4 animate-spin" /> Loading session
-//                 options…
+//                 optionsâ€¦
 //               </p>
 //             ) : !bookable ? (
 //               <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -665,7 +665,7 @@
 //                     )}
 //                     <span>
 //                       {paying
-//                         ? "Processing…"
+//                         ? "Processingâ€¦"
 //                         : `Pay ${rupees(liveHeld.price)} securely`}
 //                     </span>
 //                   </motion.button>
@@ -733,7 +733,7 @@
 //                   {slotsLoading ? (
 //                     <p className="text-xs text-slate-500 flex items-center gap-2">
 //                       <Loader2 className="w-4 h-4 animate-spin" /> Checking
-//                       availability…
+//                       availabilityâ€¦
 //                     </p>
 //                   ) : slotError ? (
 //                     <p className="text-xs text-rose-600 dark:text-rose-400">
@@ -807,8 +807,8 @@
 //                   )}
 //                   <span>
 //                     {reserving
-//                       ? "Reserving…"
-//                       : `Reserve slot${price != null ? ` · ${rupees(price)}` : ""}`}
+//                       ? "Reservingâ€¦"
+//                       : `Reserve slot${price != null ? ` Â· ${rupees(price)}` : ""}`}
 //                   </span>
 //                 </motion.button>
 //                 <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center">
@@ -824,7 +824,7 @@
 //               Upcoming sessions
 //             </h3>
 //             {!sessionsLoaded ? (
-//               <p className="text-xs text-slate-500">Loading…</p>
+//               <p className="text-xs text-slate-500">Loadingâ€¦</p>
 //             ) : upcoming.length === 0 ? (
 //               <p className="text-xs text-slate-500">No upcoming sessions.</p>
 //             ) : (
@@ -857,7 +857,7 @@
 //             Rate your session
 //           </h3>
 //           <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
-//             with {reviewing.mentor.name} · {whenLabel(reviewing)}
+//             with {reviewing.mentor.name} Â· {whenLabel(reviewing)}
 //           </p>
 //           <StarPicker value={rating} onChange={setRating} />
 //           <textarea
@@ -901,9 +901,9 @@ import {
   IndianRupee,
   BadgeCheck,
   Briefcase,
-  Globe2,
-} from "lucide-react";
+  Globe2 } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import { notify } from "../../../shared/notify";
 import { motion } from "motion/react";
 import { toLocalISODate, addDays } from "../utils/dateUtils";
 import { peekBookingTarget, clearBookingTarget } from "../utils/mentorNav";
@@ -917,8 +917,7 @@ import {
   avatarOf,
   rupees,
   whenLabel,
-  canJoinNow,
-} from "../components/SessionParts";
+  canJoinNow } from "../components/SessionParts";
 
 const field =
   "w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-purple-500";
@@ -987,7 +986,7 @@ const MentorProfileHeader = ({ mentor, profile }) => {
             </div>
             {(headline || organization) && (
               <p className="text-xs sm:text-sm text-purple-700 dark:text-purple-300 font-semibold mt-0.5">
-                {[headline, organization].filter(Boolean).join(" · ")}
+                {[headline, organization].filter(Boolean).join(" Â· ")}
               </p>
             )}
           </div>
@@ -1064,8 +1063,7 @@ export const MentorshipView = () => {
     cancelSession,
     reviewSession,
     joinSession,
-    addToast,
-  } = useApp();
+    addToast } = useApp();
 
   const [mentorId, setMentorId] = useState(null); // mentor USER id
   const mentor = mentors.find((m) => m.userId === mentorId) || mentors[0];
@@ -1178,8 +1176,7 @@ export const MentorshipView = () => {
       date,
       startTime,
       topic: topic.trim(),
-      ...(notes.trim() ? { studentNotes: notes.trim() } : {}),
-    });
+      ...(notes.trim() ? { studentNotes: notes.trim() } : {}) });
     setReserving(false);
     if (booking) setHeld(booking);
     else {
@@ -1214,12 +1211,13 @@ export const MentorshipView = () => {
   const onLockExpired = () => {
     if (!held) return;
     setHeld(null);
+    // Persistent warning: the student has just lost their slot and may have looked
+    // away during the 10 minutes, so a 5-second toast is too easy to miss.
     addToast({
       title: "Reservation expired",
       message: "The 10 minutes ran out. Please pick the slot again.",
-      type: "error",
-      duration: 5000,
-    });
+      type: "warning",
+      persistent: true });
     reloadSessions();
   };
 
@@ -1283,7 +1281,7 @@ export const MentorshipView = () => {
                 {b.topic}
               </p>
               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                {whenLabel(b)} · {b.durationMinutes} min · {rupees(b.price)}
+                {whenLabel(b)} Â· {b.durationMinutes} min Â· {rupees(b.price)}
               </p>
             </div>
           </div>
@@ -1343,14 +1341,15 @@ export const MentorshipView = () => {
             )}
             <button
               disabled={busy}
-              onClick={() => {
-                if (
-                  window.confirm(
-                    "Cancel this session? Cancellations less than 24 hours before the start are not refunded.",
-                  )
-                ) {
-                  act(b.id, () => cancelSession(b.id));
-                }
+              onClick={async () => {
+                const ok = await notify.confirm({
+                  title: "Cancel this session?",
+                  text: "Cancellations less than 24 hours before the start are not refunded.",
+                  confirmText: "Yes, cancel session",
+                  cancelText: "Keep session",
+                  danger: true,
+                });
+                if (ok) act(b.id, () => cancelSession(b.id));
               }}
               className="px-3 py-1 rounded-lg text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 disabled:opacity-60"
             >
@@ -1502,7 +1501,7 @@ export const MentorshipView = () => {
             {optionsLoading ? (
               <p className="text-xs text-slate-500 flex items-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin" /> Loading session
-                options…
+                optionsâ€¦
               </p>
             ) : !bookable ? (
               <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -1566,7 +1565,7 @@ export const MentorshipView = () => {
                     )}
                     <span>
                       {paying
-                        ? "Processing…"
+                        ? "Processingâ€¦"
                         : `Pay ${rupees(liveHeld.price)} securely`}
                     </span>
                   </motion.button>
@@ -1634,7 +1633,7 @@ export const MentorshipView = () => {
                   {slotsLoading ? (
                     <p className="text-xs text-slate-500 flex items-center gap-2">
                       <Loader2 className="w-4 h-4 animate-spin" /> Checking
-                      availability…
+                      availabilityâ€¦
                     </p>
                   ) : slotError ? (
                     <p className="text-xs text-rose-600 dark:text-rose-400">
@@ -1708,8 +1707,8 @@ export const MentorshipView = () => {
                   )}
                   <span>
                     {reserving
-                      ? "Reserving…"
-                      : `Reserve slot${price != null ? ` · ${rupees(price)}` : ""}`}
+                      ? "Reservingâ€¦"
+                      : `Reserve slot${price != null ? ` Â· ${rupees(price)}` : ""}`}
                   </span>
                 </motion.button>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center">
@@ -1725,7 +1724,7 @@ export const MentorshipView = () => {
               Upcoming sessions
             </h3>
             {!sessionsLoaded ? (
-              <p className="text-xs text-slate-500">Loading…</p>
+              <p className="text-xs text-slate-500">Loadingâ€¦</p>
             ) : upcoming.length === 0 ? (
               <p className="text-xs text-slate-500">No upcoming sessions.</p>
             ) : (
@@ -1758,7 +1757,7 @@ export const MentorshipView = () => {
             Rate your session
           </h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
-            with {reviewing.mentor.name} · {whenLabel(reviewing)}
+            with {reviewing.mentor.name} Â· {whenLabel(reviewing)}
           </p>
           <StarPicker value={rating} onChange={setRating} />
           <textarea
@@ -1788,3 +1787,4 @@ export const MentorshipView = () => {
     </div>
   );
 };
+

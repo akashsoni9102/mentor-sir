@@ -32,7 +32,7 @@ export const MentorOverview = () => {
     streak: 0,
     lastActive: 'Active mentorship',
     focusArea: st.targetExamYear ? `UPSC CSE ${st.targetExamYear}` : 'UPSC CSE',
-    needsAttention: false
+    needsAttention: !!(st && (st.adherenceRate != null ? st.adherenceRate < 40 : st.streak === 0))
   }));
   return (
     <div className="space-y-6 pb-20 md:pb-8">
@@ -227,7 +227,7 @@ export const MentorOverview = () => {
                     className="p-4 rounded-2xl bg-purple-50/80 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-500/20 space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">{bk.student.name}</span>
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">{bk.student?.name || bk.studentName || "Student"}</span>
                       <span className="text-[10px] text-purple-700 dark:text-purple-300 font-bold bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 rounded">
                         {bk.sessionDate} · {bk.startTime}
                       </span>

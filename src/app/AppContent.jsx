@@ -1,7 +1,7 @@
 // import React, { useEffect, useState } from "react";
 // import { Routes, Route, useLocation } from "react-router-dom";
 // import HeroSection from "../components/HeroSection";
-// import MeetMentors from "../components/MeetMentors";
+// import MeetMentors from "../components/MeetMentors/MeetMentors";
 // import TestimonialsPage from "../components/TestimonialsPage";
 // import MainsPrograms from "../components/MainsPrograms";
 // import ContactUs from "../components/ContactUs";
@@ -39,7 +39,7 @@
 // import { getAuthSession } from "../features/auth/auth.utils";
 
 // function AppContent() {
-//   const location = useLocation();
+//   // const location = useLocation();  // removed: unused
 //   const [currentUser, setCurrentUser] = useState(null);
 //   const [isAuthLoading, setIsAuthLoading] = useState(true);
 //   // Initialize authentication state on app start
@@ -281,9 +281,9 @@
 // export default AppContent;
 
 import React, { useEffect, useState } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import HeroSection from "../components/HeroSection";
-import MeetMentors from "../components/MeetMentors";
+import MeetMentors from "../components/MeetMentors/MeetMentors";
 import TestimonialsPage from "../components/TestimonialsPage";
 import MainsPrograms from "../components/MainsPrograms";
 import ContactUs from "../components/ContactUs";
@@ -322,7 +322,7 @@ import useMentorActions from "../hooks/useMentorActions";
 import { getAuthSession } from "../features/auth/auth.utils";
 
 function AppContent() {
-  const location = useLocation();
+  // const location = useLocation();  // removed: unused
   const mentorActions = useMentorActions();
   const [currentUser, setCurrentUser] = useState(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -549,7 +549,21 @@ function AppContent() {
       <Route
         path="*"
         element={
-          <div className="text-center py-20 text-xl">404 | Page Not Found</div>
+          <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
+            <div className="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center mb-6">
+              <span className="text-4xl font-black text-purple-600">404</span>
+            </div>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">Page Not Found</h1>
+            <p className="text-gray-500 mb-6 max-w-sm">
+              The page you are looking for doesn&apos;t exist or has been moved.
+            </p>
+            <a
+              href="/"
+              className="px-6 py-3 bg-purple-600 text-white rounded-full font-semibold hover:bg-purple-700 transition-colors"
+            >
+              Go to Home
+            </a>
+          </div>
         }
       />
     </Routes>

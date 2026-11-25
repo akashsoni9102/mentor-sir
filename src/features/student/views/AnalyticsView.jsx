@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { Clock, CheckCircle2, Flame, PenTool, Info, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import plannerApi from '../../../services/api/planner';
@@ -68,7 +68,7 @@ export const AnalyticsView = () => {
   const plannedMinutes = daily.reduce((n, d) => n + d.plannedMin, 0);
   const answersWritten = useMemo(() => {
     if (!data) return 0;
-    return tasks.filter(t => t.type === 'answer_writing' && t.status === 'completed' && t.date >= data.range.from && t.date <= data.range.to).length;
+    return tasks.filter(t => t.type === 'answer_writing' && t.status === 'completed' && t.date >= (data?.range?.from ?? "") && t.date <= (data?.range?.to ?? "")).length;
   }, [tasks, data]);
   const maxMinutes = Math.max(60, ...daily.map(d => Math.max(d.actualMin, d.plannedMin)));
   const hasStudyData = totalMinutes > 0;
@@ -108,7 +108,7 @@ export const AnalyticsView = () => {
 
       {loading && !data && (
         <div className="glass-panel rounded-3xl p-10 flex items-center justify-center gap-2 text-sm text-slate-500">
-          <Loader2 className="w-4 h-4 animate-spin" /> Loading your analytics…
+          <Loader2 className="w-4 h-4 animate-spin" /> Loading your analyticsâ€¦
         </div>
       )}
 
@@ -158,7 +158,7 @@ export const AnalyticsView = () => {
               <span className="text-2xl font-black text-slate-900 dark:text-white font-tabular">
                 {user.currentStreak} {user.currentStreak === 1 ? 'Day' : 'Days'}
               </span>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Personal best: {data.streak.best} days</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Personal best: {data?.streak?.best ?? 0} days</p>
             </motion.div>
 
             <motion.div whileHover={{ y: -3 }} transition={{ duration: 0.2 }} className="glass-panel rounded-2xl p-5 border border-slate-200/90 dark:border-purple-500/15">
@@ -265,7 +265,7 @@ export const AnalyticsView = () => {
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-1.5">
                   <Info className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
                   <span>
-                    Syllabus covered: {data.syllabus.completed} of {data.syllabus.total} topics.
+                    Syllabus covered: {data?.syllabus?.completed ?? 0} of {data?.syllabus?.total ?? 0} topics.
                   </span>
                 </p>
               </div>
@@ -276,3 +276,4 @@ export const AnalyticsView = () => {
     </div>
   );
 };
+

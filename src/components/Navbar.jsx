@@ -381,7 +381,7 @@ const DesktopDropdownItem = ({ item, mainColor, hoverColor }) => {
         } ${isHovered ? "visible translate-x-0 scale-100 opacity-100" : "invisible -translate-x-1 scale-[0.98] opacity-0 pointer-events-none"}`}
       >
         <div
-          className={`grid ${needsMultiColumn ? `grid-cols-${columnCount}` : ""} gap-1 p-1`}
+          className={`grid ${needsMultiColumn ? `${["", "grid-cols-1", "grid-cols-2", "grid-cols-3", "grid-cols-4", "grid-cols-5", "grid-cols-6"][Math.min(columnCount, 6)] || "grid-cols-4"}` : ""} gap-1 p-1`}
           style={
             needsMultiColumn
               ? {
@@ -443,7 +443,7 @@ const DesktopDropdown = ({ trigger, items, mainColor, hoverColor }) => {
         } ${isOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0 pointer-events-none"}`}
       >
         <div
-          className={`grid ${needsMultiColumn ? `grid-cols-${columnCount}` : ""} gap-1 p-1`}
+          className={`grid ${needsMultiColumn ? `${["", "grid-cols-1", "grid-cols-2", "grid-cols-3", "grid-cols-4", "grid-cols-5", "grid-cols-6"][Math.min(columnCount, 6)] || "grid-cols-4"}` : ""} gap-1 p-1`}
           style={
             needsMultiColumn
               ? {
@@ -829,7 +829,9 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 )}
               </button>
             ) : (
-              <div
+              <button
+                type="button"
+                aria-label="Open sign in modal"
                 className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-md border border-white/30 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer"
                 style={{
                   background: `linear-gradient(135deg, ${mainColor}15, ${mainColor}05)`,
@@ -838,7 +840,7 @@ const Navbar = ({ currentUser, setCurrentUser }) => {
                 onClick={() => setShowAuth(true)}
               >
                 <User className="w-5 h-5" style={{ color: mainColor }} />
-              </div>
+              </button>
             )}
           </div>
 

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { X, Sparkles, Users, UserCheck } from "lucide-react";
-import Swal from "sweetalert2";
 import StudentLoginForm from "./StudentLoginForm";
 import MentorLoginForm from "./MentorLoginForm";
 import StudentRegisterForm from "./StudentRegisterForm";

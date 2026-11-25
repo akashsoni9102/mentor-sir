@@ -23,9 +23,18 @@ export const avatarOf = (name, url) =>
 
 // "12 Nov 2026 · 18:30 - 19:15 IST"
 export const whenLabel = b => {
-  const [y, m, d] = b.sessionDate.split('-').map(Number);
-  const day = new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  return `${day} · ${b.startTime} - ${b.endTime} IST`;
+  if (!b.sessionDate && !b.startAt) return 'Date TBD';
+  if (b.sessionDate) {
+    const [y, m, d] = b.sessionDate.split('-').map(Number);
+    const day = new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return `${day} · ${b.startTime} - ${b.endTime} IST`;
+  }
+  // Fallback: parse from ISO startAt timestamp (paid sessions)
+  const dt = new Date(b.startAt);
+  const day = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const st = dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const et = b.endAt ? new Date(b.endAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  return `${day} · ${st}${et ? ' - ' + et : ''} IST`;
 };
 
 /** Seconds left until an ISO time, ticking every second. 0 when passed or no time. */

@@ -23,7 +23,19 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
+      // Allow variables starting with _ or uppercase to be unused (test helpers, intentional skips).
+      // Also allow `motion` from motion/react since motion.div usage is not detected as "usage"
+      // by the static analysis but IS used as a JSX namespace (motion.div, motion.button etc.)
+      'no-unused-vars': [
+        'error',
+        {
+          varsIgnorePattern: '^[A-Z_]|^motion$',
+          argsIgnorePattern: '^[A-Z_]|^_',
+        },
+      ],
+      // react-refresh warnings for files that mix component and non-component exports
+      // are dev-only HMR hints, not runtime errors — downgrade to warn
+      'react-refresh/only-export-components': 'warn',
     },
   },
 ])

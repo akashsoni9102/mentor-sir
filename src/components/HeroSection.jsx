@@ -24,7 +24,7 @@
 //   Building2,
 // } from "lucide-react";
 // // eslint-disable-next-line no-unused-vars
-// import { motion } from "framer-motion";
+// import { motion } from "motion/react";
 
 // import studentJourneyImage from "../assets/students-image.png";
 // import mentorJourneyImage from "../assets/mentorship-image.png";
@@ -1431,8 +1431,7 @@ import {
   ThumbsUp,
   Building2,
 } from "lucide-react";
-// eslint-disable-next-line no-unused-vars
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 import studentJourneyImage from "../assets/students-image.png";
 import mentorJourneyImage from "../assets/mentorship-image.png";
@@ -2712,7 +2711,7 @@ export default HeroSection;
 //   Building2,
 // } from "lucide-react";
 // // eslint-disable-next-line no-unused-vars
-// import { motion } from "framer-motion";
+// import { motion } from "motion/react";
 
 // import studentJourneyImage from "../assets/students-image.png";
 // import mentorJourneyImage from "../assets/mentorship-image.png";
@@ -4190,7 +4189,7 @@ export default HeroSection;
 //   Building2,
 // } from "lucide-react";
 // // eslint-disable-next-line no-unused-vars
-// import { motion } from "framer-motion";
+// import { motion } from "motion/react";
 
 // import studentJourneyImage from "../assets/students-image.png";
 // import mentorJourneyImage from "../assets/mentorship-image.png";

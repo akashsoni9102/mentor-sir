@@ -1,3 +1,5 @@
+import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
+import 'react-circular-progressbar/dist/styles.css';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Play, Pause, RotateCcw, CheckCircle2, Clock } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -32,7 +34,7 @@ export const FocusTimer = () => {
         setSecondsRemaining(prev => {
           if (prev <= 1) {
             clearInterval(timerRef.current);
-            handleCompleteSession();
+            handleCompleteSession(true);
             return 0;
           }
           return prev - 1;
@@ -45,9 +47,14 @@ export const FocusTimer = () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [isRunning, totalSeconds, selectedTaskId]);
-  const handleCompleteSession = () => {
+  // `finishedNaturally`: the countdown reached 00:00. The interval callback holds an
+  // old copy of `secondsRemaining` (still the full length), which made every
+  // completed session log as "1 min" — so a natural finish uses the full length.
+  const handleCompleteSession = (finishedNaturally = false) => {
     setIsRunning(false);
-    const durationMinutes = Math.max(1, Math.round((totalSeconds - secondsRemaining) / 60));
+    const elapsedSeconds = finishedNaturally ? totalSeconds : totalSeconds - secondsRemaining;
+    const durationMinutes = Math.max(1, Math.round(elapsedSeconds / 60));
+    const minutesLabel = `${durationMinutes} ${durationMinutes === 1 ? 'min' : 'mins'}`;
     const targetTask = tasks.find(t => t.id === selectedTaskId) || activeTimerTask;
     recordStudySession({
       taskId: targetTask?.id,
@@ -60,31 +67,43 @@ export const FocusTimer = () => {
       notes: `Completed ${mode} session.`
     });
     try {
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.6 }
-      });
+      if (mode === 'focus') {
+        confetti({
+          particleCount: 80,
+          spread: 60,
+          origin: { y: 0.6 }
+        });
+      }
     } catch {
       // safe fallback
     }
-    addNotification({
-      title: 'Focus Session Completed! 🎯',
-      message: `Great job! Logged ${durationMinutes} mins towards ${targetTask?.subject || 'study goals'}.`,
-      timestamp: 'Just now',
-      read: false,
-      type: 'task_reminder'
-    });
-    addToast({
-      title: 'Focus Session Completed! 🎯',
-      message: `Logged ${durationMinutes} mins towards ${targetTask?.subject || 'study goals'}.`,
-      type: 'task_reminder',
-      duration: 6000,
-      action: {
-        label: 'View Analytics',
-        tab: 'analytics'
-      }
-    });
+    if (mode === 'focus') {
+      addNotification({
+        title: 'Focus Session Completed!',
+        message: `Great job! Logged ${minutesLabel} towards ${targetTask?.subject || 'study goals'}.`,
+        timestamp: 'Just now',
+        read: false,
+        type: 'task_reminder'
+      });
+      addToast({
+        title: 'Focus Session Completed!',
+        message: `Logged ${minutesLabel} towards ${targetTask?.subject || 'study goals'}.`,
+        type: 'task_reminder',
+        duration: 6000,
+        action: {
+          label: 'View Analytics',
+          tab: 'analytics'
+        }
+      });
+    } else {
+      // A finished break is not "a focus session"; don't congratulate or confetti it.
+      addToast({
+        title: 'Break finished',
+        message: 'Ready for the next focus session?',
+        type: 'info',
+        duration: 5000
+      });
+    }
   };
   const handleReset = () => {
     setIsRunning(false);
@@ -98,10 +117,6 @@ export const FocusTimer = () => {
   const minutes = Math.floor(secondsRemaining / 60);
   const seconds = secondsRemaining % 60;
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  const progressRatio = totalSeconds > 0 ? (totalSeconds - secondsRemaining) / totalSeconds : 0;
-  const radius = 92;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference * (1 - progressRatio);
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md">
@@ -187,36 +202,26 @@ export const FocusTimer = () => {
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               className="relative w-52 h-52 flex items-center justify-center"
             >
-              {/* SVG Ring */}
-              <svg className="w-full h-full transform -rotate-90 overflow-visible">
-                <circle
-                  cx="104"
-                  cy="104"
-                  r={radius}
-                  stroke={theme === 'dark' ? 'rgba(199, 184, 255, 0.12)' : 'rgba(124, 58, 237, 0.12)'}
-                  strokeWidth="8"
-                  fill="transparent"
+              {/* Circular Progress Ring */}
+              <div className="w-full h-full relative">
+                <CircularProgressbar
+                  value={(secondsRemaining / totalSeconds) * 100}
+                  strokeWidth={4}
+                  styles={buildStyles({
+                    pathColor: theme === 'dark' ? '#8257F5' : '#7C3AED',
+                    trailColor: theme === 'dark' ? 'rgba(199,184,255,0.12)' : 'rgba(124,58,237,0.12)',
+                    strokeLinecap: 'round',
+                    pathTransitionDuration: 0.3,
+                  })}
                 />
-                <circle
-                  cx="104"
-                  cy="104"
-                  r={radius}
-                  stroke={theme === 'dark' ? '#8257F5' : '#7C3AED'}
-                  strokeWidth="8"
-                  fill="transparent"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                  strokeLinecap="round"
-                  className="transition-all duration-300 ease-linear"
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-5xl font-black tracking-tight text-slate-900 dark:text-white font-tabular">
-                  {formattedTime}
-                </span>
-                <span className="text-[11px] font-bold text-purple-700 dark:text-purple-300 mt-1 uppercase tracking-wider">
-                  {isRunning ? 'Focus In Progress' : 'Paused / Ready'}
-                </span>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-5xl font-black tracking-tight text-slate-900 dark:text-white font-tabular">
+                    {formattedTime}
+                  </span>
+                  <span className="text-[11px] font-bold text-purple-700 dark:text-purple-300 mt-1 uppercase tracking-wider">
+                    {isRunning ? 'Focus In Progress' : 'Paused / Ready'}
+                  </span>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -246,7 +251,8 @@ export const FocusTimer = () => {
               )}
             </motion.button>
             <button
-              onClick={handleCompleteSession}
+              onClick={() => handleCompleteSession(false)}
+              aria-label="Mark session as completed"
               className="p-3 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 hover:bg-emerald-200 dark:hover:bg-emerald-500/30 text-emerald-800 dark:text-emerald-300 transition-colors"
               title="Mark as Completed"
             >

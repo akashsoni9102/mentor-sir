@@ -36,7 +36,7 @@ export const PlannerView = () => {
   // Form state
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState('Indian Polity & Constitution');
-  const [category, setCategory] = useState('prelims_gs');
+  const [category, _setCategory] = useState('prelims_gs');
   const [priority, setPriority] = useState('high');
   const [type, setType] = useState('reading');
   const [taskDate, setTaskDate] = useState(selectedDate);
@@ -260,7 +260,7 @@ export const PlannerView = () => {
                         </span>
                       )}
                       <span
-                        className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
+                        className={`text-[9px] px-1.5 py-0.5 rounded font-semibold ${
                           task.priority === 'high'
                             ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30'
                             : task.priority === 'medium'

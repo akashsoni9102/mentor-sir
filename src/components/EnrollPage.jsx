@@ -1,20 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Loader2, CreditCard } from "lucide-react";
-import axios from "axios";
-import Swal from "sweetalert2";
+import api from "../services/api/client";
 import { useNavigate } from "react-router-dom";
 import { getStoredToken, getStoredUser } from "../features/auth/auth.utils";
-
-const API_URL =
-  import.meta.env.VITE_BACKEND_URL ||
-  import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:5000";
-
-const API = `${API_URL}/api`;
+import { notify, errorMessage } from "../shared/notify";
 
 export default function EnrollPage() {
   const [processing, setProcessing] = useState(false);
-  const [amount] = useState(1);
+  const PROGRAM_PRICE = 11999; // Mains Training Program 2.0 — price in INR (paise sent to Razorpay)
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
@@ -48,28 +41,28 @@ export default function EnrollPage() {
     const token = getStoredToken();
 
     if (!isTokenValid(token)) {
-      Swal.fire({
-        title: "Login Required",
-        text: "Please login to continue checkout",
-        icon: "warning",
-        confirmButtonColor: "#9929EA",
-      }).then(() => {
+      // A modal is right here: the user has to make a choice.
+      const { isConfirmed } = await notify.modal.warning(
+        "Login required",
+        "Please log in to continue to checkout.",
+        { showCancelButton: true, confirmButtonText: "Log in", cancelButtonText: "Not now" },
+      );
+      if (isConfirmed) {
         navigate("/");
         window.dispatchEvent(new CustomEvent("openLoginModal"));
-      });
+      }
       return;
     }
 
     setProcessing(true);
 
     try {
-      await loadRazorpayScript();
+      const scriptLoaded = await loadRazorpayScript();
+      if (!scriptLoaded) {
+        throw new Error("We couldn't load the payment gateway. Check your internet connection and try again.");
+      }
 
-      const orderRes = await axios.post(
-        `${API}/payment/create-order`,
-        { amount },
-        { headers: { Authorization: `Bearer ${token}` } },
-      );
+      const orderRes = await api.post("/payment/create-order", { amount: PROGRAM_PRICE });
 
       const { order, key } = orderRes.data;
       const user = getStoredUser() || {};
@@ -88,27 +81,46 @@ export default function EnrollPage() {
         },
         theme: { color: "#9929EA" },
         handler: async (res) => {
-          await axios.post(
-            `${API}/payment/verify`,
-            {
+          try {
+            await api.post("/payment/verify", {
               razorpay_order_id: res.razorpay_order_id,
               razorpay_payment_id: res.razorpay_payment_id,
               razorpay_signature: res.razorpay_signature,
-            },
-            { headers: { Authorization: `Bearer ${token}` } },
-          );
-          Swal.fire("Payment Successful 🎉", "", "success");
+            });
+          } catch {
+            // Money may already have left the account, so never fail silently
+            // (this used to be an unhandled rejection with no message at all).
+            setProcessing(false);
+            await notify.modal.warning(
+              "We couldn't confirm your payment yet",
+              `Your payment may have gone through. Please don't pay again. Check your dashboard in a few minutes, and if the course doesn't appear contact support with this payment ID: ${res.razorpay_payment_id}`,
+              { confirmButtonText: "Go to dashboard" },
+            );
+            navigate("/student");
+            return;
+          }
+          // Brief confirmation, then straight to the dashboard.
+          await notify.modal.success("Payment successful 🎉", "Taking you to your dashboard…", {
+            timer: 2500,
+            timerProgressBar: true,
+            showConfirmButton: false,
+          });
           navigate("/student");
         },
         modal: {
+          // Razorpay shows its own failure / retry screen inside the checkout.
           ondismiss: () => setProcessing(false),
         },
       };
 
       new window.Razorpay(options).open();
-    } catch {
+    } catch (err) {
       setProcessing(false);
-      Swal.fire("Payment Failed", "", "error");
+      notify.modal.error(
+        "Couldn't start payment",
+        errorMessage(err, "Something went wrong while starting your payment. Please try again."),
+        { confirmButtonText: "OK" },
+      );
     }
   };
 
@@ -190,9 +202,8 @@ export default function EnrollPage() {
 
 // import React, { useEffect, useState } from "react";
 // import { Loader2, CreditCard } from "lucide-react";
-// import axios from "axios";
-// import Swal from "sweetalert2";
-// import { useNavigate } from "react-router-dom";
+// import api from "../services/api/client";
+// // import { useNavigate } from "react-router-dom";
 
 // const API_URL =
 //   import.meta.env.VITE_API_URL ||
@@ -202,7 +213,7 @@ export default function EnrollPage() {
 
 // export default function EnrollPage() {
 //   const [processing, setProcessing] = useState(false);
-//   const [amount] = useState(1);
+//   const PROGRAM_PRICE = 11999; // Mains Training Program 2.0 — price in INR (paise sent to Razorpay)
 //   const [isLoggedIn, setIsLoggedIn] = useState(false);
 //   const navigate = useNavigate();
 
@@ -255,7 +266,7 @@ export default function EnrollPage() {
 
 //       const orderRes = await axios.post(
 //         `${API}/payment/create-order`,
-//         { amount },
+//         { amount: PROGRAM_PRICE },
 //         { headers: { Authorization: `Bearer ${token}` } },
 //       );
 
@@ -374,3 +385,4 @@ export default function EnrollPage() {
 //     </div>
 //   );
 // }
+

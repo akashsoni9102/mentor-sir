@@ -344,7 +344,7 @@ export const StudyStreakTracker = ({
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
             {isTodayStudied ? (
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Streak secured for today! 🔥</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">Streak secured for today! <Flame size={13} className="text-orange-500" /></span>
             ) : (
               <span>Study 1 task or session to protect streak</span>
             )}

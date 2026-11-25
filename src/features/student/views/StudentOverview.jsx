@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Flame,
   CheckCircle2,
@@ -33,7 +33,7 @@ export const StudentOverview = () => {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [newTaskSubject, setNewTaskSubject] = useState('Indian Polity & Constitution');
   const [newTaskCategory, setNewTaskCategory] = useState('prelims_gs');
-  const [newTaskPriority, setNewTaskPriority] = useState('high');
+  const [newTaskPriority, _setNewTaskPriority] = useState('high');
   const [newTaskMinutes, setNewTaskMinutes] = useState(60);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   // Filter tasks for active selected date
@@ -105,11 +105,11 @@ export const StudentOverview = () => {
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium tracking-tight">
             <span>{formattedDate}</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">Â·</span>
             <span>UPSC CSE {user.targetExamYear}</span>
             {user.optionalSubject && (
               <>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">Â·</span>
                 <span>{user.optionalSubject}</span>
               </>
             )}
@@ -215,7 +215,7 @@ export const StudentOverview = () => {
                   <span className="uppercase tracking-wider text-[11px] font-bold">
                     {loggedStudyHours > 0 ? 'Continue Studying' : 'Start Studying'}
                   </span>
-                  <span className="text-slate-400">·</span>
+                  <span className="text-slate-400">Â·</span>
                   <span className="text-slate-500 dark:text-slate-400 font-normal">Next Priority</span>
                 </div>
 
@@ -225,11 +225,11 @@ export const StudentOverview = () => {
                   </h2>
                   <div className="flex items-center gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
                     <span className="font-medium text-slate-700 dark:text-slate-300">{nextUpTask?.subject}</span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true">Â·</span>
                     <span>{nextUpTask?.estimatedMinutes || 60}m focus block</span>
                     {nextUpTask?.timeBlock && (
                       <>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true">Â·</span>
                         <span>{nextUpTask.timeBlock}</span>
                       </>
                     )}
@@ -466,7 +466,7 @@ export const StudentOverview = () => {
                 onClick={() => setActiveTab('planner')}
                 className="text-xs text-purple-700 dark:text-purple-300 hover:underline font-semibold cursor-pointer"
               >
-                Open Full Planner →
+                Open Full Planner â†’
               </button>
             </div>
 
@@ -514,17 +514,17 @@ export const StudentOverview = () => {
                           <span className="font-semibold text-purple-700 dark:text-purple-300 truncate">
                             {task.subject}
                           </span>
-                          <span aria-hidden="true">·</span>
+                          <span aria-hidden="true">Â·</span>
                           <span>{task.estimatedMinutes}m</span>
                           {task.timeBlock && (
                             <>
-                              <span aria-hidden="true">·</span>
+                              <span aria-hidden="true">Â·</span>
                               <span>{task.timeBlock}</span>
                             </>
                           )}
                           {task.priority === 'high' && (
                             <>
-                              <span aria-hidden="true">·</span>
+                              <span aria-hidden="true">Â·</span>
                               <span className="text-rose-600 dark:text-rose-400 font-semibold">High Priority</span>
                             </>
                           )}
@@ -573,7 +573,7 @@ export const StudentOverview = () => {
                 onClick={() => setActiveTab('syllabus')}
                 className="text-[11px] text-purple-700 dark:text-purple-300 hover:underline font-semibold cursor-pointer"
               >
-                View All →
+                View All â†’
               </button>
             </div>
 
@@ -624,7 +624,7 @@ export const StudentOverview = () => {
                 onClick={() => setActiveTab('mentorship')}
                 className="text-[11px] text-purple-700 dark:text-purple-300 hover:underline font-semibold cursor-pointer"
               >
-                Find Mentors →
+                Find Mentors â†’
               </button>
             </div>
 
@@ -632,16 +632,16 @@ export const StudentOverview = () => {
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-2">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src={upcomingConfirmedBooking.mentor.avatar || `https://ui-avatars.com/api/?background=4C3FBF&color=fff&name=${encodeURIComponent(upcomingConfirmedBooking.mentor.name)}`}
-                    alt={upcomingConfirmedBooking.mentor.name}
+                    src={upcomingConfirmedBooking.mentor?.avatar || `https://ui-avatars.com/api/?background=4C3FBF&color=fff&name=${encodeURIComponent(upcomingConfirmedBooking.mentor?.name || "Mentor")}`}
+                    alt={upcomingConfirmedBooking.mentor?.name || "Mentor"}
                     className="w-9 h-9 rounded-full object-cover ring-2 ring-purple-500/20"
                   />
                   <div className="min-w-0 flex-1">
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                      {upcomingConfirmedBooking.mentor.name}
+                      {upcomingConfirmedBooking.mentor?.name || "Mentor"}
                     </h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                      {upcomingConfirmedBooking.sessionDate} · {upcomingConfirmedBooking.startTime} - {upcomingConfirmedBooking.endTime} IST
+                      {upcomingConfirmedBooking.sessionDate} Â· {upcomingConfirmedBooking.startTime} - {upcomingConfirmedBooking.endTime} IST
                     </p>
                   </div>
                 </div>
@@ -689,7 +689,7 @@ export const StudentOverview = () => {
                     onClick={() => setActiveTab('syllabus')}
                     className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline mt-1.5 block cursor-pointer"
                   >
-                    Review Notes →
+                    Review Notes â†’
                   </button>
                 </div>
               </div>
@@ -703,3 +703,4 @@ export const StudentOverview = () => {
     </div>
   );
 };
+

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
 import "./offerBanner.css";
 
 export default function OfferBanner() {
@@ -41,7 +42,7 @@ export default function OfferBanner() {
         className="close-btn"
         aria-label="Close offer"
       >
-        ✖
+        <X size={14} aria-hidden="true" />
       </button>
     </div>
   );

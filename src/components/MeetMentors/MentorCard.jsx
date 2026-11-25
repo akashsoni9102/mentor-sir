@@ -10,7 +10,7 @@ const BIO_PREVIEW_CHARS = 140;
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2";
 
-function Avatar({ photo, name, initials, priority }) {
+function Avatar({ photo, _name, initials, priority }) {
   const [failed, setFailed] = useState(false);
 
   if (!photo || failed) {

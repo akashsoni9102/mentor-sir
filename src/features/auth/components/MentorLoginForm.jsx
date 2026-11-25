@@ -1,14 +1,16 @@
 import React, { useState } from "react";
-import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Mail, Lock, Loader2 } from "lucide-react";
 import { extractErrorMessage, loginUser } from "../services/auth.service";
 import {
   completeAuthSession,
+  consumePostLoginPath,
   getDashboardPath,
   getUserDisplayName,
 } from "../auth.utils";
 import { ROLES } from "../auth.constants";
+import { notify } from "../../../shared/notify";
+import { FormAlert } from "../../../shared/FieldError";
 
 const MentorLoginForm = ({ setCurrentUser, onClose }) => {
   const navigate = useNavigate();
@@ -16,9 +18,13 @@ const MentorLoginForm = ({ setCurrentUser, onClose }) => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Login problems show above the form (the user keeps what they typed and
+  // sees the message right where they are looking) instead of a modal.
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
     setLoading(true);
     try {
       const res = await loginUser({ email, password, loginAs: ROLES.MENTOR });
@@ -26,31 +32,36 @@ const MentorLoginForm = ({ setCurrentUser, onClose }) => {
         completeAuthSession(res.token, res.user);
         setCurrentUser(res.user || JSON.parse(localStorage.getItem("user")));
         onClose();
-        navigate(getDashboardPath(res.user), { replace: true });
-        Swal.fire(
-          `Welcome back, ${getUserDisplayName(res.user)}!`,
-          "",
-          "success",
-        );
+        navigate(consumePostLoginPath() || getDashboardPath(res.user), { replace: true });
+        // Non-blocking: a quick toast instead of a modal the user must dismiss.
+        notify.success(`Welcome back, ${getUserDisplayName(res.user)}!`, undefined, { timer: 2500 });
       } else {
         throw new Error(res.message || "Login failed");
       }
     } catch (err) {
-      Swal.fire("Login Failed", extractErrorMessage(err), "error");
+      setError(extractErrorMessage(err));
     } finally {
       setLoading(false);
     }
   };
 
+  const clearError = () => error && setError("");
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <FormAlert message={error} />
       <div className="relative group">
         <Mail className="absolute left-4 top-3.5 w-5 h-5 text-purple-400" />
         <input
           type="email"
           placeholder="Email"
+          aria-label="Email"
+          autoComplete="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            clearError();
+          }}
           className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500"
           required
         />
@@ -60,8 +71,13 @@ const MentorLoginForm = ({ setCurrentUser, onClose }) => {
         <input
           type={showPassword ? "text" : "password"}
           placeholder="Password"
+          aria-label="Password"
+          autoComplete="current-password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            clearError();
+          }}
           className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500"
           required
         />
@@ -72,11 +88,7 @@ const MentorLoginForm = ({ setCurrentUser, onClose }) => {
           title={showPassword ? "Hide password" : "Show password"}
           aria-label={showPassword ? "Hide password" : "Show password"}
         >
-          {showPassword ? (
-            <EyeOff className="h-5 w-5" />
-          ) : (
-            <Eye className="h-5 w-5" />
-          )}
+          {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
         </button>
       </div>
       <div className="text-right -mt-2">

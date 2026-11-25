@@ -1,13 +1,11 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { Instagram, Youtube, Send } from "lucide-react";
 
 const Footer = () => {
   const mainColor = "#9929EA";
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  // H-19 FIX: Removed window.scrollTo(0,0) from Footer — it was scrolling the page to top on every route change
 
   return (
     <footer

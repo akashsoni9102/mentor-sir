@@ -23,13 +23,13 @@ const Subjects = () => {
 
   // Main subject cards (flat)
   const mainSubjects = [
-    { text: "GS1", path: "/subjects/gs1", icon: Landmark, description: "History, Geography, Society" },
-    { text: "GS2", path: "/subjects/gs2", icon: Scale, description: "Polity, Governance, IR" },
-    { text: "GS3", path: "/subjects/gs3", icon: Microscope, description: "Economy, Environment, Security" },
-    { text: "GS4", path: "/subjects/gs4", icon: Users, description: "Ethics, Integrity, Aptitude" },
-    { text: "Current Affairs", path: "/subjects/current-affairs", icon: Newspaper, description: "Monthly & Daily Updates", highlight: true },
-    { text: "Essay", path: "/subjects/essay", icon: PenTool, description: "Essay Writing Practice" },
-    { text: "CSAT", path: "/subjects/csat", icon: Calculator, description: "Aptitude & Reasoning" },
+    { text: "GS1", path: "/upsc/subjects/gs1", icon: Landmark, description: "History, Geography, Society" },
+    { text: "GS2", path: "/upsc/subjects/gs2", icon: Scale, description: "Polity, Governance, IR" },
+    { text: "GS3", path: "/upsc/subjects/gs3", icon: Microscope, description: "Economy, Environment, Security" },
+    { text: "GS4", path: "/upsc/subjects/gs4", icon: Users, description: "Ethics, Integrity, Aptitude" },
+    { text: "Current Affairs", path: "/upsc/subjects/current-affairs", icon: Newspaper, description: "Monthly & Daily Updates", highlight: true },
+    { text: "Essay", path: "/upsc/subjects/essay", icon: PenTool, description: "Essay Writing Practice" },
+    { text: "CSAT", path: "/upsc/subjects/csat", icon: Calculator, description: "Aptitude & Reasoning" },
   ];
 
   // Optional subjects with nested coaching institutes

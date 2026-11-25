@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
@@ -8,11 +8,16 @@ import { completeAuthSession, getDashboardPath } from "../auth.utils";
 const EmailVerificationHandler = ({ setCurrentUser, onClose }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [status, setStatus] = useState("verifying"); // "verifying", "success", "error", "expired", "used"
+  const [status, setStatus] = useState("verifying");
+  // H-02 FIX: Prevent duplicate verification API call on StrictMode double-invoke
+  // or when searchParams reference changes without the token value changing.
+  const verifiedRef = useRef(false); // "verifying", "success", "error", "expired", "used"
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     const handleVerification = async () => {
+      if (verifiedRef.current) return; // H-02: already verified
+      verifiedRef.current = true;
       try {
         const token = searchParams.get("token");
 

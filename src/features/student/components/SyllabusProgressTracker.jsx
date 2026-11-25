@@ -1,23 +1,7 @@
+import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
+import 'react-circular-progressbar/dist/styles.css';
 import React, { useState, useMemo } from 'react';
-import {
-  Sparkles,
-  CheckCircle2,
-  Clock,
-  RotateCcw,
-  CircleDashed,
-  ChevronDown,
-  ChevronUp,
-  Target,
-  BarChart3,
-  Compass,
-  LayoutGrid,
-  Filter,
-  ArrowUpDown,
-  Award,
-  Zap,
-  TrendingUp,
-  Info
-} from 'lucide-react';
+import { ArrowUpDown, Award, BarChart3, Calculator, CheckCircle2, ChevronDown, ChevronUp, CircleDashed, Clock, Compass, Filter, Info, Landmark, LayoutGrid, Leaf, Library, Lightbulb, Newspaper, PenTool, RotateCcw, Scale, Sparkles, Target, TrendingUp, Zap } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context/AppContext';
 import { triggerTaskCompletedConfetti, triggerMilestoneCelebrationConfetti } from '../utils/confetti';
@@ -30,7 +14,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#8257F5', // Purple / Violet
     glowColor: 'rgba(130, 87, 245, 0.4)',
     accentBg: 'from-purple-500/20 to-indigo-500/10',
-    icon: '🏛️',
+    Icon: Landmark,
     description: 'Indian Polity, Modern History, Geography, Environment, Ecology & General Science.'
   },
   {
@@ -41,7 +25,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#0284C7', // Sky Blue
     glowColor: 'rgba(2, 132, 199, 0.4)',
     accentBg: 'from-sky-500/20 to-cyan-500/10',
-    icon: '🧮',
+    Icon: Calculator,
     description: 'Reading Comprehension, Logical Reasoning, Analytical Ability & Quantitative Aptitude.'
   },
   {
@@ -52,7 +36,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#E11D48', // Rose / Red
     glowColor: 'rgba(225, 29, 72, 0.4)',
     accentBg: 'from-rose-500/20 to-pink-500/10',
-    icon: '🏺',
+    Icon: Compass,
     description: 'Indian Heritage & Culture, History of the World & Society, Physical Geography.'
   },
   {
@@ -63,7 +47,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#2563EB', // Blue
     glowColor: 'rgba(37, 99, 235, 0.4)',
     accentBg: 'from-blue-500/20 to-indigo-500/10',
-    icon: '⚖️',
+    Icon: Scale,
     description: 'Governance, Constitution, Polity, Social Justice & International Relations.'
   },
   {
@@ -74,7 +58,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#059669', // Emerald
     glowColor: 'rgba(5, 150, 105, 0.4)',
     accentBg: 'from-emerald-500/20 to-teal-500/10',
-    icon: '🌱',
+    Icon: Leaf,
     description: 'Technology, Economic Development, Biodiversity, Environment, Security & Disaster Mgmt.'
   },
   {
@@ -85,7 +69,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#D97706', // Amber
     glowColor: 'rgba(217, 119, 6, 0.4)',
     accentBg: 'from-amber-500/20 to-orange-500/10',
-    icon: '💡',
+    Icon: Lightbulb,
     description: 'Ethics, Integrity & Aptitude, Human Values, Emotional Intelligence & Case Studies.'
   },
   {
@@ -96,7 +80,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#9333EA', // Violet / Purple
     glowColor: 'rgba(147, 51, 234, 0.4)',
     accentBg: 'from-purple-600/20 to-violet-500/10',
-    icon: '📚',
+    Icon: Library,
     description: 'Subject of Specialization (PSIR, Geography, Sociology, Public Admin, etc.).'
   },
   {
@@ -107,7 +91,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#0D9488', // Teal
     glowColor: 'rgba(13, 148, 136, 0.4)',
     accentBg: 'from-teal-500/20 to-emerald-500/10',
-    icon: '📰',
+    Icon: Newspaper,
     description: 'The Hindu & Express Editorials, PIB Digest, Government Schemes & Supreme Court Verdicts.'
   },
   {
@@ -118,7 +102,7 @@ const CATEGORY_DEFINITIONS = [
     color: '#4F46E5', // Indigo
     glowColor: 'rgba(79, 70, 229, 0.4)',
     accentBg: 'from-indigo-500/20 to-violet-500/10',
-    icon: '✍️',
+    Icon: PenTool,
     description: 'Philosophical Quotations, Socio-Economic Frameworks & Abstract Thematic Synthesis.'
   }
 ];
@@ -259,43 +243,17 @@ export const SyllabusProgressTracker = ({ onCategorySelect, selectedCategoryFrom
           <div className="flex flex-col xs:flex-row sm:flex-row items-center justify-center sm:justify-start gap-4 sm:gap-6 bg-white/70 dark:bg-slate-900/60 p-3 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl border border-purple-200/70 dark:border-purple-500/20 shadow-sm shrink-0 w-full lg:w-auto">
             {/* Master Animated Radial Arc */}
             <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0">
-              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                <defs>
-                  <linearGradient id="master_gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#A855F7" />
-                    <stop offset="50%" stopColor="#6366F1" />
-                    <stop offset="100%" stopColor="#8B5CF6" />
-                  </linearGradient>
-                  <filter id="master_glow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="0" stdDeviation="2.5" floodColor="#8B5CF6" floodOpacity="0.45" />
-                  </filter>
-                </defs>
-                {/* Track */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="currentColor"
-                  strokeWidth="8"
-                  fill="transparent"
-                  className="text-slate-200 dark:text-purple-900/40"
-                />
-                {/* Animated fill */}
-                <motion.circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="url(#master_gradient)"
-                  strokeWidth="8"
-                  fill="transparent"
-                  strokeDasharray={2 * Math.PI * 40}
-                  initial={{ strokeDashoffset: 2 * Math.PI * 40 }}
-                  animate={{ strokeDashoffset: 2 * Math.PI * 40 * (1 - overallPercentage / 100) }}
-                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                  strokeLinecap="round"
-                  filter="url(#master_glow)"
-                />
-              </svg>
+              {/* Master overall progress ring */}
+                        <CircularProgressbar
+                          value={overallPercentage}
+                          strokeWidth={8}
+                          styles={buildStyles({
+                            pathColor: '#7C3AED',
+                            trailColor: 'rgba(124,58,237,0.10)',
+                            strokeLinecap: 'round',
+                            pathTransitionDuration: 0.8,
+                          })}
+                        />
               {/* Inner Percentage */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <motion.span
@@ -471,8 +429,8 @@ export const SyllabusProgressTracker = ({ onCategorySelect, selectedCategoryFrom
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-lg shadow-inner shrink-0">
-                          {cat.icon}
+                        <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center shadow-inner shrink-0">
+                          {cat.Icon && <cat.Icon size={18} style={{ color: cat.color }} />}
                         </span>
                         <div>
                           <div className="flex items-center gap-1.5">
@@ -486,30 +444,16 @@ export const SyllabusProgressTracker = ({ onCategorySelect, selectedCategoryFrom
 
                       {/* Circular Gauge Ring */}
                       <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                          <circle
-                            cx="18"
-                            cy="18"
-                            r="15"
-                            stroke="currentColor"
-                            strokeWidth="3.2"
-                            fill="transparent"
-                            className="text-slate-200 dark:text-slate-800"
+                        <CircularProgressbar
+                            value={cat.percentage}
+                            strokeWidth={10}
+                            styles={buildStyles({
+                              pathColor: cat.color,
+                              trailColor: 'rgba(130,87,245,0.10)',
+                              strokeLinecap: 'round',
+                              pathTransitionDuration: 0.8,
+                            })}
                           />
-                          <motion.circle
-                            cx="18"
-                            cy="18"
-                            r="15"
-                            stroke={cat.color}
-                            strokeWidth="3.2"
-                            fill="transparent"
-                            strokeDasharray={2 * Math.PI * 15}
-                            initial={{ strokeDashoffset: 2 * Math.PI * 15 }}
-                            animate={{ strokeDashoffset: 2 * Math.PI * 15 * (1 - cat.percentage / 100) }}
-                            transition={{ duration: 0.9, ease: 'easeOut' }}
-                            strokeLinecap="round"
-                          />
-                        </svg>
                         <span className="absolute text-[11px] font-black text-slate-900 dark:text-white">
                           {cat.percentage}%
                         </span>
@@ -599,7 +543,7 @@ export const SyllabusProgressTracker = ({ onCategorySelect, selectedCategoryFrom
                             : 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300'
                       }`}
                     >
-                      {cat.percentage >= TARGET_BENCHMARK ? '🎯 Benchmark Met' : `${cat.percentage}% of 75% Target`}
+                      {cat.percentage >= TARGET_BENCHMARK ? '✓ Benchmark Met' : `${cat.percentage}% of 75% Target`}
                     </span>
                   </div>
 
@@ -636,7 +580,7 @@ export const SyllabusProgressTracker = ({ onCategorySelect, selectedCategoryFrom
                                     </span>
                                     {topic.importanceWeight === 'critical' && (
                                       <span className="text-[9px] text-rose-600 dark:text-rose-400 font-bold shrink-0">
-                                        ★ Critical
+                                        ● Critical
                                       </span>
                                     )}
                                   </div>
@@ -884,7 +828,7 @@ export const SyllabusProgressTracker = ({ onCategorySelect, selectedCategoryFrom
                 <div key={cat.id} className="space-y-1 sm:space-y-1.5">
                   <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1 xs:gap-2 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-base shrink-0">{cat.icon}</span>
+                      <span className="shrink-0 flex items-center">{cat.Icon && <cat.Icon size={15} style={{ color: cat.color }} />}</span>
                       <span className="font-bold text-slate-900 dark:text-white truncate">{cat.name}</span>
                       <span className="text-slate-400 text-[10px] sm:text-[11px] shrink-0 hidden sm:inline">
                         ({cat.paper})
